@@ -1,6 +1,6 @@
 import { PlayerName } from '@/components/shared/player-name/PlayerName';
 import { useEffect, useRef, useState } from 'react';
-import { Bot, ChevronRight, Clock3, Crown, History, Layers, Pencil, Play, RotateCcw, Shield, Swords, Trophy, X } from 'lucide-react';
+import { Bot, ChevronRight, Crown, History, Layers, Pencil, Play, RotateCcw, Shield, Swords, Trophy, X } from 'lucide-react';
 import { MagicCircle } from './MagicCircle';
 import './duel-lobby-aaa.css';
 import './duel-lobby-v2.css';
@@ -254,6 +254,34 @@ export function seasonTimeLabel(endAt: string, now: number): string {
   const days = Math.ceil(remaining / 86400000);
   return days === 1 ? '1 dia restante' : `${days} dias restantes`;
 }
+/* Relógio com ponteiros correndo (equivalente animado ao GIF, sem arquivo binário) */
+function RunningClock() {
+  return (
+    <svg className="da2-timer-clock" viewBox="0 0 100 100" aria-hidden="true">
+      <circle className="da2-clock-face" cx="50" cy="50" r="44" />
+      <circle className="da2-clock-ring" cx="50" cy="50" r="37" />
+      {Array.from({ length: 12 }, (_, i) => {
+        const angle = (i * 30 * Math.PI) / 180;
+        const inner = i % 3 === 0 ? 31 : 34;
+        return (
+          <line
+            key={i}
+            className="da2-clock-tick"
+            x1={50 + Math.sin(angle) * inner}
+            y1={50 - Math.cos(angle) * inner}
+            x2={50 + Math.sin(angle) * 38}
+            y2={50 - Math.cos(angle) * 38}
+          />
+        );
+      })}
+      <line className="da2-clock-hand da2-clock-hand--hour" x1="50" y1="50" x2="50" y2="30" />
+      <line className="da2-clock-hand da2-clock-hand--minute" x1="50" y1="50" x2="50" y2="22" />
+      <line className="da2-clock-hand da2-clock-hand--second" x1="50" y1="56" x2="50" y2="18" />
+      <circle className="da2-clock-pin" cx="50" cy="50" r="4.5" />
+    </svg>
+  );
+}
+
 export function SearchingStrip({rankedBotAvailable,onCancelMatch,compact}: {message?:string;rankedBotAvailable:boolean;onCancelMatch:()=>void;compact?:boolean}) {
   const [elapsed,setElapsed] = useState(0);
   const [requestingBot,setRequestingBot] = useState(false);
@@ -281,10 +309,13 @@ export function SearchingStrip({rankedBotAvailable,onCancelMatch,compact}: {mess
   const s = String(elapsed%60).padStart(2,'0');
   const time = `${h}:${m}:${s}`;
   return (
-    <div className="da2-search-status" aria-label="Busca de adversário">
+    <div className={`da2-search-status${compact ? ' da2-search-status--casual' : ''}`} aria-label="Busca de adversário">
       <strong>BUSCANDO<br />OPONENTE...</strong>
       <span className="da2-search-flare" aria-hidden="true" />
-      <div className="da2-timer"><Clock3 size={17} aria-hidden="true" /> <span>{time}</span></div>
+      <div className="da2-timer">
+        <RunningClock />
+        <span>{time}</span>
+      </div>
       {botError ? <small className="da2-error" role="alert">{botError}</small> : null}
       {rankedBotAvailable && !compact ? (
         <>
