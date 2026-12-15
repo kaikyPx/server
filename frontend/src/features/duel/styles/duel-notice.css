@@ -1,0 +1,57 @@
+/* Aviso curto da arena: faixa no topo central, no estilo da faixa de fase. */
+
+.md-duel-notice-layer {
+  position: fixed;
+  top: clamp(8px, 1.6vh, 18px);
+  left: 50%;
+  z-index: 150;
+  width: min(92vw, 560px);
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.md-duel-notice {
+  --md-notice-accent: #7ecbff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 28px;
+  text-align: center;
+  background: linear-gradient(90deg, transparent 0, rgba(5, 10, 18, 0.92) 14%, rgba(8, 16, 28, 0.95) 50%, rgba(5, 10, 18, 0.92) 86%, transparent 100%);
+  border-top: 1px solid color-mix(in srgb, var(--md-notice-accent) 55%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--md-notice-accent) 55%, transparent);
+  animation: md-duel-notice-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.md-duel-notice.is-warning { --md-notice-accent: #ffd57a; }
+.md-duel-notice.is-error { --md-notice-accent: #ff8f7a; }
+
+.md-duel-notice-title {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(12px, 1.1vw, 15px);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff6dc;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--md-notice-accent) 60%, transparent);
+}
+
+.md-duel-notice-desc {
+  font-size: clamp(11.5px, 0.95vw, 13.5px);
+  line-height: 1.35;
+  color: rgba(245, 242, 255, 0.82);
+}
+
+@keyframes md-duel-notice-in {
+  from { opacity: 0; transform: translateY(-8px) scaleX(0.92); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .md-duel-notice-layer { top: 4px; width: min(70vw, 460px); }
+  .md-duel-notice { padding: 5px 22px; gap: 1px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-duel-notice { animation: none; }
+}

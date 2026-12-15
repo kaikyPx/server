@@ -1,0 +1,23 @@
+/* MetaDuel 0.16.128 — modo leve visual, independente dos efeitos sonoros. */
+#duel-visual-toggle { display:inline-flex; align-items:center; justify-content:center; gap:5px; flex-shrink:0; min-height:31px; }
+#duel-visual-toggle[aria-pressed="false"] { color:#a5d6de; border-color:rgba(110,177,190,.4); background:rgba(20,70,79,.18); }
+#duel-visual-toggle .duel-visual-toggle-icon { font-size:16px; line-height:1; }
+#duel-visual-toggle .duel-visual-toggle-label { font-size:10px; font-weight:800; }
+@media (max-width:850px) { #duel-visual-toggle { padding:5px 7px; min-width:34px; } #duel-visual-toggle .duel-visual-toggle-label { display:none; } }
+@media (max-width:1050px) and (orientation:landscape) { #duel-visual-toggle { min-height:28px; padding:4px 6px; } }
+/* O modo leve remove SOMENTE animações decorativas. Visibilidade de alvos,
+   zonas selecionadas, escolhas de cartas e estados da partida são preservados. */
+body.md-low-fx #duel-board-view :where(*, *::before, *::after) {
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important;
+}
+body.md-low-fx #duel-board-view .duel-fx-overlay,
+body.md-low-fx #duel-board-view .md-card-accent,
+body.md-low-fx #duel-board-view .duel-damage-floats { display:none!important; }
+body.md-low-fx #duel-board-view :where(.duel-playmat,.duel-board,.field-area,.zone,.hand-card,.lp-block,.duel-banner,.duel-card-inspector) { backdrop-filter:none!important; }
+body.md-low-fx #duel-board-view .md-locked-target { animation:none!important; }
+body.md-low-fx #duel-board-view .md-locked-source { animation:none!important; }
+/* Recompensas e resultados continuam legíveis quando os efeitos estão desligados. */
+body.md-low-fx #duel-chance-overlay .duel-chance-item,
+body.md-low-fx #exodia-win-overlay :where(*,*::before,*::after) { animation:none!important; transition:none!important; }

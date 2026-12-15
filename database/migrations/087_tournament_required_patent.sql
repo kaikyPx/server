@@ -1,0 +1,1 @@
+ALTER TABLE tournaments ADD COLUMN required_patent VARCHAR(24) NULL DEFAULT NULL;

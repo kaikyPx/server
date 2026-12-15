@@ -1,0 +1,2 @@
+ALTER TABLE competitive_seasons ADD COLUMN initial_points INT NOT NULL DEFAULT 1000;
+ALTER TABLE users ALTER COLUMN rating SET DEFAULT 0;

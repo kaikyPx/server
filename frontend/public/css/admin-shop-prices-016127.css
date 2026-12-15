@@ -1,0 +1,10 @@
+#panel-shop-single-sales .shop-sale-pricing{display:flex;flex-wrap:wrap;gap:9px 12px;align-items:flex-end;margin-top:5px}
+#panel-shop-single-sales .shop-sale-pricing label{display:grid;gap:4px;font-size:12px;color:#ead3a9;min-width:104px;max-width:155px;flex:1}
+#panel-shop-single-sales .shop-sale-pricing input{color:#f7e6cc;background:#16110f;border:1px solid #8b6d4b;border-radius:7px;min-height:37px;padding:7px;max-width:100%}
+#panel-shop-single-sales .shop-sale-save-price{min-height:37px;max-width:100%;padding:7px 12px;white-space:normal}
+#panel-shop-single-sales .shop-sale-pricing small{flex-basis:100%}
+#panel-diamond-shop .md-diamond-shop-toggle{display:flex;align-items:center;gap:12px;font-weight:650;font-size:16px;padding:20px 6px}
+#panel-diamond-shop .md-diamond-shop-toggle input{width:21px;height:21px;accent-color:#cfa85c}
+#panel-diamond-shop .md-diamond-admin-panel{max-width:820px}
+#md-diamond-shop-badge{padding:5px 10px;border-radius:7px;background:#3b3428;color:#f5d8ab}
+@media(max-width:630px){#panel-shop-single-sales .shop-sale-pricing label{min-width:105px;max-width:none}#panel-shop-single-sales .shop-sale-pricing{gap:8px}#panel-shop-single-sales .shop-sale-save-price{width:100%}}

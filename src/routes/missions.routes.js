@@ -1,0 +1,10 @@
+'use strict';
+const express=require('express');
+const {pool}=require('../config/database');
+const {requireAuth}=require('../middleware/auth');
+const rewards=require('../services/mission-rewards.service');
+const router=express.Router();router.use(requireAuth);
+router.use((_req,res,next)=>{res.set('Cache-Control','private, no-store');next();});
+router.get('/',async(req,res,next)=>{try{res.json({ok:true,missions:await rewards.missionStatus(pool,req.user.id)})}catch(e){next(e)}});
+router.post('/:id/claim',async(req,res,next)=>{try{res.json(await rewards.claimMission(req.user.id,req.params.id))}catch(e){if(e.status)return res.status(e.status).json({error:e.message});next(e)}});
+module.exports=router;

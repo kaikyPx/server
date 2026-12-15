@@ -1,0 +1,8 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.join(__dirname,'..'),art=path.join(root,'frontend/public/assets/battle-pass');
+const page=fs.readFileSync(path.join(root,'frontend/src/features/battle-pass/BattlePassPage.tsx'),'utf8');
+const css=fs.readFileSync(path.join(root,'frontend/src/features/battle-pass/battle-pass.css'),'utf8');
+test('Capas WebP possuem orçamento de bytes e formato correto',()=>{for(const [file,budget] of [['obelisk-hero.webp',230000],['obelisk-mobile.webp',140000]]){const b=fs.readFileSync(path.join(art,file));assert.ok(b.length<=budget);assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,12),'WEBP');}assert.ok(fs.statSync(path.join(art,'obelisk-mobile.webp')).size<fs.statSync(path.join(art,'obelisk-hero.webp')).size);});
+test('Emblema e ingresso são SVG estáticos e leves',()=>{for(const file of ['divine-emblem.svg','divine-ticket.svg']){const b=fs.readFileSync(path.join(art,file),'utf8');assert.ok(Buffer.byteLength(b)<5000);assert.match(b,/<svg\b/);assert.doesNotMatch(b,/<(?:script|foreignObject|animate|image)\b/);}});
+test('Recompensas continuam paginadas; nenhuma textura pesada ou animação contínua introduzida',()=>{assert.match(page,/PAGE_SIZE\s*=\s*5/);assert.match(page,/levels\.slice\(page\s*\*\s*PAGE_SIZE/);assert.match(page,/loading="lazy"/);assert.match(page,/fetchPriority="high"/);assert.doesNotMatch(page,/metaduel-emblem\.svg|requestAnimationFrame|setInterval|<canvas/);assert.match(css,/prefers-reduced-motion/);assert.doesNotMatch(css,/animation\s*:[^;{}]*\binfinite\b/);});

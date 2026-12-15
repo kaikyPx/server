@@ -1,0 +1,67 @@
+{
+  "year": 2002,
+  "corrected": [
+    {
+      "id": 81480460,
+      "name": "Barrel Dragon",
+      "date": "2002-06-26",
+      "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=en&cid=4749"
+    },
+    {
+      "id": 97077563,
+      "name": "Call of the Haunted",
+      "date": "2002-10-20",
+      "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=en&cid=4989"
+    },
+    {
+      "id": 4031928,
+      "name": "Change of Heart",
+      "date": "2002-06-26",
+      "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=en&cid=4860"
+    },
+    {
+      "id": 6368038,
+      "name": "Gaia The Fierce Knight",
+      "date": "2002-03-08",
+      "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=en&cid=4044"
+    },
+    {
+      "id": 85742772,
+      "name": "Gravity Bind",
+      "date": "2002-10-20",
+      "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=en&cid=5134"
+    },
+    {
+      "id": 29155212,
+      "name": "Pumpking the King of Ghosts",
+      "date": "2002-06-26",
+      "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=en&cid=4105"
+    },
+    {
+      "id": 31786629,
+      "name": "Thunder Dragon",
+      "date": "2002-06-26",
+      "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=en&cid=4431"
+    },
+    {
+      "id": 71625222,
+      "name": "Time Wizard",
+      "date": "2002-06-26",
+      "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=en&cid=4022"
+    }
+  ],
+  "criterion": "primeira data TCG",
+  "source": "https://db.ygoprodeck.com/api/v7/cardinfo.php?format=tcg&misc=yes&startdate=1990-01-01&enddate=2002-12-31&dateregion=tcg",
+  "accepted": 610,
+  "excluded": [
+    {
+      "id": 149694341,
+      "name": "???",
+      "date": "1990-01-01",
+      "reason": "ID ausente na BabelCDB"
+    }
+  ],
+  "legendaryExceptions": false,
+  "retained": [],
+  "previouslyEnabledExcluded": []
+}

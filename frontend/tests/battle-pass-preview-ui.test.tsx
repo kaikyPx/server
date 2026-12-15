@@ -1,0 +1,14 @@
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { strict as assert } from 'node:assert';
+import { ActivePass } from '../src/features/battle-pass/BattlePassPage';
+import { makePreviewStatus } from '../src/features/admin/tabs/BattlePassPreviewDialog';
+import type { BattlePass } from '../src/features/battle-pass/model';
+const pass:BattlePass={id:0,revision:0,published:false,title:'Rascunho sem salvar',description:'Teste visual',image:'/uploads/test.webp',starts:1900000000,ends:1902592000,xpPerLevel:100,price:321,levels:Array.from({length:100},(_,i)=>({level:i+1,free:i===0?{coins:420}:null,premium:i===99?{award:{kind:'medal',title:'Medalha final',imageUrl:'/assets/trophies/test.png'}}:i===0?{cards:[{cardId:123,quantity:2}]}:null})),missions:[{id:0,title:'Missão em edição',cadence:'daily',metric:'ranked_duels',target:3,xp:100,ready:true,claimed:true,progress:3}]};
+const before=JSON.stringify(pass);
+const data=makePreviewStatus(pass,[{level:1,track:'premium',rewardVisuals:[{type:'card',label:'Carta teste',imageUrl:'/assets/cards/123.jpg',quantity:2}]}]);
+const markup=renderToStaticMarkup(<ActivePass data={data} p={data.pass!} preview busy={false} act={()=>{throw Error('no writes');}}/>);
+assert.match(markup,/Rascunho sem salvar/);assert.match(markup,/420/);assert.match(markup,/321/);assert.match(markup,/Carta teste/);assert.match(markup,/\/assets\/cards\/123.jpg/);assert.match(markup,/Medalha final/);assert.match(markup,/Sem recompensa/);assert.match(markup,/96–100/);assert.match(markup,/Ir para níveis/);assert.match(markup,/Missão em edição/);assert.match(markup,/uploads\/test.webp/);assert.match(markup,/compras e resgates desativados/);assert.doesNotMatch(markup,/href="\/missoes"/);assert.equal((markup.match(/md-bp-column final/g)||[]).length,1);
+for(const button of markup.match(/<button[^>]+class="md-bp-(?:claim|buy)"[^>]*>/g)||[])assert.match(button,/disabled=""/);
+assert.ok(data.pass?.missions.every(m=>!m.ready&&!m.claimed&&m.progress===0));assert.equal(JSON.stringify(pass),before);
+console.log('OK: prévia do rascunho, 100 níveis, arte real, duas trilhas, missão, prêmio final, ações desativadas e estado original intacto');

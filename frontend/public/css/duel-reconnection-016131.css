@@ -1,0 +1,23 @@
+/* MetaDuel 0.16.131 — indicador não bloqueante de reconexão. */
+#duel-network-status.duel-network-status {
+  position: fixed;
+  z-index: 2100;
+  left: 50%;
+  top: max(10px, env(safe-area-inset-top));
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  max-width: min(94vw, 470px);
+  border: 1px solid rgba(95, 224, 235, .65);
+  border-radius: 12px;
+  background: rgba(6, 17, 27, .94);
+  color: #e9fbfe;
+  box-shadow: 0 3px 18px rgba(0, 0, 0, .35);
+  padding: 9px 14px;
+  text-align: center;
+  font: 600 clamp(11px, 2vw, 13px)/1.35 system-ui, sans-serif;
+  pointer-events: none;
+}
+#duel-network-status.hidden { display: none !important; }
+@media (max-height: 480px) and (orientation: landscape) {
+  #duel-network-status.duel-network-status { top: max(2px, env(safe-area-inset-top)); padding: 4px 10px; border-radius: 8px; font-size: 11px; }
+}

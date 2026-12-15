@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS secret_missions (
+ id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ actor_user_id BIGINT UNSIGNED NOT NULL,
+ request_key VARCHAR(80) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ request_hash CHAR(64) NOT NULL,
+ title VARCHAR(110) NOT NULL,
+ message TEXT NOT NULL,
+ metric VARCHAR(32) NOT NULL,
+ target INT UNSIGNED NOT NULL,
+ start_after_log_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
+ scope ENUM('lifetime','future') NOT NULL,
+ payload JSON NOT NULL,
+ status ENUM('active','awarded','cancelled') NOT NULL DEFAULT 'active',
+ winner_user_id BIGINT UNSIGNED NULL,
+ winning_log_id BIGINT UNSIGNED NULL,
+ mail_id BIGINT UNSIGNED NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ completed_at TIMESTAMP NULL DEFAULT NULL,
+ UNIQUE KEY uq_secret_request(actor_user_id,request_key),
+ UNIQUE KEY uq_secret_mail(mail_id),
+ INDEX idx_secret_status(status,id),
+ CONSTRAINT fk_secret_mail FOREIGN KEY(mail_id) REFERENCES reward_mail(id) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

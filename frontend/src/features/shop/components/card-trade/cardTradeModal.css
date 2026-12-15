@@ -1,0 +1,333 @@
+/* ============================================================================
+ * Modais de compra/venda de carta avulsa (CardTradeModalShell).
+ * Escopo em .md-trade-modal: sobrepõe a base .md-buy-modal-* de ShopPage.css
+ * sem afetar os outros modais da loja que usam a mesma base.
+ * ============================================================================ */
+
+/* Sem título fora da descrição: arte à esquerda, tags e corpo à direita */
+.md-trade-modal .md-buy-modal-grid {
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'art meta'
+    'art body';
+}
+
+/* Espaço para o botão de fechar (canto superior direito) */
+.md-trade-modal .md-buy-modal-meta {
+  padding-right: 44px;
+}
+
+.md-trade-modal .md-buy-modal-body {
+  gap: 10px;
+}
+
+/* Comprar/Vender e Cancelar sempre lado a lado */
+.md-trade-modal .md-modal-img-btn-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 174px));
+  justify-content: center;
+  gap: 10px;
+}
+
+.md-trade-modal .md-modal-img-btn-row .md-shop-img-btn {
+  max-width: 100%;
+}
+
+/* Nome da carta no início da descrição: "NOME - descrição" */
+.md-trade-desc-name {
+  color: #ffdb96;
+  font-weight: 800;
+}
+
+/* ATK / DEF como tags (fluem junto com as demais) */
+.md-trade-modal .md-buy-tag--stat {
+  gap: 6px;
+  border-color: rgba(240, 199, 123, 0.3);
+}
+
+.md-trade-modal .md-buy-tag--stat small {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #a9a2be;
+}
+
+.md-trade-modal .md-buy-tag--stat strong {
+  color: #ffdb96;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Moedas: seletores (ícone + valor), desmarcados por padrão */
+.md-trade-modal .md-buy-modal-actions {
+  margin-top: 0;
+  padding-top: 0;
+  gap: 10px;
+}
+
+.md-trade-modal .md-buy-currency-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  gap: 8px;
+  border-radius: 11px;
+  filter: saturate(0.4) brightness(0.72);
+  box-shadow: none;
+}
+
+.md-trade-modal .md-buy-currency-btn:hover:not(:disabled) {
+  filter: saturate(0.75) brightness(0.9);
+}
+
+.md-trade-modal .md-buy-currency-btn.is-selected,
+.md-trade-modal .md-buy-currency-btn.is-selected:hover:not(:disabled) {
+  filter: none;
+  outline: 2px solid #fff3c4;
+  outline-offset: 2px;
+}
+
+.md-trade-modal .md-buy-currency-btn--gold.is-selected {
+  box-shadow: 0 0 18px rgba(240, 199, 123, 0.55);
+}
+
+.md-trade-modal .md-buy-currency-btn--diamond.is-selected {
+  box-shadow: 0 0 18px rgba(116, 212, 255, 0.55);
+}
+
+.md-trade-modal .md-buy-currency-btn:disabled {
+  opacity: 0.4;
+}
+
+.md-trade-modal .md-buy-currency-btn:focus-visible {
+  outline: 2px solid #fff3c4;
+  outline-offset: 2px;
+}
+
+.md-trade-modal .md-buy-currency-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.md-buy-currency-value {
+  font-size: 1.1rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Avisos (preço indisponível, moeda não selecionada, cópias reservadas) */
+.md-trade-notice {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(177, 160, 247, 0.2);
+  background: rgba(8, 6, 18, 0.55);
+  font-size: 0.8rem;
+  color: #d6cfee;
+}
+
+.md-trade-notice--alert {
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(127, 29, 29, 0.32);
+  color: #fecaca;
+  font-weight: 700;
+  animation: md-trade-shake 260ms ease;
+}
+
+@keyframes md-trade-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* Resumo da venda: valor por cópia + total */
+.md-trade-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.md-trade-summary-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(177, 160, 247, 0.18);
+  background: rgba(8, 6, 18, 0.58);
+}
+
+.md-trade-summary-item small {
+  font-size: 0.74rem;
+  color: #b4accb;
+}
+
+.md-trade-summary-item--total {
+  border-color: rgba(240, 199, 123, 0.4);
+}
+
+.md-trade-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #ffdb96;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.md-trade-price img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.md-trade-modal .md-modal-img-btn-row {
+  margin-top: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Mobile vertical: arte à esquerda com a mesma altura da coluna de tags
+ * (uma abaixo da outra, alinhadas à direita). A altura vem de --trade-tags-h,
+ * medida no CardTradeModalShell.
+ * ------------------------------------------------------------------------- */
+@media (max-width: 680px) and (orientation: portrait) {
+  .md-trade-modal.md-buy-modal-card {
+    overflow-y: auto;
+  }
+
+  .md-trade-modal .md-buy-modal-grid {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      'art meta'
+      'body body';
+    column-gap: 12px;
+    row-gap: 12px;
+    /* faixa do botão de fechar acima da arte e das tags */
+    padding-top: 50px;
+  }
+
+  .md-trade-modal .md-buy-modal-art-stage {
+    align-self: start;
+  }
+
+  .md-trade-modal .md-buy-modal-art-img {
+    height: var(--trade-tags-h, 172px);
+    width: auto;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+  }
+
+  .md-trade-modal .md-buy-modal-meta {
+    align-self: start;
+    align-items: stretch;
+    padding-right: 0;
+  }
+
+  .md-trade-modal .md-buy-modal-tags {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 5px;
+  }
+
+  .md-trade-modal .md-buy-tag {
+    max-width: 100%;
+    white-space: nowrap;
+  }
+
+  .md-trade-modal .md-buy-currency-btn {
+    min-height: 40px;
+  }
+
+  .md-trade-summary-item {
+    padding: 7px 10px;
+  }
+
+  .md-trade-price {
+    font-size: 0.92rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Mobile horizontal: arte maior em cima e tags abaixo (coluna esquerda);
+ * nome, descrição e ações à direita.
+ * ------------------------------------------------------------------------- */
+@media (max-height: 540px) and (orientation: landscape) {
+  .md-trade-modal.md-buy-modal-card {
+    overflow-y: auto;
+  }
+
+  .md-trade-modal .md-buy-modal-grid {
+    grid-template-columns: minmax(150px, 200px) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'art body'
+      'meta body';
+    column-gap: 14px;
+    row-gap: 8px;
+    align-items: start;
+  }
+
+  .md-trade-modal .md-buy-modal-art-stage {
+    align-self: start;
+  }
+
+  .md-trade-modal .md-buy-modal-art-img {
+    max-width: 180px;
+    max-height: 56dvh;
+    width: auto;
+  }
+
+  .md-trade-modal .md-buy-modal-meta {
+    align-self: start;
+    padding-right: 0;
+  }
+
+  /* Botão de fechar fica sobre o canto direito da descrição */
+  .md-trade-modal .md-buy-modal-desc {
+    margin-right: 36px;
+  }
+
+  .md-trade-modal .md-buy-modal-tags {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .md-trade-modal .md-buy-modal-desc {
+    max-height: 72px;
+  }
+
+  .md-trade-modal .md-buy-modal-body {
+    gap: 7px;
+  }
+
+  .md-trade-modal .md-buy-currency-btn {
+    min-height: 36px;
+    padding: 4px 10px;
+  }
+
+  .md-trade-modal .md-buy-currency-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .md-buy-currency-value {
+    font-size: 0.95rem;
+  }
+
+  .md-trade-summary-item {
+    padding: 5px 10px;
+  }
+
+  .md-trade-price {
+    font-size: 0.88rem;
+  }
+}

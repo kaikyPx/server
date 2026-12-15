@@ -1,0 +1,11 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.join(__dirname,'..');
+const read=f=>fs.readFileSync(path.join(root,f),'utf8');
+const bp=read('frontend/src/features/battle-pass/BattlePassPage.tsx');
+const css=read('frontend/src/features/battle-pass/battle-pass.css');
+const mail=read('frontend/src/features/reward-mail/reward-mail.css');
+test('Passe usa API real, sem dados de demonstração ou polling adicional',()=>{assert.doesNotMatch(bp,/PREVIEW_PASS|['"]bp-preview['"]|refetchInterval/);assert.match(bp,/apiClient\.get<PassStatus>\('\/api\/battle-pass'/);assert.match(bp,/apiClient\.post<ActionResult>/);assert.match(bp,/profile.*battle-pass-awards/);});
+test('Capa utiliza uma única fonte responsiva e sem textura de fundo redundante',()=>{assert.match(bp,/<picture className="md-bp-cover">/);assert.match(bp,/source media="\(max-width: 640px\)"/);assert.doesNotMatch(css,/temple-site-bg\.webp/);for(const f of ['ouro','diamantes','chips'])assert.ok(fs.existsSync(path.join(root,'frontend/public/assets/game-icons',f+'.webp')));});
+test('Correios conserva estilos administrativos e adições isoladas na página do jogador',()=>{assert.match(mail,/#panel-reward-mail \.md-mail-editor/);const extra=mail.split('/* Caixa de Recompensas — alinhamento visual')[1];assert.ok(extra);assert.doesNotMatch(extra,/md-mail-admin|md-mail-nav-button|#panel-reward-mail|url\(/);assert.match(extra,/\.md-mail-page \.md-mail-letter/);assert.match(extra,/@container\(max-width:480px\)/);});
+test('Recompensas paginadas, largura calculada para cada coluna e navegação para nível final',()=>{assert.match(bp,/minWidth: 88 \+ cards.length \* 116/);assert.match(bp,/jump\(100\)/);assert.match(bp,/steps.length > 0/);assert.match(css,/overflow-x:\s*auto/);assert.match(css,/position:\s*sticky/);});

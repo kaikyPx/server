@@ -1,0 +1,36 @@
+/* MetaDuel 0.16.103: apenas lojas, painel, chat, galeria e molduras.
+ * Não modifica arena da base 0.16.99/0.16.102 nem controles mobile de duelo.
+ */
+.md-cosmetic-defaults{display:flex;gap:8px;flex-wrap:wrap;margin-block:10px 16px}
+.md-cosmetic-defaults .btn{font-size:12px;padding:8px 12px}
+.md-cosmetic-buy-options{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.md-avatar-portrait[data-md-frame]:not([data-md-frame=""]){overflow:visible!important;isolation:isolate}
+.md-avatar-portrait[data-md-frame]:not([data-md-frame=""])::after{
+ inset:-6px!important;background-size:100% 100%!important;pointer-events:none!important;
+ border-radius:inherit;filter:drop-shadow(0 1px 4px rgba(0,0,0,.22));
+}
+.md-avatar-portrait[data-md-frame] img{border-radius:inherit}
+.deck-gallery-tile .deck-gallery-actions{flex-wrap:wrap;gap:7px}
+.deck-gallery-tile .deck-gallery-box[data-md-deckbox-key=""]{
+ background-image:none!important;
+}
+.md-deckbox-dialog{border:1px solid rgba(99,226,190,.65);border-radius:18px;padding:22px;max-width:min(95vw,440px);
+ color:#f2f6f4;background:linear-gradient(150deg,#121b25,#09131b);box-shadow:0 18px 50px rgba(0,0,0,.7)}
+.md-deckbox-dialog::backdrop{background:rgba(2,9,17,.72)}
+.md-deckbox-dialog h3{font-size:20px;margin:0 0 10px}.md-deckbox-dialog p{font-size:13px;margin:0 0 15px;color:#a8b9c7}
+.md-deckbox-dialog .form-control{width:100%;min-height:44px}.md-deckbox-dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.md-admin-nickname-price{margin-bottom:18px}.md-admin-nickname-price p{margin:4px 0 12px}
+.md-admin-nickname-price form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.md-admin-nickname-price input{width:150px;max-width:45vw;min-height:37px;color:inherit;background:rgba(14,23,29,.7);border:1px solid #687383;border-radius:8px;padding:6px 10px}
+.md-chat-presence{border:1px solid rgba(85,217,133,.4);background:rgba(6,23,26,.7);border-radius:14px;padding:11px 12px;display:grid;gap:9px}
+.md-chat-presence-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#d8ffe6;font-size:14px}
+.md-chat-presence-head strong{display:flex;align-items:center;gap:8px}
+.md-chat-presence-head>span{font-size:12px;color:#8ff0ae}
+.md-presence-dot{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:#43ef7b;box-shadow:0 0 0 2px rgba(67,239,123,.13),0 0 9px rgba(67,239,123,.45)}
+.md-chat-online-list{display:flex;gap:8px;overflow-x:auto;padding:3px 0 8px;align-items:center;scrollbar-width:thin;scrollbar-color:#335d4e #081b1d}
+.md-online-player{min-width:132px;max-width:210px;display:flex;gap:6px;align-items:center;background:rgba(23,40,51,.9);border:1px solid rgba(99,178,136,.28);border-radius:12px;padding:6px 9px}
+.md-online-avatar{width:30px;height:30px;flex:0 0 30px;border-radius:9px;display:grid;place-items:center;overflow:hidden;background:#17243a;color:#f5f5ec;font-weight:800}
+.md-online-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.md-online-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700;color:#e8f6ef;flex:1}
+.md-online-player .md-presence-dot{width:7px;height:7px}
+@media(max-width:620px){.md-cosmetic-defaults .btn{flex:1 1 48%}.md-deckbox-dialog{padding:15px}.md-chat-presence{padding:8px}.md-online-player{min-width:118px}}

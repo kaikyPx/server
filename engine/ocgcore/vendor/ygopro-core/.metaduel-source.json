@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/edo9300/ygopro-core.git",
+  "commit": "46779fbe40e6a9bd8967f5dc6a03f4eaa6550d57",
+  "api": "11.0",
+  "lua_repository": "https://github.com/lua/lua.git",
+  "lua_commit": "6e22fedb74cf0c9b6656e9fce8b7331db847c605",
+  "lua_release": "5.4.8"
+}

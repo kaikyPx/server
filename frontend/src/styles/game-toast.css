@@ -1,0 +1,180 @@
+/* Notificações do site (Sonner unstyled) — tema MetaDuel. */
+
+[data-sonner-toaster].md-toaster {
+  --width: 368px !important;
+  z-index: 2147483000;
+  font-family: "Outfit", Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Toast sem estilo do Sonner não recebe largura; o cartão ocupa a largura toda da pilha. */
+[data-sonner-toaster].md-toaster [data-sonner-toast] {
+  width: var(--width);
+}
+
+.md-gtoast {
+  --md-gtoast-accent: var(--md-cyan, #7ecbff);
+  --md-gtoast-glow: rgba(126, 203, 255, 0.18);
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 12px;
+  width: var(--width, 368px);
+  max-width: 100%;
+  padding: 13px 14px 15px 16px;
+  overflow: hidden;
+  color: var(--md-ivory, #f5f2ff);
+  background:
+    radial-gradient(120% 140% at 0% 0%, var(--md-gtoast-glow), transparent 55%),
+    linear-gradient(160deg, rgba(27, 23, 54, 0.96), rgba(9, 7, 18, 0.97));
+  border: 1px solid rgba(240, 199, 123, 0.28);
+  border-radius: 12px;
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 219, 150, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Barra vertical na cor do tipo */
+.md-gtoast::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--md-gtoast-accent), color-mix(in srgb, var(--md-gtoast-accent) 35%, transparent));
+  box-shadow: 0 0 12px var(--md-gtoast-accent);
+}
+
+.md-gtoast--success { --md-gtoast-accent: var(--md-emerald, #4ade9a); --md-gtoast-glow: rgba(74, 222, 154, 0.14); }
+.md-gtoast--info    { --md-gtoast-accent: var(--md-cyan, #7ecbff);    --md-gtoast-glow: rgba(126, 203, 255, 0.14); }
+.md-gtoast--warning { --md-gtoast-accent: #f5b94a;                    --md-gtoast-glow: rgba(245, 185, 74, 0.14); }
+.md-gtoast--error   { --md-gtoast-accent: var(--md-crimson, #e35d6a); --md-gtoast-glow: rgba(227, 93, 106, 0.18); }
+.md-gtoast--loading { --md-gtoast-accent: var(--md-sand, #c7c0dc);    --md-gtoast-glow: rgba(199, 192, 220, 0.1); }
+.md-gtoast--reward  {
+  --md-gtoast-accent: var(--md-gold-bright, #ffdb96);
+  --md-gtoast-glow: rgba(255, 219, 150, 0.26);
+  border-color: rgba(255, 219, 150, 0.6);
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.5),
+    0 0 26px rgba(240, 199, 123, 0.28),
+    inset 0 1px 0 rgba(255, 219, 150, 0.2);
+}
+
+/* Ícone dentro de um cartucho oval dourado */
+.md-gtoast-cartouche {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 38px;
+  margin-top: 1px;
+  color: var(--md-gtoast-accent);
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--md-gtoast-accent) 22%, transparent), rgba(9, 7, 18, 0.6) 75%);
+  border: 1.5px solid rgba(240, 199, 123, 0.55);
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px rgba(9, 7, 18, 0.9), 0 0 0 3px rgba(240, 199, 123, 0.18);
+}
+.md-gtoast-cartouche svg { width: 16px; height: 16px; stroke-width: 2.4; }
+
+.md-gtoast-body { display: grid; gap: 4px; min-width: 0; }
+
+.md-gtoast-title {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--md-gold-bright, #ffdb96);
+  overflow-wrap: anywhere;
+}
+.md-gtoast--error .md-gtoast-title { color: #ffc9ce; }
+
+.md-gtoast-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(245, 242, 255, 0.74);
+  overflow-wrap: anywhere;
+}
+
+.md-gtoast-action {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--md-void, #090712);
+  background: linear-gradient(180deg, var(--md-gold-bright, #ffdb96), var(--md-gold, #f0c77b));
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.md-gtoast-action:hover { filter: brightness(1.08); }
+
+.md-gtoast-close {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: -3px -4px 0 0;
+  padding: 0;
+  color: rgba(245, 242, 255, 0.5);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.md-gtoast-close:hover { color: var(--md-ivory, #f5f2ff); background: rgba(255, 255, 255, 0.08); }
+.md-gtoast-close svg { width: 14px; height: 14px; }
+
+.md-gtoast-action:focus-visible,
+.md-gtoast-close:focus-visible {
+  outline: 2px solid var(--md-gold-bright, #ffdb96);
+  outline-offset: 2px;
+}
+
+/* Barra de tempo que esvazia como areia; pausa com o mouse sobre a pilha */
+.md-gtoast-timer {
+  position: absolute;
+  left: 3px;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--md-gtoast-accent) 70%, transparent), var(--md-gold, #f0c77b));
+  transform-origin: left center;
+  animation: md-gtoast-drain var(--md-gtoast-duration, 4500ms) linear forwards;
+  opacity: 0.85;
+}
+[data-sonner-toaster]:hover .md-gtoast-timer { animation-play-state: paused; }
+
+@keyframes md-gtoast-drain {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+.md-gtoast-spin { animation: md-gtoast-spin 0.9s linear infinite; }
+@keyframes md-gtoast-spin { to { transform: rotate(360deg); } }
+
+/* Celular: o Sonner já ocupa a largura toda; só compacta o cartão */
+@media (max-width: 600px) {
+  .md-gtoast { width: 100%; padding: 11px 12px 13px 14px; gap: 10px; }
+  .md-gtoast-title { font-size: 12px; }
+  .md-gtoast-desc { font-size: 12.5px; }
+}
+
+/* Celular deitado: canto superior direito, estreito, para não cobrir o conteúdo */
+@media (orientation: landscape) and (max-height: 520px) {
+  [data-sonner-toaster].md-toaster { --width: 320px !important; }
+  .md-gtoast { padding: 9px 12px 11px 14px; }
+  .md-gtoast-cartouche { width: 26px; height: 32px; }
+  .md-gtoast-desc { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-gtoast-timer,
+  .md-gtoast-spin { animation: none; }
+}

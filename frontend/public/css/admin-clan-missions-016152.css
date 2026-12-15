@@ -1,0 +1,22 @@
+/* Pegasus 0.16.152 - Editor de missões coletivas. */
+.md-clan-missions-grid{display:grid;grid-template-columns:minmax(300px,.95fr) minmax(0,1.25fr);gap:18px;align-items:start;margin-bottom:28px}
+.md-clan-missions-list{display:grid;gap:10px;max-height:640px;overflow:auto;padding:2px 3px 4px 0}
+.md-clan-mission-row{border:1px solid #354864;border-radius:11px;background:#0b1727;padding:13px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.md-clan-mission-row.is-inactive{opacity:.66}
+.md-clan-mission-copy{min-width:0;overflow-wrap:anywhere}
+.md-clan-mission-copy strong{display:block;color:#f0cb7f}
+.md-clan-mission-copy small{color:#bac9d7;display:block;margin:5px 0;font-size:12px}
+.md-clan-mission-copy p{color:#98aabe;font-size:12px;margin:0}
+.md-clan-mission-row button{flex-shrink:0}
+.md-clan-missions-new{margin-top:15px;width:100%}
+#md-clan-missions-form{display:grid;gap:14px}
+#md-clan-missions-form label{min-width:0}
+#md-clan-missions-form textarea{width:100%;min-height:90px;background:#090f1a;border:1px solid #39475a;border-radius:8px;color:#f3f2ef;padding:11px 13px;resize:vertical;font:inherit}
+#md-clan-missions-form textarea:focus{outline:2px solid #dfb66f;outline-offset:1px}
+#md-clan-missions-form input:disabled{opacity:.55;cursor:default}
+.md-clan-missions-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.md-clan-missions-activation{display:flex!important;align-items:center;gap:11px!important}
+.md-clan-missions-activation input{width:18px;height:18px;accent-color:#d9ae61;flex-shrink:0}
+.md-clan-missions-actions{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:1120px){.md-clan-missions-grid{grid-template-columns:1fr}.md-clan-missions-list{max-height:360px}}
+@media(max-width:500px){.md-clan-missions-fields{grid-template-columns:1fr}.md-clan-mission-row{flex-wrap:wrap}.md-clan-missions-actions button{flex:1}}

@@ -1,0 +1,6 @@
+/* MetaDuel 0.16.135 — check-in e acompanhamento responsivo */
+.tournament-checkin-notice {margin: .65rem 0; padding: .65rem .8rem; border: 1px solid rgba(118,213,177,.35); border-radius: .65rem; color: #c7f0db; background: rgba(21,66,54,.45); font-weight: 600;}
+.tournament-135-live-panel {display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin:1rem 0;padding:.85rem;border:1px solid rgba(169,194,220,.28);border-radius:.75rem;background:rgba(9,17,30,.75)}
+.tournament-135-live-panel span {display:inline-flex;padding:.38rem .65rem;border-radius:.5rem;background:rgba(255,255,255,.055);font-size:.85rem;white-space:nowrap}
+.tournament-prize-paid {display:block;color:#a4eac9;font-weight:700;margin-top:.35rem}
+@media(max-width:640px){.tournament-135-live-panel{gap:.4rem;padding:.6rem}.tournament-135-live-panel span{font-size:.75rem}}

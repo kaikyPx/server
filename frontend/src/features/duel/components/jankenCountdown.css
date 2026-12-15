@@ -1,0 +1,27 @@
+/* O relógio deve continuar visível no prelúdio, inclusive no landscape. */
+#janken-view .md-janken-countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .35rem .65rem;
+  min-height: 1.75rem;
+}
+#janken-view .md-janken-countdown #janken-clock {
+  display: inline-block;
+  visibility: visible;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1rem, 3.5vmin, 1.45rem);
+  line-height: 1.2;
+  min-width: 2.8ch;
+  color: #f5d58a;
+}
+#janken-view .md-janken-countdown #janken-clock.md-janken-clock-urgent {
+  color: #ff8585;
+}
+@media (max-height: 450px) and (orientation: landscape) {
+  #janken-view .md-janken-countdown {
+    min-height: 1.2rem;
+    gap: .25rem .45rem;
+  }
+}

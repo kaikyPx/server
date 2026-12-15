@@ -1,0 +1,50 @@
+.md-mail-nav-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:35px;padding:6px 9px!important;color:#f7d68a!important;background:#291e3c!important;border:1px solid #977344!important;border-radius:6px;white-space:nowrap;font-size:12px}.md-mail-badge{min-width:19px;padding:2px 5px;background:#a83f53;color:#fff;border-radius:999px;font-size:11px;text-align:center}.md-mail-mobile-row{display:flex;justify-content:flex-end;margin:6px 12px}.md-mail-page,.md-mail-admin{color:#f2e7f9;min-width:0}.md-mail-page{display:grid;gap:14px;padding:clamp(12px,2vw,24px)}.md-mail-hero{display:flex;align-items:center;gap:16px;padding:clamp(14px,2.5vw,26px);border:1px solid #af854b;border-radius:9px;background:radial-gradient(ellipse at 95% 15%,#5a3377,#23192f 65%,#161222);color:#f6d492}.md-mail-hero>svg{flex-shrink:0;color:#edc371}.md-mail-hero h1{margin:4px 0;font-size:clamp(24px,3vw,36px);color:#ffe0a0}.md-mail-hero p{margin:4px 0;color:#d2bfdc}.md-mail-tabs,.md-mail-pagination{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.md-mail-tabs button,.md-mail-pagination button,.md-mail-letter footer button,.md-mail-send{display:inline-flex;align-items:center;justify-content:center;gap:7px}.md-mail-tabs button[aria-pressed=true]{border-color:#d8ad64;background:#553624;color:#ffe4af}.md-mail-letter{min-width:0;padding:16px;display:grid;gap:12px;background:linear-gradient(135deg,#251b35,#151322);border:1px solid #715a81;border-left:3px solid #c19a55;border-radius:7px}.md-mail-letter header{display:flex;justify-content:space-between;align-items:start;gap:8px;flex-wrap:wrap}.md-mail-letter h2{margin:4px 0;color:#f5d48b;overflow-wrap:anywhere}.md-mail-letter small{color:#c1b3cf}.md-mail-message{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#eee5f5}.md-mail-attachments{display:flex;flex-wrap:wrap;gap:8px}.md-mail-item{display:flex;align-items:center;gap:8px;padding:7px;background:#181526;border:1px solid #59466e;border-radius:5px;max-width:100%;overflow-wrap:anywhere;font-size:13px}.md-mail-item img{width:46px;height:54px;object-fit:contain;flex-shrink:0}.md-mail-letter footer{display:flex;justify-content:flex-end;color:#9cddb9}.md-mail-letter footer span{display:flex;align-items:center;gap:6px;font-size:13px}.md-mail-empty{display:grid;justify-items:center;padding:42px 12px;color:#c4b1d5;border:1px dashed #705780;border-radius:7px}.md-mail-success{color:#99e4b8}.md-mail-error{color:#ffa6b2}.md-mail-admin{display:grid;gap:14px}.md-mail-admin fieldset{display:grid;gap:10px;min-width:0;border:1px solid #715a81;padding:12px;border-radius:7px}.md-mail-admin legend{color:#e9c47a;padding:0 6px;font-weight:700}.md-mail-admin label:not(.md-mail-check){display:grid;gap:6px}.md-mail-admin textarea{width:100%;resize:vertical;min-height:90px}.md-mail-admin .md-mail-check{display:flex;align-items:center;gap:8px}.md-mail-admin .md-mail-check input{width:auto;min-width:0;flex-shrink:0}.md-mail-players{max-height:220px;overflow:auto;display:grid;gap:5px;background:#191424;padding:9px}.md-mail-search,.md-mail-selected{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.md-mail-search input{flex:1;min-width:120px}.md-mail-bundle{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid #5d486c;border-radius:5px;margin:4px 0;overflow-wrap:anywhere}.md-mail-bundle p{margin:4px 0;font-size:12px}.md-mail-send{justify-self:start;background:linear-gradient(#e8c279,#b58638)!important;color:#23190b!important}.md-mail-admin select{max-width:100%}.md-mail-status{overflow-wrap:anywhere}.md-mail-sent h2{color:#f6d48b}@media(max-width:650px){.md-mail-nav-button span{font-size:11px}.md-mail-letter{padding:12px}.md-mail-letter footer button{width:100%}.md-mail-page{padding:10px}.md-mail-hero{gap:10px}.md-mail-item{font-size:12px}.md-mail-admin .md-admin-reward-moneys{display:grid;grid-template-columns:1fr}.md-mail-admin fieldset{padding:8px}.md-mail-pagination{justify-content:center}}@media(max-width:1000px){.md-shell-landscape .md-mail-nav-button span{display:none}}
+
+/* Correios Pegasus: layout próprio, sem depender de estilos das missões. */
+#panel-reward-mail.panel.active{display:grid;gap:16px;min-width:0}
+#panel-reward-mail fieldset{min-width:0;display:grid;gap:12px;margin:0}
+#panel-reward-mail .md-mail-editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+#panel-reward-mail .md-mail-option{min-width:0;display:grid;align-content:start;gap:10px;padding:14px;border:1px solid #655076;border-radius:9px;background:linear-gradient(145deg,#272036,#191522)}
+#panel-reward-mail .md-mail-option:first-child{grid-column:1/-1}
+#panel-reward-mail h3{margin:0;color:#f6d48b;font-size:16px}
+#panel-reward-mail label{min-width:0;color:#e5d7ef}
+#panel-reward-mail input:not([type=checkbox]),#panel-reward-mail select,#panel-reward-mail textarea{display:block;width:100%;min-width:0;box-sizing:border-box;background:#10101b;color:#f4edf8;border:1px solid #615473;border-radius:7px;padding:10px;font:inherit}
+#panel-reward-mail select option{background:#191525;color:#f4edf8}
+#panel-reward-mail input[type=checkbox]{appearance:auto;accent-color:#d4a75d;width:18px;height:18px;flex:0 0 18px}
+#panel-reward-mail .md-mail-money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#panel-reward-mail .md-mail-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end}
+#panel-reward-mail .md-mail-pick>button{grid-column:1/-1}
+#panel-reward-mail .md-mail-choice{display:grid;gap:8px;min-width:0}
+#panel-reward-mail .md-mail-choices{display:grid;align-content:start;gap:6px;max-height:210px;min-height:66px;overflow:auto;border:1px solid #51445d;border-radius:6px;padding:8px;background:#171321}
+#panel-reward-mail .md-mail-choices label{padding:4px;overflow-wrap:anywhere}
+#panel-reward-mail .md-mail-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#panel-reward-mail .md-mail-toolbar button{display:inline-flex;gap:6px;align-items:center}
+#panel-reward-mail .md-mail-catalog-error{color:#ffb5b5;padding:8px;border:1px solid #a45462;border-radius:6px;overflow-wrap:anywhere}
+#panel-reward-mail .md-mail-option small,#panel-reward-mail small{color:#c6b6d0}
+#panel-reward-mail button:disabled{opacity:.55;cursor:not-allowed}
+#panel-reward-mail .md-mail-status{padding:10px;border:1px solid #80653e;background:#29212b;border-radius:6px;color:#ffe3a7}
+@media(max-width:850px){#panel-reward-mail .md-mail-editor{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){#panel-reward-mail .md-mail-money,#panel-reward-mail .md-mail-pick{grid-template-columns:minmax(0,1fr)}}
+
+/* Caixa de Recompensas — alinhamento visual com o novo Duel Pass. Apenas a página do jogador. */
+.md-mail-page.panel{--mail-gold:#f5d18a;--mail-line:#665174;--mail-muted:#c2bed1;gap:16px;min-width:0;max-width:100%;font-family:Outfit,Inter,sans-serif;padding:clamp(10px,2vw,20px);background:transparent;border:0;box-shadow:none;container-type:inline-size}
+.md-mail-page .md-mail-hero{min-height:150px;border-radius:18px 18px 8px 8px;border-color:#aa8758;background:radial-gradient(ellipse at 90% 5%,#4a286c80,transparent 65%),linear-gradient(145deg,#231a39,#10182e);box-shadow:0 12px 35px #0006,inset 0 1px #f5d18a40}
+.md-mail-page .md-mail-hero>svg{width:clamp(32px,6cqw,56px);height:auto;filter:drop-shadow(0 2px 6px #b68a4340)}
+.md-mail-page .md-mail-hero h1{font-family:Cinzel,Georgia,serif;font-size:clamp(1.45rem,4cqw,2.5rem);line-height:1.15;overflow-wrap:anywhere}
+.md-mail-page .md-mail-hero p{line-height:1.5;font-size:.9rem;color:#e4deed}
+.md-mail-page .md-mail-tabs{padding:6px;border:1px solid var(--mail-line);border-radius:10px;background:linear-gradient(145deg,#231a39,#11101f)}
+.md-mail-page :is(.md-mail-tabs,.md-mail-pagination) button{min-height:40px;padding:8px 14px;border:1px solid #776087;border-radius:7px;background:#191526;color:#eee5ff;font-weight:700}
+.md-mail-page .md-mail-tabs button[aria-pressed=true]{border-color:#c39b61;background:linear-gradient(145deg,#664020,#33213e);color:#ffe5a9}
+.md-mail-page .md-mail-tabs button:last-child{margin-left:auto}
+.md-mail-page .md-mail-letter{border:1px solid var(--mail-line);border-left:3px solid #c39b61;border-radius:10px;background:linear-gradient(145deg,#231a39,#11101f);padding:clamp(12px,2cqw,20px);gap:14px}
+.md-mail-page .md-mail-letter h2{font-family:Cinzel,Georgia,serif;font-size:clamp(1rem,2.4cqw,1.35rem);line-height:1.3}
+.md-mail-page .md-mail-letter header>div{min-width:0}
+.md-mail-page .md-mail-letter small{color:var(--mail-muted)}
+.md-mail-page .md-mail-item{min-width:0;max-width:100%;border-radius:8px;background:radial-gradient(ellipse at 50% 0,#33466a60,#181526 80%);padding:9px 12px}
+.md-mail-page .md-mail-item span{min-width:0;overflow-wrap:anywhere}
+.md-mail-page .md-mail-letter footer button{min-height:42px;border:1px solid #f8d58b;border-radius:7px;background:linear-gradient(180deg,#ffe3a1,#bd852c);color:#241707;font-weight:800}
+.md-mail-page button:disabled{opacity:.55;cursor:default}
+.md-mail-page button:focus-visible{outline:2px solid #b9e6ff;outline-offset:2px}
+.md-mail-page .md-mail-empty{background:linear-gradient(145deg,#231a39,#11101f);text-align:center;gap:10px}
+.md-mail-page .md-mail-pagination{justify-content:center}
+@container(max-width:480px){.md-mail-page .md-mail-hero{min-height:120px;padding:14px;align-items:flex-start}.md-mail-page .md-mail-tabs button{flex:1;min-width:0;padding:8px 5px;font-size:.76rem}.md-mail-page .md-mail-tabs button:last-child{margin-left:0}.md-mail-page .md-mail-item{flex:1 1 100%}.md-mail-page .md-mail-pagination button{padding:8px;font-size:.8rem}.md-mail-page .md-mail-letter footer button{width:100%}}

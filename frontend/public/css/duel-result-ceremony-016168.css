@@ -1,0 +1,32 @@
+/* 0.16.168 — Cerimônia de resultado do duelo: folha ativa, independente do template histórico. */
+.duel-result-backdrop {z-index: 12000; background:radial-gradient(ellipse at 50% 32%,rgba(74,49,21,.62),transparent 48%),rgba(2,7,17,.94);backdrop-filter:blur(12px)}
+.duel-result-panel {width:min(94vw,780px);max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain;border:1px solid #cba25d;border-radius:17px;padding:clamp(14px,2.4vh,26px) clamp(14px,3vw,30px);box-shadow:0 0 72px rgba(216,157,54,.16),0 24px 100px rgba(0,0,0,.8);background:linear-gradient(155deg,#17213a 0%,#060b19 58%,#21180f 100%)}
+.duel-result-emblem {margin-bottom:8px;width:40px;height:40px}
+#duel-result-title {margin:5px 0 3px; font-size:clamp(30px,5.3vw,50px)}
+.duel-result-matchup {display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:8px;align-items:center;margin:16px auto 4px;width:min(100%,620px)}
+.duel-result-duelist {display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:10px 8px;border-radius:14px;border:1px solid rgba(223,184,101,.3);background:linear-gradient(165deg,rgba(37,51,78,.8),rgba(7,11,25,.85));box-shadow:inset 0 1px rgba(255,255,255,.07)}
+.duel-result-duelist-visual {display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.6vw,14px);height:clamp(62px,12vh,105px)}
+.duel-result-duelist-avatar {width:clamp(58px,10vh,90px);height:clamp(58px,10vh,90px);display:grid;place-items:center;border:2px solid #d7b16a;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#344975,#081321);font-size:30px;font-weight:900;color:#f5d68b}
+.duel-result-duelist-avatar .md-avatar-portrait, .duel-result-duelist-avatar .avatar-image {width:100%;height:100%;display:flex;align-items:center;justify-content:center;object-fit:cover;border-radius:inherit}
+.duel-result-duelist-deckbox {height:clamp(61px,12vh,104px);width:clamp(42px,8vh,72px);display:grid;place-items:center;border:1px solid rgba(229,187,96,.5);border-radius:8px;background:linear-gradient(145deg,#46311d,#0c152b 75%);box-shadow:5px 4px 0 #071021,0 0 14px rgba(239,186,85,.1);overflow:hidden}
+.duel-result-duelist-deckbox img {width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.duel-result-duelist-deckbox span {font:900 30px Georgia,serif;color:#d8ad5f}
+.duel-result-duelist strong {max-width:100%;font-size:clamp(12px,1.6vw,18px);overflow-wrap:anywhere;color:#f8edd1}
+.duel-result-duelist small {font-size:10px;letter-spacing:1.8px;font-weight:900;color:#ecc56e}
+.duel-result-versus {font:bold clamp(16px,3vw,24px) Georgia,serif;color:#f8d78c;text-shadow:0 0 18px #d58a24}
+.duel-result-backdrop[data-result="loss"] .duel-result-duelist-me small {color:#c5cee6}
+.duel-result-backdrop[data-result="loss"] .duel-result-duelist-rival small {color:#ecc56e}
+.duel-result-divider {margin:12px auto}
+.duel-result-rewards {gap:8px}
+.duel-result-reward-card {min-height:102px;padding:10px 8px}
+.duel-result-reward-icon {margin-bottom:4px}
+.duel-result-reward-card strong {margin-top:4px}
+.duel-result-reward-card p {margin-top:3px;min-height:20px}
+.duel-result-return {display:grid;gap:6px;margin:14px 0 0;color:#e8c77f;font-size:12px;font-weight:800;letter-spacing:.5px}
+.duel-result-return-bar {display:block;width:100%;height:6px;border-radius:999px;background:#071321;border:1px solid rgba(221,182,102,.32);overflow:hidden}
+.duel-result-return-bar span {display:block;width:100%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#c38021,#fff0ae);transition:width .2s linear}
+.duel-result-return-bar span[data-remaining="10"]{width:100%}.duel-result-return-bar span[data-remaining="9"]{width:90%}.duel-result-return-bar span[data-remaining="8"]{width:80%}.duel-result-return-bar span[data-remaining="7"]{width:70%}.duel-result-return-bar span[data-remaining="6"]{width:60%}.duel-result-return-bar span[data-remaining="5"]{width:50%}.duel-result-return-bar span[data-remaining="4"]{width:40%}.duel-result-return-bar span[data-remaining="3"]{width:30%}.duel-result-return-bar span[data-remaining="2"]{width:20%}.duel-result-return-bar span[data-remaining="1"]{width:10%}.duel-result-return-bar span[data-remaining="0"]{width:0%}
+.duel-result-actions {margin-top:12px}
+@media(max-width:620px){.duel-result-panel{padding:12px 9px;max-height:calc(100dvh - 12px)}.duel-result-matchup{grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:4px;margin:9px auto 2px}.duel-result-duelist{padding:7px 3px;gap:4px}.duel-result-duelist-visual{height:60px;gap:5px}.duel-result-duelist-avatar{width:50px;height:50px;font-size:22px}.duel-result-duelist-deckbox{height:55px;width:36px}.duel-result-duelist strong{font-size:11px}.duel-result-duelist small{font-size:8px}.duel-result-versus{font-size:14px}.duel-result-divider{margin:8px auto}.duel-result-reward-card{min-height:90px;padding:7px 4px}.duel-result-reward-card p{font-size:8px}.duel-result-return{margin-top:10px}.duel-result-actions{margin-top:10px}}
+@media(orientation:landscape) and (max-height:500px){.duel-result-panel{padding:9px 14px;max-height:calc(100dvh - 8px)}.duel-result-emblem{display:none}.duel-result-kicker{font-size:8px}#duel-result-title{font-size:27px}.duel-result-matchup{margin:6px auto 0}.duel-result-duelist{padding:4px 8px}.duel-result-duelist-visual{height:49px}.duel-result-duelist-avatar{width:45px;height:45px}.duel-result-duelist-deckbox{height:48px;width:34px}.duel-result-duelist strong{font-size:11px}.duel-result-divider{margin:5px auto}.duel-result-rewards{grid-template-columns:repeat(3,minmax(0,1fr))}.duel-result-reward-card{min-height:60px;padding:4px 6px}.duel-result-reward-card .duel-result-reward-icon{display:none}.duel-result-reward-card strong{margin-top:2px;font-size:15px}.duel-result-reward-card p{min-height:0;font-size:8px}.duel-result-return{margin-top:4px}.duel-result-actions{margin-top:5px}.duel-result-primary,.duel-result-secondary{min-height:30px}}
+@media(prefers-reduced-motion:reduce){.duel-result-panel{animation:none}.duel-result-return-bar span{transition:none}}

@@ -1,0 +1,10 @@
+'use strict';
+const router=require('express').Router();const {requireAuth}=require('../middleware/auth');const {isAllowedAdminWriteOrigin}=require('../middleware/admin-origin');const service=require('../services/battle-pass.service');
+router.use(requireAuth);router.use((req,res,next)=>{res.set('Cache-Control','private, no-store');if(req.method!=='GET'&&!isAllowedAdminWriteOrigin(req))return res.status(403).json({error:'Origem não autorizada.'});next();});
+const run=fn=>async(req,res,next)=>{try{res.json(await fn(req));}catch(e){if(e.status)return res.status(e.status).json({error:e.message});next(e);}};
+router.get('/',run(req=>service.status(req.user.id)));
+router.get('/trophies/:userId',run(async req=>({awards:await require('../services/battle-pass-awards.service').listClaimedAwards(require('../config/database').pool,Number(req.params.userId))})));
+router.post('/:passId/buy',run(req=>service.buy(req.user.id,req.params.passId)));
+router.post('/:passId/missions/:missionId/claim',run(req=>service.claimMission(req.user.id,req.params.passId,req.params.missionId)));
+router.post('/:passId/rewards/:level/:track/claim',run(req=>service.claimReward(req.user.id,req.params.passId,req.params.level,req.params.track)));
+module.exports=router;

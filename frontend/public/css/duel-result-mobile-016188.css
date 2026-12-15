@@ -1,0 +1,77 @@
+/* MetaDuel 0.16.188 — painel de resultado do duelo compacto no celular (em pé e deitado).
+   Só ajusta tamanhos: estrutura, cores e molduras continuam das folhas 016168/016170. */
+
+/* ---------- Celular em pé ---------- */
+@media (max-width: 620px) and (orientation: portrait) {
+  #duel-result-modal .duel-result-panel {
+    width: min(88vw, 340px) !important;
+    max-height: calc(100dvh - 24px) !important;
+    padding: 12px 10px 10px !important;
+    border-radius: 14px !important;
+  }
+  #duel-result-modal .duel-result-close { width: 32px !important; height: 32px !important; font-size: 18px !important; top: 6px !important; right: 6px !important; }
+  #duel-result-modal .duel-result-emblem { width: 28px !important; height: 28px !important; margin: 0 auto 4px !important; font-size: 13px !important; }
+  #duel-result-modal .duel-result-kicker { font-size: 8px !important; letter-spacing: .14em !important; }
+  #duel-result-modal #duel-result-title { margin: 2px 0 !important; font-size: 24px !important; line-height: 1.1 !important; }
+  #duel-result-modal .duel-result-opponent { margin: 0 !important; font-size: 10px !important; }
+
+  #duel-result-modal .duel-result-matchup { grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) !important; gap: 4px !important; margin: 8px auto 0 !important; }
+  #duel-result-modal .duel-result-duelist { padding: 5px 3px !important; gap: 2px !important; border-radius: 10px !important; }
+  #duel-result-modal .duel-result-duelist-visual { min-height: 0 !important; gap: 6px !important; padding: 4px 2px 2px !important; }
+  #duel-result-modal .duel-result-duelist-avatar { width: 42px !important; height: 42px !important; font-size: 17px !important; border-radius: 9px !important; }
+  #duel-result-modal .duel-result-duelist-deckbox { width: 28px !important; height: 42px !important; }
+  #duel-result-modal .duel-result-duelist-deckbox span { font-size: 18px !important; }
+  #duel-result-modal .duel-result-duelist strong { font-size: 10px !important; }
+  #duel-result-modal .duel-result-duelist small { font-size: 7px !important; letter-spacing: 1px !important; }
+  #duel-result-modal .duel-result-versus { font-size: 12px !important; }
+  #duel-result-modal .duel-result-divider { margin: 6px auto !important; }
+
+  #duel-result-modal .duel-result-rewards { gap: 5px !important; }
+  #duel-result-modal .duel-result-reward-card { min-height: 0 !important; padding: 6px 3px !important; border-radius: 10px !important; }
+  #duel-result-modal .duel-result-reward-card .duel-result-reward-icon { width: 24px !important; height: 24px !important; margin: 0 auto 2px !important; font-size: 16px !important; line-height: 24px !important; }
+  #duel-result-modal .duel-result-reward-card small { font-size: 7px !important; letter-spacing: .06em !important; }
+  #duel-result-modal .duel-result-reward-card strong { margin-top: 1px !important; font-size: 13px !important; }
+  #duel-result-modal .duel-result-reward-card p { display: none !important; }
+
+  #duel-result-modal .duel-result-return { margin-top: 8px !important; gap: 4px !important; font-size: 10px !important; }
+  #duel-result-modal .duel-result-return-bar { height: 4px !important; }
+  #duel-result-modal .duel-result-actions { margin-top: 8px !important; gap: 6px !important; }
+  #duel-result-modal :is(.duel-result-primary, .duel-result-secondary) { min-height: 36px !important; padding: 6px 8px !important; font-size: 10px !important; }
+}
+
+/* ---------- Celular deitado ---------- */
+@media (orientation: landscape) and (max-height: 500px) {
+  #duel-result-modal .duel-result-panel {
+    width: min(72vw, 540px) !important;
+    max-height: calc(100dvh - 20px) !important;
+    padding: 8px 14px 10px !important;
+    border-radius: 14px !important;
+  }
+  #duel-result-modal .duel-result-close { width: 30px !important; height: 30px !important; font-size: 17px !important; top: 5px !important; right: 5px !important; }
+  #duel-result-modal .duel-result-emblem { display: none !important; }
+  #duel-result-modal .duel-result-kicker { font-size: 7px !important; letter-spacing: .14em !important; }
+  #duel-result-modal #duel-result-title { margin: 1px 0 !important; font-size: 20px !important; line-height: 1.1 !important; }
+  #duel-result-modal .duel-result-opponent { margin: 0 !important; font-size: 9px !important; }
+
+  #duel-result-modal .duel-result-matchup { width: min(100%, 400px) !important; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) !important; gap: 4px !important; margin: 5px auto 0 !important; }
+  #duel-result-modal .duel-result-duelist { flex-direction: row !important; justify-content: center !important; padding: 3px 6px !important; gap: 6px !important; border-radius: 9px !important; }
+  #duel-result-modal .duel-result-duelist-visual { min-height: 0 !important; gap: 4px !important; padding: 0 !important; }
+  #duel-result-modal .duel-result-duelist-avatar { width: 32px !important; height: 32px !important; font-size: 14px !important; border-radius: 7px !important; }
+  #duel-result-modal .duel-result-duelist-deckbox { display: grid !important; width: 24px !important; height: 34px !important; }
+  #duel-result-modal .duel-result-duelist strong { font-size: 10px !important; }
+  #duel-result-modal .duel-result-duelist small { font-size: 7px !important; letter-spacing: 1px !important; }
+  #duel-result-modal .duel-result-versus { font-size: 11px !important; }
+  #duel-result-modal .duel-result-divider { margin: 3px auto !important; }
+
+  #duel-result-modal .duel-result-rewards { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 5px !important; }
+  #duel-result-modal .duel-result-reward-card { min-height: 0 !important; padding: 4px 4px !important; border-radius: 9px !important; }
+  #duel-result-modal .duel-result-reward-card .duel-result-reward-icon { display: none !important; }
+  #duel-result-modal .duel-result-reward-card small { font-size: 7px !important; letter-spacing: .06em !important; }
+  #duel-result-modal .duel-result-reward-card strong { margin-top: 1px !important; font-size: 12px !important; }
+  #duel-result-modal .duel-result-reward-card p { display: none !important; }
+
+  #duel-result-modal .duel-result-return { margin-top: 5px !important; gap: 3px !important; font-size: 9px !important; }
+  #duel-result-modal .duel-result-return-bar { height: 4px !important; }
+  #duel-result-modal .duel-result-actions { margin-top: 6px !important; gap: 6px !important; }
+  #duel-result-modal :is(.duel-result-primary, .duel-result-secondary) { min-height: 32px !important; padding: 4px 10px !important; font-size: 10px !important; }
+}

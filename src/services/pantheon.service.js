@@ -1,0 +1,42 @@
+'use strict';
+const {CLASSES,classFor,qualifies,LIVE_SQL}=require('../game/pantheon.rules');
+const {createHash}=require('node:crypto');
+const {fail,parseJsonReward}=require('../game/mission-rules');
+const dbDefault=()=>require('../config/database').pool;
+const mail=()=>require('./reward-mail.service');
+const images=/^\/uploads\/pantheon\/[a-f0-9]{32}\.(png|svg)$/;
+const digest=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
+const seasonCols="id,title,status,DATE_FORMAT(starts_at,'%Y-%m-%dT%H:%i:%sZ') AS startsAt,DATE_FORMAT(ends_at,'%Y-%m-%dT%H:%i:%sZ') AS endsAt";
+async function tx(db,fn){const c=await db.getConnection();try{await c.beginTransaction();await c.execute('SELECT active_season_id FROM competitive_season_control WHERE id=1 FOR UPDATE');const r=await fn(c);await c.commit();return r;}catch(e){await c.rollback();throw e;}finally{c.release();}}
+async function seasons(db=dbDefault()){const [rows]=await db.execute(`SELECT ${seasonCols} FROM pantheon_seasons ORDER BY id DESC LIMIT 100`);return rows;}
+async function startSeason(actor,raw,db=dbDefault()){const title=String(raw?.title||'').trim();if(!title||title.length>100)throw fail(400,'Informe o nome da temporada.');return tx(db,async c=>{const [active]=await c.execute("SELECT id FROM pantheon_seasons WHERE status='active' FOR UPDATE");if(active.length)throw fail(409,'Já existe uma temporada ativa. Aguarde o encerramento.');const [r]=await c.execute("INSERT INTO pantheon_seasons(actor_user_id,title,starts_at,ends_at) VALUES(?,?,DATE_ADD(UTC_TIMESTAMP(),INTERVAL 1 SECOND),DATE_ADD(DATE_ADD(UTC_TIMESTAMP(),INTERVAL 1 SECOND),INTERVAL 30 DAY))",[actor,title]);return {id:Number(r.insertId)};});}
+async function addReward(id,actor,raw,db=dbDefault()){
+ const cls=raw.classKey||null,from=Number(raw.from),to=Number(raw.to),title=String(raw.title||'').trim(),image=raw.imageUrl||null;
+ if(!title||title.length>100|| (cls?!CLASSES.some(c=>c.key===cls):!Number.isSafeInteger(from)||!Number.isSafeInteger(to)||from<1||to<from||to>1000)|| (image&&!images.test(image)))throw fail(400,'Configuração de prêmio inválida.');
+ if(image){try{await require('node:fs/promises').access(require('node:path').join(__dirname,'../../public',image));}catch{throw fail(400,'Imagem de prêmio não encontrada.');}}
+ const d=mail().normalizeMail({...raw,title,message:'Premiação do Reino dos Duelistas',all:false,userIds:[actor],requestKey:'pantheon-reward-validation'});
+ if(!d.items.length&&!d.structures.length&&!image)throw fail(400,'Defina itens ou uma imagem de troféu/medalha.');
+ return tx(db,async c=>{const [[s]]=await c.execute("SELECT id FROM pantheon_seasons WHERE id=? AND status='active' AND ends_at>UTC_TIMESTAMP() FOR UPDATE",[id]);if(!s)throw fail(409,'Temporada não está aberta.');const [[count]]=await c.execute('SELECT COUNT(*) AS n FROM pantheon_rewards WHERE season_id=?',[id]);if(Number(count.n)>=20)throw fail(400,'Limite de 20 regras de prêmio.');const payload=await mail().makePayload(c,d);const [same]=await c.execute('SELECT id,payload FROM pantheon_rewards WHERE season_id=? AND title=? AND placement_from <=> ? AND placement_to <=> ? AND class_key <=> ? AND image_url <=> ?',[id,title,cls?null:from,cls?null:to,cls,image]);const replay=same.find(r=>require('node:util').isDeepStrictEqual(parseJsonReward(r.payload),payload));if(replay)return {id:Number(replay.id),replayed:true};const [r]=await c.execute('INSERT INTO pantheon_rewards(season_id,title,placement_from,placement_to,class_key,image_url,payload) VALUES(?,?,?,?,?,?,?)',[id,title,cls?null:from,cls?null:to,cls,image,JSON.stringify(payload)]);return {id:Number(r.insertId)};});
+}
+async function removeReward(id,rewardId,db=dbDefault()){return tx(db,async c=>{const [[s]]=await c.execute("SELECT id FROM pantheon_seasons WHERE id=? AND status='active' AND ends_at>UTC_TIMESTAMP() FOR UPDATE",[id]);if(!s)throw fail(409,'Temporada não está aberta.');const [r]=await c.execute('DELETE FROM pantheon_rewards WHERE season_id=? AND id=?',[id,rewardId]);return {ok:!!r.affectedRows};});}
+async function getRewards(id,db){const [rows]=await db.execute('SELECT id,title,placement_from,placement_to,class_key,image_url,payload FROM pantheon_rewards WHERE season_id=? ORDER BY id',[id]);return rows.map(({payload,...r})=>{const p=parseJsonReward(payload);return {...r,items:p.items,structures:p.structures.map(s=>({name:s.name,cover:s.cover}))};});}
+async function standingsSource(s){return s.status==='finished'?{sql:'SELECT user_id,points,wins,losses,placement,class_key FROM pantheon_results WHERE season_id=?',args:[s.id]}:{sql:LIVE_SQL,args:[s.startsAt.slice(0,19).replace('T',' '),s.endsAt.slice(0,19).replace('T',' ')]};}
+async function hub(userId,requested,db=dbDefault()){
+ const all=await seasons(db);const s=requested?all.find(r=>Number(r.id)===Number(requested)):all.find(r=>r.status==='active')||all[0];if(!s)return {seasons:all,season:null,classes:CLASSES,players:[],me:null,rewards:[],awards:[]};
+ const {sql,args}=await standingsSource(s);const [rows]=await db.execute(`SELECT p.*,u.username,u.avatar_url AS avatarUrl FROM (${sql}) p JOIN users u ON u.id=p.user_id WHERE p.placement<=100 OR p.user_id=? ORDER BY p.placement`,[...args,userId]);
+ const players=rows.map(p=>({...p,user_id:Number(p.user_id),points:Math.max(0,Number(p.points)),wins:Number(p.wins),losses:Number(p.losses),placement:Number(p.placement)}));
+ const [awards]=await db.execute('SELECT a.mail_id,r.title,r.image_url,r.season_id,s.title AS season_title FROM pantheon_awards a JOIN pantheon_rewards r ON r.id=a.reward_id JOIN pantheon_seasons s ON s.id=r.season_id JOIN reward_mail_recipients m ON m.mail_id=a.mail_id AND m.user_id=a.user_id WHERE a.user_id=? AND m.claimed_at IS NOT NULL AND r.image_url IS NOT NULL ORDER BY r.season_id DESC,r.id DESC LIMIT 100',[userId]);
+ return {seasons:all,season:s,classes:CLASSES,players:players.filter(p=>p.placement<=100),me:players.find(p=>p.user_id===Number(userId))||null,rewards:await getRewards(s.id,db),awards};
+}
+async function finalize(db=dbDefault()){
+ return tx(db,async c=>{const [[s]]=await c.execute(`SELECT ${seasonCols},actor_user_id FROM pantheon_seasons WHERE status='active' AND ends_at<=UTC_TIMESTAMP() ORDER BY id LIMIT 1 FOR UPDATE`);if(!s)return null;
+ const {sql,args}=await standingsSource(s);const [rows]=await c.execute(sql,args);
+ // Snapshot all ranked players, not only top 100. Settlement and mail share one transaction.
+ for(let i=0;i<rows.length;i+=200){const part=rows.slice(i,i+200);await c.query('INSERT INTO pantheon_results(season_id,user_id,placement,points,wins,losses,class_key) VALUES ?',[part.map(p=>[s.id,p.user_id,p.placement,p.points,p.wins,p.losses,p.class_key])]);}
+ const [rules]=await c.execute('SELECT * FROM pantheon_rewards WHERE season_id=? ORDER BY id',[s.id]);const notified=new Set();
+ for(const r of rules){const winners=rows.filter(p=>qualifies(r,p));if(!winners.length)continue;const [m]=await c.execute('INSERT INTO reward_mail(actor_user_id,request_key,request_hash,title,message,payload,audience,recipient_count) VALUES(?,?,?,?,?,?,?,?)',[s.actor_user_id,`pantheon-${s.id}-${r.id}`,digest({season:s.id,reward:r.id}),r.title,`Parabéns pela sua conquista no Reino dos Duelistas — ${s.title}!${r.image_url?' Resgate o correio para liberar sua medalha ou troféu no Reino dos Duelistas.':''}`,JSON.stringify({...parseJsonReward(r.payload),...(r.image_url?{pantheonTrophy:{title:r.title,imageUrl:r.image_url}}:{})}),'selected',winners.length]);
+ for(let i=0;i<winners.length;i+=200){const part=winners.slice(i,i+200);await c.query('INSERT INTO reward_mail_recipients(mail_id,user_id) VALUES ?',[part.map(p=>[m.insertId,p.user_id])]);await c.query('INSERT INTO pantheon_awards(reward_id,user_id,mail_id) VALUES ?',[part.map(p=>[r.id,p.user_id,m.insertId])]);for(const p of part)notified.add(Number(p.user_id));}}
+ await c.execute("UPDATE pantheon_seasons SET status='finished',finished_at=UTC_TIMESTAMP() WHERE id=?",[s.id]);return {id:Number(s.id),users:[...notified]};});
+}
+function start({db=dbDefault(),notify=()=>{},interval=60000}={}){let busy=false;const tick=async()=>{if(busy)return;busy=true;try{const r=await finalize(db);if(r)for(const userId of r.users)notify(userId);}catch(e){console.error('[PANTHEON]',e.message);}finally{busy=false;}};void tick();const timer=setInterval(tick,interval);timer.unref?.();return ()=>clearInterval(timer);}
+module.exports={seasons,startSeason,addReward,removeReward,hub,finalize,start,classFor};

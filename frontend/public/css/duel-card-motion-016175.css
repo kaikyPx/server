@@ -1,0 +1,190 @@
+/* MetaDuel 0.16.175 — animações de movimento das cartas (DuelCardMotion).
+   A camada fica sobre o tabuleiro e nunca captura cliques. */
+.md-motion-layer {
+  position: fixed;
+  inset: 0;
+  /* A seção do duelo (#view-duelo) é fixa com z-index 999. */
+  z-index: 1000;
+  pointer-events: none;
+  overflow: hidden;
+  /* Isola layout e pintura: criar/remover efeitos não invalida o resto da página. */
+  contain: strict;
+}
+.md-motion-layer > * { position: fixed; pointer-events: none; }
+
+/* Desempenho: tudo aqui anima só transform/opacity (compositor/GPU).
+   Nada de filter, box-shadow animado ou mix-blend-mode durante as animações. */
+
+/* Fantasma de carta */
+.md-ghost {
+  border-radius: 5px;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .12);
+}
+.md-ghost > .md-flash {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 45%, #fff 0 35%, rgba(255, 240, 210, .85) 70%, rgba(255, 220, 160, .6));
+  opacity: 0;
+  will-change: opacity;
+}
+.md-ghost img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  user-select: none;
+}
+.md-ghost-flying { box-shadow: 0 18px 34px rgba(0, 0, 0, .6), 0 0 18px rgba(255, 214, 130, .35); }
+.md-ghost-glow { box-shadow: 0 0 0 1px rgba(160, 240, 255, .6), 0 0 26px rgba(90, 220, 255, .55); }
+.md-ghost-set img { filter: brightness(.7) saturate(.6); }
+.md-ghost-attacker {
+  z-index: 2;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, .6), 0 0 0 2px rgba(255, 200, 110, .75), 0 0 28px rgba(255, 150, 60, .55);
+}
+.md-ghost-grave { box-shadow: 0 0 0 1px rgba(200, 150, 255, .55), 0 0 26px rgba(150, 80, 255, .55); }
+.md-ghost-banish {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .8), 0 0 34px rgba(220, 235, 255, .85);
+}
+.md-ghost-banish img { filter: brightness(1.5) saturate(.3); }
+
+/* Anéis de pouso / chegada */
+/* Anel com brilho feito por gradiente (sem box-shadow, que pesa ao escalar). */
+.md-ring {
+  border-radius: 50%;
+  border: 3px solid currentColor;
+  background: radial-gradient(circle, transparent 52%, color-mix(in srgb, currentColor 35%, transparent) 64%, transparent 72%);
+  will-change: transform, opacity;
+}
+.md-tone-gold { color: rgba(255, 207, 110, .95); }
+.md-tone-teal { color: rgba(90, 225, 240, .95); }
+.md-tone-violet { color: rgba(185, 120, 255, .95); }
+.md-tone-red { color: rgba(255, 96, 70, .95); }
+.md-tone-white { color: rgba(240, 248, 255, .95); }
+
+/* Impacto do ataque */
+.md-impact {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, .95) 0 12%, rgba(255, 214, 120, .85) 22%, rgba(255, 120, 40, .45) 42%, transparent 66%),
+    conic-gradient(from 0deg, transparent 0 8%, rgba(255, 230, 160, .7) 9% 11%, transparent 12% 33%, rgba(255, 230, 160, .7) 34% 36%, transparent 37% 58%, rgba(255, 230, 160, .7) 59% 61%, transparent 62% 83%, rgba(255, 230, 160, .7) 84% 86%, transparent 87%);
+  will-change: transform, opacity;
+}
+/* O brilho da faísca vem do próprio gradiente, sem box-shadow. */
+.md-spark {
+  width: 14px;
+  height: 14px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe8 0 28%, rgba(255, 200, 100, .85) 45%, rgba(255, 160, 60, 0) 70%);
+  will-change: transform, opacity;
+}
+
+/* Destruição */
+.md-shards { transform-origin: 50% 50%; }
+.md-shards > .md-shard {
+  position: absolute;
+  background-repeat: no-repeat;
+  outline: 1px solid rgba(255, 140, 100, .55);
+  will-change: transform, opacity;
+}
+.md-orb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 22%, rgba(200, 150, 255, .95) 40%, rgba(150, 90, 255, .45) 60%, rgba(130, 70, 255, 0) 75%);
+  will-change: transform, opacity;
+}
+
+/* Carta real escondida enquanto o fantasma voa até ela */
+[data-md-motion="incoming"] > *,
+[data-md-motion="attacking"] > * { opacity: 0 !important; transition: none !important; }
+#own-hand .hand-card[data-md-motion="incoming"],
+#opponent-hand-backs > [data-md-motion="incoming"] { opacity: 0 !important; }
+
+/* Setas de alvo (DuelTargetArrows): desenhadas uma vez; só o traçado de entrada anima. */
+.md-target-arrows {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1001;
+  pointer-events: none;
+  overflow: visible;
+}
+/* Modal de decisão aberto (responder ao ataque/efeito, escolher carta, invocar):
+   o modal fica por cima. As setas descem para baixo do #view-duelo (z 999) e
+   voltam a aparecer quando o modal é minimizado (ele sai do DOM). */
+body:has(#duel-board-view :is(.duel-activation-window, .duel-card-choice-window, .duel-summon-window)) .md-target-arrows {
+  z-index: 998;
+}
+.md-arrow { --md-arrow: #5ee3f5; }
+.md-arrow-attack { --md-arrow: #ff5a46; }
+.md-arrow-own { --md-arrow: #5ee3f5; }
+.md-arrow-rival { --md-arrow: #c88cff; }
+.md-arrow-glow {
+  fill: none;
+  stroke: var(--md-arrow);
+  stroke-width: 13;
+  stroke-linecap: round;
+  opacity: .22;
+}
+.md-arrow-line {
+  fill: none;
+  stroke: var(--md-arrow);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: md-arrow-draw .38s cubic-bezier(.3, .7, .3, 1) both;
+}
+.md-arrow-head {
+  fill: var(--md-arrow);
+  stroke: rgba(0, 0, 0, .45);
+  stroke-width: 1.5;
+  animation: md-arrow-pop .38s ease-out both;
+}
+.md-arrow-badge {
+  fill: rgba(6, 12, 22, .92);
+  stroke: var(--md-arrow);
+  stroke-width: 2.5;
+}
+.md-arrow-label {
+  fill: #fff6dc;
+  font-size: 13px;
+  font-weight: 900;
+}
+@keyframes md-arrow-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes md-arrow-pop {
+  0%, 60% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-arrow-line, .md-arrow-head { animation: none; }
+}
+
+/* Mira: ataque declarado aguardando resposta */
+/* Brilho estático (pintado uma vez); o pulso é um anel na camada de animação. */
+[data-md-aim="attacker"] {
+  outline: 2px solid rgba(255, 196, 90, .95) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 18px rgba(255, 180, 70, .7) !important;
+}
+[data-md-aim="target"] {
+  outline: 2px solid rgba(255, 90, 70, .95) !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 20px rgba(255, 80, 60, .75) !important;
+}
+.md-aim-pulse {
+  border-radius: 50%;
+  border: 3px solid currentColor;
+  will-change: transform, opacity;
+}
+.md-aim-attacker { color: rgba(255, 196, 90, .95); }
+.md-aim-target { color: rgba(255, 90, 70, .95); }

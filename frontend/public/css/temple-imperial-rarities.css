@@ -1,0 +1,15 @@
+/* v0.15.97 — embedded rarity editor consistent with the administrative theme */
+:root{color:#f5e7c9;background:#160a07;color-scheme:dark}
+body{font-family:'Outfit',system-ui,sans-serif;
+background:linear-gradient(95deg,rgba(23,11,7,.93),rgba(30,14,9,.82),rgba(23,11,7,.93)),url('/assets/theme/temple-site-bg.jpg') center /cover fixed no-repeat!important}
+.brand strong,.intro h1{font-family:'Cinzel',Georgia,serif}
+.intro h1{color:#ffe0a5}.intro em{color:#f0c47b}
+.intro p,.results-bar,.notice,.card-header small{color:#ccb38e}
+.control,.results,.card{background:linear-gradient(145deg,rgba(49,26,17,.95),rgba(22,11,8,.97))!important;
+border-color:rgba(233,182,96,.28)!important}
+.control input,.control select,.card-actions select{background:rgba(22,10,7,.86)!important;border-color:rgba(220,168,91,.35)!important;color:#f7e8cc!important}
+.control button,.pages button,.card-actions button,.back{
+background:linear-gradient(120deg,#64351e,#32190f)!important;color:#f5ddb1!important;
+border-color:rgba(232,181,93,.4)!important}
+.control button.gold{background:linear-gradient(120deg,#eecb85,#c58a40)!important;color:#2e160c!important}
+.control :is(button,input,select):focus-visible,.pages button:focus-visible,.card-actions button:focus-visible{outline:2px solid #f6d182;outline-offset:2px}

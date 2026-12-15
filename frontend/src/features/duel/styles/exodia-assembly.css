@@ -1,0 +1,42 @@
+/* Isolated terminal ceremony: the old opacity:0 + disabled animation left all cards invisible. */
+#exodia-win-overlay.md-exodia-assembly { overflow: auto; }
+#exodia-win-overlay .exodia-win-panel { overflow-y: auto; }
+#exodia-win-overlay .md-exodia-stage {
+  --piece-width: min(104px, 19vw, 12.8vh);
+  display: grid; position: relative; isolation: isolate;
+  grid-template-columns: repeat(6, calc(var(--piece-width) / 2));
+  grid-template-rows: repeat(3, calc(var(--piece-width) * 1.45));
+  justify-content: center; align-items: center; gap: 3px;
+  margin: 6px auto 8px; width: 100%;
+  background: radial-gradient(ellipse at center, #d9a53830, transparent 68%);
+}
+#exodia-win-overlay .md-exodia-card {
+  position: relative; width: var(--piece-width); aspect-ratio: 59 / 86;
+  margin: 0; justify-self: center; overflow: hidden; border: 1px solid #e8cb81;
+  border-radius: 4px; background: #35271b; box-shadow: 0 3px 12px #0009, 0 0 12px #ddad4e55;
+  opacity: 1; transform: none;
+  animation: md-exodia-join 560ms var(--join-delay) cubic-bezier(.15,.8,.25,1) both;
+}
+#exodia-win-overlay .md-exodia-card--right-leg { grid-area: 3 / 2 / 4 / 4; --join-delay: .15s; --join-x: -24px; --join-y: 32px; }
+#exodia-win-overlay .md-exodia-card--left-leg { grid-area: 3 / 4 / 4 / 6; --join-delay: .8s; --join-x: 24px; --join-y: 32px; }
+#exodia-win-overlay .md-exodia-card--right-arm { grid-area: 2 / 1 / 3 / 3; --join-delay: 1.45s; --join-x: -48px; --join-y: 0px; }
+#exodia-win-overlay .md-exodia-card--left-arm { grid-area: 2 / 5 / 3 / 7; --join-delay: 2.1s; --join-x: 48px; --join-y: 0px; }
+#exodia-win-overlay .md-exodia-card--head { grid-area: 1 / 3 / 2 / 5; --join-delay: 2.75s; --join-x: 0px; --join-y: -25px; }
+#exodia-win-overlay .md-exodia-card img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block; }
+#exodia-win-overlay .md-exodia-card img[hidden] { display:none; }
+#exodia-win-overlay .md-exodia-fallback { position:absolute; inset:0; display:grid; align-content:center; justify-items:center; padding:3px; color:#ffe3a1; font-size:18px; }
+#exodia-win-overlay .md-exodia-fallback small { font-size:clamp(6px, 1.5vw, 10px); line-height:1.2; }
+#exodia-win-overlay .md-exodia-copy { color:#f6e5bc; animation:md-exodia-copy-in .45s 3.35s both; }
+#exodia-win-overlay .md-exodia-copy h2 { margin:0; font-size:clamp(30px,5vw,58px); line-height:1; color:#fff0b3; letter-spacing:.13em; text-shadow:0 0 18px #eab352; }
+#exodia-win-overlay .md-exodia-copy p { margin:5px 0; font-size:clamp(10px,1.2vw,13px); }
+#exodia-win-overlay .md-exodia-copy .exodia-win-continue { opacity:1; }
+@keyframes md-exodia-join { from { opacity:0; transform:translate(var(--join-x),var(--join-y)) scale(.72); } to { opacity:1; transform:none; } }
+@keyframes md-exodia-copy-in { from { opacity:0; visibility:hidden; } to { opacity:1; visibility:visible; } }
+@keyframes md-exodia-reveal { from { opacity:0; } to { opacity:1; } }
+/* Low FX must still show the five pieces in order, without motion. */
+body.md-low-fx #exodia-win-overlay .md-exodia-card { animation:md-exodia-reveal 1ms var(--join-delay) both !important; transform:none; }
+body.md-low-fx #exodia-win-overlay .md-exodia-copy { animation:md-exodia-copy-in 1ms 3.35s both !important; }
+@media (prefers-reduced-motion: reduce) {
+  #exodia-win-overlay .md-exodia-card, body.md-low-fx #exodia-win-overlay .md-exodia-card { animation:none !important; opacity:1; transform:none; }
+  #exodia-win-overlay .md-exodia-copy, body.md-low-fx #exodia-win-overlay .md-exodia-copy { animation:none !important; opacity:1; visibility:visible; }
+}

@@ -1,0 +1,53 @@
+/* Perfil mobile: não modifica geometria do tabuleiro nem controles. Desktop intocado. */
+@media (any-pointer: coarse) and (max-width: 1180px) {
+  /* Mesmo fundo do jogo, em tamanho menor; a camada já é fixa, não precisa de background fixed. */
+  html::before {
+    background-image: url('/assets/mobile/temple-site-bg.webp') !important;
+    background-attachment: scroll !important;
+    transform: none !important;
+  }
+  body.md-low-fx.duel-immersive .ambient, body.md-low-fx.janken-active .ambient { display: none !important; }
+  html body.duel-immersive #duel-board-view#duel-board-view .duel-board-reference {
+    background-image: url('/assets/mobile/temple-arena.webp') !important;
+  }
+  /* Keep animations, but avoid rasterizing giant blurry shadows every frame. */
+  body.duel-immersive .md-motion-layer .md-ghost { box-shadow: 0 0 0 1px rgba(255,213,122,.6), 0 4px 8px #0008 !important; }
+  body.duel-immersive .md-target-arrows .md-arrow-glow { filter: none !important; }
+  body.duel-immersive .md-target-arrows .md-arrow-line { filter: none !important; }
+  body.duel-immersive #duel-board-view .activation-window-panel { backdrop-filter: none !important; -webkit-backdrop-filter:none !important; }
+  /* Desfoques e camadas de composição persistentes são caros em telas de alto DPR. */
+  html body.duel-immersive #duel-board-view#duel-board-view :is(.md-zone-glow,.md-zone-mark) { will-change: auto !important; }
+  html body.duel-immersive #duel-board-view#duel-board-view :is(.md-field-scene-art,.md-field-scene-layer) {
+    filter: none !important;
+    mix-blend-mode: normal !important;
+  }
+  body.duel-immersive .duel-result-backdrop,
+  body.duel-immersive .md-confirm-backdrop,
+  body.janken-active #janken-view {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  /* As setas são portais no body, fora do seletor do modo leve antigo. */
+  body.md-low-fx .md-target-arrows :is(.md-arrow-line,.md-arrow-head) {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  body.md-low-fx .md-target-arrows .md-arrow-line { stroke-dashoffset: 0 !important; }
+  body.md-low-fx .md-target-arrows .md-arrow-glow { display: none !important; }
+  body.md-low-fx #duel-board-view :is(.md-zone-glow,.md-zone-mark) { animation: none !important; opacity: 1 !important; }
+  /* As marcações mantêm contorno e cor; apenas retiramos halos difusos grandes. */
+  html body.md-low-fx #duel-board-view#duel-board-view :is(.md-legal-zone,.md-legal-attack-target,.md-picked-zone,.md-direct-target) {
+    box-shadow: 0 0 0 1px rgba(0,0,0,.8) !important;
+  }
+  html body.md-low-fx #duel-board-view#duel-board-view .md-zone-mark { box-shadow: none !important; }
+  #duel-board-view .md-field-scene-layer[data-scene="forest"] { background-image: url("/assets/mobile/forest.webp") !important; }
+  #duel-board-view .md-field-scene-layer[data-scene="mountain"] { background-image: url("/assets/mobile/mountain.webp") !important; }
+  #duel-board-view .md-field-scene-layer[data-scene="sogen"] { background-image: url("/assets/mobile/sogen.webp") !important; }
+  #duel-board-view .md-field-scene-layer[data-scene="umi"] { background-image: url("/assets/mobile/umi.webp") !important; }
+  #duel-board-view .md-field-scene-layer[data-scene="wasteland"] { background-image: url("/assets/mobile/wasteland.webp") !important; }
+  #duel-board-view .md-field-scene-layer[data-scene="yami"] { background-image: url("/assets/mobile/yami.webp") !important; }
+  #duel-board-view .md-field-scene-layer[data-scene="gaia_power"] { background-image: url("/assets/mobile/gaia_power.webp") !important; }
+  #duel-board-view .md-field-scene-layer[data-scene="luminous_spark"] { background-image: url("/assets/mobile/luminous_spark.webp") !important; }
+  #duel-board-view .md-field-scene-layer[data-scene="molten_destruction"] { background-image: url("/assets/mobile/molten_destruction.webp") !important; }
+  #duel-board-view .md-field-scene-layer[data-scene="rising_air_current"] { background-image: url("/assets/mobile/rising_air_current.webp") !important; }
+}

@@ -1,0 +1,32 @@
+/* MetaDuel 0.16.43: gerenciador de capas de seções. */
+.md-section-admin{margin:22px 0 26px;padding:clamp(16px,2.6vw,26px);border:1px solid rgba(184,155,251,.28);border-radius:17px;background:linear-gradient(160deg,rgba(34,20,66,.55),rgba(9,16,32,.94));}
+.md-section-admin .tile-head{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.md-section-admin .tile-head p{max-width:650px;color:#bfc0db;line-height:1.55;font-size:12px;}
+.md-section-admin-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:20px;align-items:start;}
+.md-section-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;}
+.md-section-form label{display:grid;gap:6px;color:#d8d5ed;font-size:12px;font-weight:700;min-width:0;}
+.md-section-form input:not([type=checkbox]):not([type=file]),.md-section-form textarea,.md-section-form select{width:100%;max-width:100%;background:#0b1225;border:1px solid rgba(173,154,224,.36);border-radius:8px;color:#f7f5ff;padding:10px 12px;font:inherit;}
+.md-section-form input[type=file]{max-width:100%;color:#ced1e7;font-size:12px;}
+.md-section-form textarea{resize:vertical;min-height:80px;}
+.md-section-form .wide{grid-column:1/-1;}
+.md-section-form .md-section-published{display:flex;align-items:center;gap:10px;}
+.md-section-form .md-section-actions{display:flex;flex-wrap:wrap;gap:9px;}
+.md-section-admin .md-section-preview-shell{border-radius:13px;overflow:hidden;border:1px solid rgba(174,131,255,.54);background:#0b0c1c;box-shadow:0 12px 30px rgba(0,0,0,.25);}
+.md-section-preview{position:relative;overflow:hidden;isolation:isolate;min-height:205px;padding:24px;display:flex;align-items:center;}
+.md-section-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;}
+.md-section-preview img[data-focus=left]{object-position:left center;}.md-section-preview img[data-focus=right]{object-position:right center;}
+.md-section-preview::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,25,.95),rgba(8,7,25,.65) 50%,rgba(8,7,25,.1));z-index:-1;}
+.md-section-preview div{max-width:75%;display:grid;gap:10px;}
+.md-section-preview small{color:#e8d9ff;font-size:10px;letter-spacing:.1em;font-weight:800;}
+.md-section-preview h3{font:700 clamp(20px,2.4vw,31px)/1.12 'Cinzel',Georgia,serif!important;margin:0;color:#fff!important;}
+.md-section-preview p{font-size:12px;color:#e9e8f2;line-height:1.55;margin:0;}
+.md-section-image-hint{font-size:12px;color:#aeb4d3;line-height:1.6;margin-top:12px;}
+.md-section-status{font-size:12px;min-height:20px;color:#9bd7bb;margin-top:10px;}
+.md-section-status.error{color:#ffb4be;}
+@media(max-width:880px){.md-section-admin-layout{grid-template-columns:1fr}.md-section-preview{min-height:180px}}
+@media(max-width:490px){.md-section-form{grid-template-columns:1fr}.md-section-form .wide{grid-column:auto}.md-section-admin{padding:14px}.md-section-preview{padding:18px;min-height:170px}.md-section-preview div{max-width:85%}}
+
+/* 0.16.44 — a prévia usa a mesma sombra em toda a imagem. */
+.md-section-preview::after{border-radius:inherit;background:radial-gradient(ellipse at center,transparent 24%,rgba(2,3,11,.49) 100%),linear-gradient(90deg,rgba(6,7,19,.89) 0%,rgba(6,7,19,.76) 31%,rgba(6,7,19,.53) 64%,rgba(6,7,19,.54) 100%),linear-gradient(rgba(5,6,15,.22),rgba(5,6,15,.22))}
+.md-section-preview:not(.has-image){background:radial-gradient(circle at 78% 18%,rgba(101,86,169,.30),transparent 62%),linear-gradient(140deg,#16162c,#0c1121)}
+.md-section-preview:not(.has-image) img{display:none}

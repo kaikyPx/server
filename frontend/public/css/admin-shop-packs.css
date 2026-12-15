@@ -1,0 +1,53 @@
+/* MetaDuel v0.16.15 — Editor de boosters. Compartilha a linguagem da Central de Comando. */
+#panel-shop-packs .pack-admin-layout{display:grid;grid-template-columns:minmax(245px,.75fr) minmax(0,1.65fr);gap:16px;align-items:start}
+#panel-shop-packs .pack-admin-layout>.tile{min-width:0}
+#panel-shop-packs .pack-admin-products{display:grid;gap:9px;margin:16px 0;max-height:760px;overflow:auto}
+#panel-shop-packs .pack-product{display:grid;grid-template-columns:55px minmax(0,1fr);gap:11px;align-items:center;text-align:left;width:100%;border:1px solid rgba(228,182,103,.24);background:rgba(31,19,14,.8);border-radius:12px;padding:9px;color:inherit;cursor:pointer;font:inherit}
+#panel-shop-packs .pack-product:hover,#panel-shop-packs .pack-product.selected{border-color:#dbb56c;background:rgba(130,90,36,.23)}
+#panel-shop-packs .pack-product img{width:55px;height:78px;object-fit:contain;border-radius:5px;background:rgba(0,0,0,.22)}
+#panel-shop-packs .pack-product-info{display:grid;gap:5px;min-width:0}
+#panel-shop-packs .pack-product-info strong{font-size:14px;overflow-wrap:anywhere}
+#panel-shop-packs .pack-product-info small{font-size:12px;color:#cdb38e;line-height:1.4}
+#panel-shop-packs .pack-state{font-size:11px;font-weight:700;color:#a8e4af}
+#panel-shop-packs .pack-state.draft{color:#deb890}
+#panel-shop-packs .pack-admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#panel-shop-packs .pack-admin-form>.full{grid-column:1/-1;min-width:0}
+#panel-shop-packs .pack-admin-form label{min-width:0}
+#panel-shop-packs .pack-admin-form input:not([type=checkbox]),#panel-shop-packs .pack-admin-form select,#panel-shop-packs .pack-admin-form textarea{width:100%;min-width:0;box-sizing:border-box}
+#panel-shop-packs .pack-admin-publish{display:flex;align-items:center;gap:10px;color:#f3d09c;font-weight:700}
+#panel-shop-packs .pack-cover-area{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;padding:13px;border:1px solid rgba(214,173,104,.24);border-radius:12px;background:rgba(13,9,7,.25)}
+#panel-shop-packs .pack-cover-preview{display:flex;align-items:center;justify-content:center;min-height:140px;border-radius:8px;background:rgba(0,0,0,.23)}
+#panel-shop-packs .pack-cover-preview img{width:100%;height:148px;object-fit:contain}
+#panel-shop-packs .pack-cover-options{min-width:0;display:grid;gap:9px}
+#panel-shop-packs .pack-cover-options small{line-height:1.5;color:#c9b18d;overflow-wrap:anywhere}
+#panel-shop-packs .pack-card-search{display:flex;align-items:end;gap:10px}
+#panel-shop-packs .pack-card-search label{flex:1;min-width:140px}
+#panel-shop-packs .pack-card-results,#panel-shop-packs .pack-selected-cards{display:grid;gap:8px;max-height:400px;overflow:auto;border:1px solid rgba(214,173,104,.23);border-radius:10px;padding:10px;background:rgba(18,12,10,.28)}
+#panel-shop-packs .pack-cards-head,#panel-shop-packs .pack-odds .tile-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#panel-shop-packs .pack-cards-head h3{margin:0}
+#panel-shop-packs .pack-card-row{display:flex;align-items:center;gap:10px;border:1px solid rgba(214,173,104,.17);background:rgba(35,21,12,.58);border-radius:9px;padding:8px}
+#panel-shop-packs .pack-card-row>img{width:42px;height:60px;object-fit:contain;flex-shrink:0}
+#panel-shop-packs .pack-card-label{min-width:120px;flex:1;display:grid;gap:4px}
+#panel-shop-packs .pack-card-label strong{font-size:13px;overflow-wrap:anywhere}
+#panel-shop-packs .pack-card-label small{font-size:11px;color:#c6ac88}
+#panel-shop-packs .pack-card-row label{min-width:110px;max-width:150px;font-size:12px}
+#panel-shop-packs .pack-card-row select,#panel-shop-packs .pack-card-row input{min-height:36px}
+#panel-shop-packs .pack-card-row button{flex-shrink:0;min-height:36px}
+#panel-shop-packs .pack-card-result .pack-card-label{min-width:0}
+#panel-shop-packs .pack-editor-dirty{border:1px solid rgba(245,185,85,.6);border-radius:7px;padding:6px 8px;font-size:11px;color:#ffd293}
+#panel-shop-packs .pack-odds{padding:12px;border:1px solid rgba(214,173,104,.24);border-radius:12px}
+#panel-shop-packs .pack-odds-bars{display:grid;gap:9px;margin:16px 0}
+#panel-shop-packs .pack-odds-line{display:grid;grid-template-columns:minmax(85px,130px) minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:12px}
+#panel-shop-packs .pack-odds-track{height:9px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.09)}
+#panel-shop-packs .pack-odds-track>progress{display:block;width:100%;height:100%;border:0;border-radius:99px;overflow:hidden;appearance:none;-webkit-appearance:none;background:transparent;color:#ecc784}
+#panel-shop-packs .pack-odds-track>progress::-webkit-progress-bar{background:transparent;border-radius:99px}
+#panel-shop-packs .pack-odds-track>progress::-webkit-progress-value{background:linear-gradient(90deg,#906631,#ecc784);border-radius:99px}
+#panel-shop-packs .pack-odds-track>progress::-moz-progress-bar{background:linear-gradient(90deg,#906631,#ecc784);border-radius:99px}
+#panel-shop-packs .pack-form-actions{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:1200px){#panel-shop-packs .pack-admin-layout{grid-template-columns:1fr}#panel-shop-packs .pack-admin-products{max-height:300px}}
+@media(max-width:700px){#panel-shop-packs .pack-card-row{flex-wrap:wrap}#panel-shop-packs .pack-card-label{flex-basis:calc(100% - 55px)}#panel-shop-packs .pack-card-row label{flex:1;max-width:none}#panel-shop-packs .pack-cover-area{grid-template-columns:85px minmax(0,1fr)}#panel-shop-packs .pack-cover-preview img{height:110px}}
+@media(max-width:520px){#panel-shop-packs .pack-admin-form{grid-template-columns:1fr}#panel-shop-packs .pack-admin-form>.full{grid-column:1}#panel-shop-packs .pack-card-search{flex-wrap:wrap}#panel-shop-packs .pack-cover-area{grid-template-columns:1fr}#panel-shop-packs .pack-cover-preview{min-height:100px}#panel-shop-packs .pack-cover-preview img{height:128px}#panel-shop-packs .pack-odds-line{grid-template-columns:83px 1fr 55px}}
+
+#panel-shop-packs .pack-bulk-weights{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-top:12px}
+#panel-shop-packs .pack-bulk-weights label{flex:1;min-width:105px;max-width:195px;font-size:12px}
+#panel-shop-packs .pack-bulk-weights button{min-height:38px}

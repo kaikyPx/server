@@ -1,0 +1,118 @@
+/* Central de Torneios: composição de arte, navegação e calendário reais. */
+#view-torneios.tournaments-aaa {--tca-gold:#f7ce85;--tca-bronze:#b5803f;--tca-ink:#0a1321;--tca-frame:url('/assets/tournaments/central-aaa/frame.svg');--tca-art:'/assets/tournaments/central-aaa/';}
+#view-torneios.tournaments-aaa:not(.tc-event-fullview) .tournament-arena-title-row{min-height:clamp(112px,13vw,180px);border:2px solid #d9a854;border-radius:7px;background:linear-gradient(90deg,#081323b0,#07111a10,#081323b0),url('/assets/tournaments/central-aaa/temple.webp') center/cover;box-shadow:inset 0 0 0 3px #201814,inset 0 0 0 4px #d3a45255,0 5px 26px #0008;margin-bottom:10px;}
+#view-torneios.tournaments-aaa .tournament-arena-title-row>div:first-of-type{position:relative;z-index:1;}
+#view-torneios.tournaments-aaa .tournament-arena-title-row h1{padding:7px 25px;background:var(--tca-frame) center/100% 100%;text-shadow:0 2px 2px #000,0 0 15px #efb66055;line-height:1.12;font-size:clamp(24px,3.5vw,48px);}
+#view-torneios.tournaments-aaa .tournament-arena-title-row h1 span{font-size:inherit;}
+#view-torneios.tournaments-aaa .tca-tools{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 9px;align-items:center;}
+#view-torneios.tournaments-aaa .tca-metal{background:var(--tca-frame) center/100% 100% no-repeat;border:0;min-width:0;min-height:36px;padding:8px 13px;color:#ffe3a9;font-weight:800;display:flex;align-items:center;justify-content:center;gap:7px;text-shadow:0 1px 3px #000;white-space:normal;}
+#view-torneios.tournaments-aaa .tca-metal svg{width:17px;height:17px;flex:none;stroke-width:2;}
+#view-torneios.tournaments-aaa .tca-metal[aria-pressed=true]{filter:drop-shadow(0 0 5px #d7ac69);color:#fff;}
+#view-torneios.tournaments-aaa .tca-metal:disabled{opacity:.6;cursor:wait;}
+#view-torneios.tournaments-aaa .tca-rules{margin-left:auto;}
+#view-torneios.tournaments-aaa .tca-portals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px;}
+#view-torneios.tournaments-aaa .tca-portal{min-width:0;display:flex;flex-direction:column;gap:4px;padding:0;border:0;background:transparent;color:#fff7dc;text-align:center;}
+#view-torneios.tournaments-aaa .tca-portal-title{width:100%;height:48px;min-height:48px;font:800 clamp(11px,1.35vw,17px)/1.15 Georgia,serif;text-transform:uppercase;letter-spacing:.01em;}
+#view-torneios.tournaments-aaa .tca-portal-title svg{width:22px;height:22px;color:#f7d18b;}
+#view-torneios.tournaments-aaa .tca-category-list,#view-torneios.tournaments-aaa .tca-portal-picture{position:relative;display:flex;flex:1;min-height:174px;width:100%;min-width:0;overflow:hidden;background:linear-gradient(145deg,#182b3d,#080e19);border:1px solid #a47b46;border-radius:7px;box-shadow:inset 0 0 0 2px #d1a45633,0 4px 10px #0005;}
+#view-torneios.tournaments-aaa .tca-category-list{flex-direction:column;justify-content:space-between;padding:8px;gap:5px;}
+#view-torneios.tournaments-aaa .tca-category{display:flex;gap:7px;align-items:center;justify-content:flex-start;background:linear-gradient(90deg,#142d44,#0d1524);border:1px solid #40708d;border-radius:5px;min-height:35px;padding:5px 8px;font-weight:750;color:#f9eacb;min-width:0;text-align:left;}
+#view-torneios.tournaments-aaa .tca-category svg{width:17px;height:17px;color:var(--cat,#e0b66e);flex:none;}
+#view-torneios.tournaments-aaa .tca-category span{flex:1;min-width:0;font-size:clamp(11px,1.2vw,14px);}
+#view-torneios.tournaments-aaa .tca-weekly{--cat:#54b9ff;--cat-bg:#0c3a6b;}
+#view-torneios.tournaments-aaa .tca-monthly{--cat:#81dcad;--cat-bg:#164d37;}
+#view-torneios.tournaments-aaa .tca-flash{--cat:#c99bff;--cat-bg:#48236d;}
+#view-torneios.tournaments-aaa .tca-special{--cat:#ffcd73;--cat-bg:#61401a;}
+#view-torneios.tournaments-aaa .tca-live{--portal-glow:#fc565e;}
+#view-torneios.tournaments-aaa .tca-history{--portal-glow:#f2b579;}
+#view-torneios.tournaments-aaa .tca-champions{--portal-glow:#ffcc67;}
+#view-torneios.tournaments-aaa .tca-categories{--portal-glow:#67d6ff;}
+#view-torneios.tournaments-aaa .tca-portal.is-active .tca-portal-title,#view-torneios.tournaments-aaa .tca-portal:hover .tca-portal-title{filter:drop-shadow(0 0 5px var(--portal-glow));}
+#view-torneios.tournaments-aaa .tca-portal.is-active .tca-portal-picture,#view-torneios.tournaments-aaa .tca-portal.is-active .tca-category-list{border-color:var(--portal-glow);box-shadow:inset 0 0 0 2px #ffffff10,0 0 12px color-mix(in srgb,var(--portal-glow) 38%,transparent);}
+#view-torneios.tournaments-aaa .tca-category[aria-pressed=true]{border-color:var(--cat);background:linear-gradient(90deg,var(--cat-bg),#102234);box-shadow:inset 3px 0 var(--cat);}
+#view-torneios.tournaments-aaa .tca-portal-picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:.92;}
+#view-torneios.tournaments-aaa .tca-portal-picture:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#080b13 0%,#080b13b8 28%,transparent 75%);pointer-events:none;}
+#view-torneios.tournaments-aaa .tca-portal-caption{position:relative;z-index:1;align-self:flex-end;width:100%;display:grid;gap:4px;padding:12px 7px;color:#ffe4aa;text-shadow:0 2px 4px #000;}
+#view-torneios.tournaments-aaa .tca-portal-caption strong{font:800 clamp(13px,1.6vw,20px)/1.12 Georgia,serif;text-transform:uppercase;overflow-wrap:anywhere;}
+#view-torneios.tournaments-aaa .tca-portal-caption small{font-size:11px;color:#d6dcea;}
+#view-torneios.tournaments-aaa .tca-calendar{position:relative;min-width:0;overflow:hidden;margin:0 0 14px;border:2px solid #c59550;border-radius:9px;box-shadow:inset 0 0 0 2px #261e15,inset 0 0 0 4px #b7894530,0 6px 20px #0006;background:radial-gradient(ellipse at 80% 10%,#293d5b,#0a1321 70%);padding:10px;}
+#view-torneios.tournaments-aaa .tca-calendar-title{display:flex;align-items:center;justify-content:center;gap:10px;padding:2px 0 12px;text-align:center;color:#ffde94;}
+#view-torneios.tournaments-aaa .tca-calendar-title svg{width:31px;height:31px;flex:none;filter:drop-shadow(0 2px 2px #000);}
+#view-torneios.tournaments-aaa .tca-calendar-title h2{margin:0;font:800 clamp(21px,2.5vw,32px)/1.1 Georgia,serif;text-transform:uppercase;letter-spacing:.05em;color:#ffe1a2;text-shadow:0 2px 2px #000;}
+#view-torneios.tournaments-aaa .tca-calendar-title small{font-size:9px;letter-spacing:.12em;color:#c4bbaa;}
+#view-torneios.tournaments-aaa .tca-calendar-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,23%);gap:10px;}
+#view-torneios.tournaments-aaa .tca-calendar-main{min-width:0;}
+#view-torneios.tournaments-aaa .tca-calendar-art{position:relative;min-height:100%;border:1px solid #8c6a3a;border-radius:6px;overflow:hidden;background:#17172b;}
+#view-torneios.tournaments-aaa .tca-calendar-art img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:center;}
+#view-torneios.tournaments-aaa .tca-calendar-art span{position:absolute;bottom:0;left:0;right:0;padding:24px 8px 12px;background:linear-gradient(transparent,#090b14);color:#ffdc9d;text-align:center;font-size:10px;letter-spacing:.12em;font-weight:800;}
+#view-torneios.tournaments-aaa .tca-month-controls{display:flex;gap:6px;align-items:center;justify-content:center;padding:0 0 8px;}
+#view-torneios.tournaments-aaa .tca-month-controls h3{flex:1;text-align:center;margin:0;font:800 clamp(14px,1.8vw,22px)/1.2 Georgia,serif;text-transform:capitalize;color:#ffe3ad;}
+#view-torneios.tournaments-aaa .tca-month-controls .tca-metal{padding:7px 11px;min-height:34px;}
+#view-torneios.tournaments-aaa .tca-today{border:1px solid #947446;border-radius:5px;padding:6px 8px;background:#182434;color:#ffe4ae;font-size:11px;}
+#view-torneios.tournaments-aaa .tca-weekdays,#view-torneios.tournaments-aaa .tca-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));}
+#view-torneios.tournaments-aaa .tca-weekdays{background:#172538;border:1px solid #8f7148;border-bottom:0;border-radius:5px 5px 0 0;overflow:hidden;}
+#view-torneios.tournaments-aaa .tca-weekdays span{text-align:center;font-size:clamp(9px,1vw,12px);font-weight:800;color:#f2cb83;padding:6px 0;}
+#view-torneios.tournaments-aaa .tca-days{gap:1px;background:#314058;border:1px solid #8f7148;border-radius:0 0 5px 5px;overflow:hidden;}
+#view-torneios.tournaments-aaa .tca-day{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;text-align:left;min-width:0;min-height:61px;padding:5px;border:0;background:linear-gradient(155deg,#152235,#0e1827);color:#f2f2f7;}
+#view-torneios.tournaments-aaa .tca-day.outside{background:#0d1521;color:#7d8796;}
+#view-torneios.tournaments-aaa .tca-day.today .tca-day-number{color:#ffda89;font-weight:900;}
+#view-torneios.tournaments-aaa .tca-day.selected{box-shadow:inset 0 0 0 2px #f0c77e;background:#26354a;}
+#view-torneios.tournaments-aaa .tca-day:hover{background:#26354a;}
+#view-torneios.tournaments-aaa .tca-day-number{font-size:12px;font-weight:700;line-height:1.1;}
+#view-torneios.tournaments-aaa .tca-event-chip{font-size:9px;font-weight:750;line-height:1.4;border-radius:3px;background:var(--cat-bg);color:var(--cat);border:1px solid color-mix(in srgb,var(--cat) 55%,transparent);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:0 3px;}
+#view-torneios.tournaments-aaa .tca-extra{font-size:9px;color:#decba6;}
+#view-torneios.tournaments-aaa .tca-legend{display:flex;gap:8px 13px;flex-wrap:wrap;justify-content:center;padding:8px 0;}
+#view-torneios.tournaments-aaa .tca-legend span{font-size:10px;color:#e0e5ef;display:flex;gap:4px;align-items:center;}
+#view-torneios.tournaments-aaa .tca-legend i{width:8px;height:8px;background:var(--cat);border-radius:50%;}
+#view-torneios.tournaments-aaa .tca-day-detail,#view-torneios.tournaments-aaa .tca-day-message{border:1px solid #796440;background:#0d1727;border-radius:6px;padding:9px;}
+#view-torneios.tournaments-aaa .tca-day-detail h4{font-size:13px;margin:0 0 5px;color:#f7d396;text-transform:capitalize;}
+#view-torneios.tournaments-aaa .tca-day-detail p,#view-torneios.tournaments-aaa .tca-day-message{font-size:12px;color:#bfc9d9;}
+#view-torneios.tournaments-aaa .tca-day-event{width:100%;display:flex;gap:9px;align-items:center;text-align:left;background:#172437;border:1px solid #34475b;border-left:3px solid var(--cat);border-radius:4px;padding:7px;margin-top:5px;color:#f8f4e7;min-width:0;}
+#view-torneios.tournaments-aaa .tca-day-event time{color:var(--cat);font-weight:800;font-size:12px;flex:none;}
+#view-torneios.tournaments-aaa .tca-day-event span{min-width:0;flex:1;display:grid;gap:2px;overflow-wrap:anywhere;}
+#view-torneios.tournaments-aaa .tca-day-event strong{font-size:12px;}
+#view-torneios.tournaments-aaa .tca-day-event small{font-size:10px;color:#bac7d7;}
+#view-torneios.tournaments-aaa .tca-day-event svg{width:16px;flex:none;color:#e8bd76;}
+#view-torneios.tournaments-aaa .tc-main{scroll-margin-top:12px;}
+@media(max-width:1050px){#view-torneios.tournaments-aaa .tca-calendar-layout{grid-template-columns:minmax(0,1fr) minmax(120px,22%);}#view-torneios.tournaments-aaa .tca-portal-title{font-size:13px;}}
+@media(max-width:720px){#view-torneios.tournaments-aaa .tca-portals{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}#view-torneios.tournaments-aaa .tca-calendar-layout{grid-template-columns:minmax(0,1fr);}#view-torneios.tournaments-aaa .tca-calendar-art{display:none;}#view-torneios.tournaments-aaa .tca-portal-title{font-size:13px;}#view-torneios.tournaments-aaa .tca-portal-picture,#view-torneios.tournaments-aaa .tca-category-list{min-height:156px;}#view-torneios.tournaments-aaa .tca-category{min-height:30px;}#view-torneios.tournaments-aaa .tca-rules{margin-left:0;}#view-torneios.tournaments-aaa .tca-tools .tca-metal{flex:1 1 42%;font-size:11px;}#view-torneios.tournaments-aaa .tca-calendar-title small{letter-spacing:.04em;}#view-torneios.tournaments-aaa .tca-day{min-height:49px;padding:4px 3px;gap:3px;}}
+@media(max-width:480px){#view-torneios.tournaments-aaa .tca-day{min-height:43px;padding:3px;}#view-torneios.tournaments-aaa .tca-event-chip{font-size:0;padding:0;height:5px;border:0;background:var(--cat);}#view-torneios.tournaments-aaa .tca-calendar{padding:6px;}#view-torneios.tournaments-aaa .tca-portal-title svg{width:17px;height:17px;}#view-torneios.tournaments-aaa .tca-portal-title{height:42px;min-height:42px;font-size:12px;padding:6px;gap:4px;}#view-torneios.tournaments-aaa .tca-portal-caption{padding:9px 5px;}#view-torneios.tournaments-aaa .tca-category-list{padding:5px;gap:4px;}#view-torneios.tournaments-aaa .tca-category{padding:4px;gap:4px;}#view-torneios.tournaments-aaa .tca-category svg{width:14px;height:14px;}#view-torneios.tournaments-aaa .tournament-arena-title-row h1{padding:8px 15px;}}
+#view-torneios.tournaments-aaa .tca-category-list{background:linear-gradient(90deg,#071321a0,#0a1322e0),url('/assets/tournaments/central-aaa/guardian.webp') left 37%/cover;}
+#view-torneios.tournaments-aaa .tca-live .tca-portal-title svg{color:#ff737a;}
+#view-torneios.tournaments-aaa .tca-live .tca-portal-picture img{object-fit:contain;object-position:center 18%;background:radial-gradient(ellipse at top,#4f1d3e,#0c101b 75%);}
+#view-torneios.tournaments-aaa .tca-pagination{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;color:#f5d299;font-size:12px;}
+#view-torneios.tournaments-aaa .tca-back-central{align-self:flex-start;min-height:32px;font-size:11px;}
+#view-torneios.tournaments-aaa #tournament-my-match-alert{margin:0 0 10px;}
+#view-torneios.tournaments-aaa .tca-portal:focus-visible,#view-torneios.tournaments-aaa .tca-day:focus-visible{outline-offset:-3px;}
+/* Acabamento da placa principal: mantém a arte configurada no Pegasus, mas a
+   moldura e a tipografia da Central têm precedência sobre o tema legado. */
+#view-torneios.tournaments-aaa .tournament-arena-title-row{border:2px solid #cda05a!important;border-radius:8px!important;padding:clamp(12px,2vw,22px)!important;min-height:clamp(108px,11vw,154px)!important;}
+#view-torneios.tournaments-aaa .tournament-arena-title-row>div:first-of-type{width:100%;text-align:center;}
+#view-torneios.tournaments-aaa .tournament-arena-title-row .eyebrow{justify-content:center;color:#ffe2a0;}
+#view-torneios.tournaments-aaa .tournament-arena-title-row h1{max-width:1000px;margin:7px auto!important;padding:9px 22px!important;}
+#view-torneios.tournaments-aaa .tournament-arena-title-row h1 span{background:none!important;-webkit-text-fill-color:#ffe3a9!important;color:#ffe3a9!important;text-shadow:0 2px 0 #684011,0 0 14px #f0b75470!important;}
+#view-torneios.tournaments-aaa .tournament-arena-title-row .hero-subtitle{margin:6px auto!important;text-align:center;color:#e7e1d6;}
+#view-torneios.tournaments-aaa .tca-month-controls h3{text-transform:none;}
+@media(min-width:1051px){#view-torneios.tournaments-aaa .tca-day{min-height:52px;}#view-torneios.tournaments-aaa .tca-calendar-title{padding-bottom:8px;}}
+@media(max-width:480px){#view-torneios.tournaments-aaa .tournament-arena-title-row h1{padding:9px 13px!important;}}
+
+/* Square portraits and actual equipped frame, including custom Pegasus art. */
+#view-torneios.tournaments-aaa .tc-champion-card {overflow:visible;gap:16px;}
+#view-torneios.tournaments-aaa .tc-champion-card > .tc-champion-avatar,
+#view-torneios.tournaments-aaa .ta-champions .tc-champion-avatar {
+  flex:0 0 auto; width:56px;height:56px;aspect-ratio:1;display:grid;place-items:center;
+  overflow:visible;border-radius:3px;border:1px solid #c59642;background:#17253e;
+}
+#view-torneios.tournaments-aaa .tc-champion-avatar > .md-avatar-portrait {
+  width:100%;height:100%;aspect-ratio:1;position:relative;display:grid;place-items:center;
+  border-radius:2px;overflow:visible;isolation:isolate;
+}
+#view-torneios.tournaments-aaa .tc-champion-avatar .avatar-image {
+  display:block;width:100%;height:100%;object-fit:cover;border:0;border-radius:2px;
+  clip-path:none;transform:none;box-shadow:none;
+}
+#view-torneios.tournaments-aaa .tc-champion-avatar .tc-champion-initial {font-weight:900;font-size:22px;color:#f1d38a;}
+#view-torneios.tournaments-aaa .ta-champions>div {gap:12px;overflow:visible;}
+#view-torneios.tournaments-aaa .ta-champions .tc-champion-avatar {width:36px;height:36px;}
+#view-torneios.tournaments-aaa .ta-champions .tc-champion-avatar .tc-champion-initial {font-size:16px;}
+@media(max-width:540px){#view-torneios.tournaments-aaa .tc-champion-card {gap:12px;}#view-torneios.tournaments-aaa .tc-champion-card .tc-champion-avatar {width:44px;height:44px;}}

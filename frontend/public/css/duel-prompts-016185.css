@@ -1,0 +1,350 @@
+/* MetaDuel 0.16.185 — instruções, confirmações e janelas de decisão do duelo.
+   Faixa de instrução (tributo, alvo do ataque, avisos), confirmação de desistência,
+   aviso de espera do adversário, botão de reabrir janela e fichas de escolha. Todas as telas. */
+
+/* ---------- Faixa de instrução ---------- */
+.md-action-prompt {
+  --md-tone: #5ee3f5;
+  --md-tone-soft: rgba(94, 227, 245, .16);
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 10px 14px;
+  border: 1px solid var(--md-tone);
+  border-radius: 14px;
+  background:
+    linear-gradient(135deg, var(--md-tone-soft), transparent 55%),
+    linear-gradient(160deg, rgba(10, 16, 28, .96), rgba(4, 8, 16, .96));
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .55), 0 0 18px var(--md-tone-soft), inset 0 1px rgba(255, 255, 255, .06);
+  color: #eef4fb;
+  text-align: left;
+  pointer-events: auto;
+}
+.md-prompt-gold { --md-tone: #ffd57a; --md-tone-soft: rgba(255, 213, 122, .16); }
+.md-prompt-red { --md-tone: #ff6a55; --md-tone-soft: rgba(255, 106, 85, .16); }
+.md-prompt-info { --md-tone: #5ee3f5; --md-tone-soft: rgba(94, 227, 245, .14); }
+.md-prompt-muted { --md-tone: #8f9bb0; --md-tone-soft: rgba(143, 155, 176, .12); }
+
+.md-action-prompt .md-prompt-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .6));
+}
+.md-prompt-muted .md-prompt-icon { opacity: .7; filter: grayscale(.5) drop-shadow(0 2px 6px rgba(0, 0, 0, .6)); }
+.md-prompt-copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.md-prompt-copy strong {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: .02em;
+}
+.md-prompt-copy small {
+  color: #c9d4e2;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+/* Bolinhas de progresso (tributos, banimentos, escolhas múltiplas). */
+.md-prompt-progress {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+}
+.md-prompt-progress > span {
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--md-tone, #ffd57a);
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.md-prompt-progress > span.is-done {
+  background: var(--md-tone, #ffd57a);
+  transform: scale(1.1);
+}
+.md-prompt-progress > b {
+  margin-left: 3px;
+  color: var(--md-tone, #ffd57a);
+  font-size: 14px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.md-prompt-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+.md-action-prompt .md-prompt-actions .btn {
+  min-height: 38px;
+  padding: 7px 16px !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  border-radius: 10px !important;
+  white-space: nowrap;
+}
+.md-action-prompt .md-prompt-confirm:not(:disabled) {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .15), 0 0 16px var(--md-tone-soft);
+}
+
+/* A faixa ocupa a linha inteira da barra de ações; os outros botões vêm abaixo. */
+body.duel-immersive #duel-board-view #selected-card-actions:has(> .md-action-prompt) {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ---------- Fichas de escolha (banir pelo Spirit, materiais de Fusão/Ritual) ---------- */
+.md-choice-chip {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px !important;
+  border: 1px solid rgba(255, 213, 122, .35) !important;
+  border-radius: 999px !important;
+  background: rgba(10, 16, 28, .9) !important;
+  color: #e9eef6;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.md-choice-chip > input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.md-choice-chip::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 213, 122, .7);
+  border-radius: 50%;
+}
+.md-choice-chip:has(> input:checked) {
+  border-color: #ffd57a !important;
+  background: linear-gradient(135deg, rgba(255, 213, 122, .22), rgba(10, 16, 28, .92)) !important;
+}
+.md-choice-chip:has(> input:checked)::before {
+  border-color: #ffd57a;
+  background: radial-gradient(circle, #ffd57a 0 45%, transparent 50%);
+}
+.md-choice-chip:has(> input:focus-visible) { outline: 2px solid #ffd57a; outline-offset: 2px; }
+
+/* ---------- Aviso de espera do adversário ---------- */
+.md-wait-notice {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px 9px 12px !important;
+  border: 1px solid rgba(94, 227, 245, .45) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(160deg, rgba(10, 18, 30, .95), rgba(4, 8, 16, .95)) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .5) !important;
+  color: #dbe6f1 !important;
+  font-size: 13px !important;
+}
+.md-wait-notice strong { color: #fff; }
+.md-wait-notice.is-activation { border-color: rgba(255, 213, 122, .6) !important; }
+.md-wait-icon {
+  width: 24px;
+  height: 24px;
+  animation: md-wait-tick 2.4s ease-in-out infinite;
+}
+@keyframes md-wait-tick {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+
+/* ---------- Janelas de decisão ---------- */
+.activation-window-sigil.has-icon {
+  display: grid !important;
+  place-items: center;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-size: 0 !important;
+}
+.md-shell-icon {
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .6));
+}
+.duel-prompt-minimize {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  width: auto !important;
+  padding: 4px 10px !important;
+}
+.duel-prompt-minimize small {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+#chain-pass-btn:has(> .md-btn-sub),
+.chain-responses .btn:has(> .md-btn-sub) {
+  display: inline-flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  line-height: 1.15;
+}
+.md-btn-sub {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  opacity: .8;
+  text-transform: none;
+}
+.md-choice-progress {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  --md-tone: #ffd57a;
+}
+.md-offering-prompt .md-prompt-progress { --md-tone: #ffd57a; margin-top: 6px; }
+
+/* Botão de reabrir a janela minimizada. */
+.md-prompt-reopen {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 8px !important;
+  border: 1px solid rgba(255, 213, 122, .7) !important;
+  border-radius: 14px !important;
+  background: linear-gradient(160deg, rgba(14, 20, 32, .97), rgba(5, 9, 18, .97)) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .55), 0 0 16px rgba(255, 213, 122, .2) !important;
+  color: #eef4fb !important;
+  text-align: left;
+  animation: md-reopen-pulse 1.8s ease-in-out infinite;
+}
+.md-reopen-icon { width: 36px; height: 36px; }
+.md-reopen-copy { display: flex; flex-direction: column; gap: 1px; }
+.md-reopen-copy small { color: #ffd57a; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.md-reopen-copy strong { color: #fff; font-size: 13px; }
+.md-reopen-cta {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #f3c860, #a8741f);
+  color: #1b1206;
+  font-size: 12px;
+  font-weight: 900;
+}
+@keyframes md-reopen-pulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+/* ---------- Confirmação (desistir etc.) ---------- */
+.md-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: radial-gradient(circle at 50% 45%, rgba(10, 16, 28, .7), rgba(0, 0, 0, .82));
+  animation: md-confirm-fade .18s ease-out both;
+}
+.md-confirm-dialog {
+  --md-tone: #ffd57a;
+  position: relative;
+  width: min(440px, 100%);
+  padding: 26px 24px 20px;
+  border: 1px solid var(--md-tone);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 213, 122, .14), transparent 60%),
+    linear-gradient(170deg, #121a2a, #070b14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .7), 0 0 30px rgba(255, 213, 122, .12);
+  color: #e6edf6;
+  text-align: center;
+  animation: md-confirm-pop .22s cubic-bezier(.2, .8, .3, 1.2) both;
+}
+.md-confirm-dialog.is-danger { --md-tone: #ff6a55; }
+.md-confirm-dialog.is-danger {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 106, 85, .16), transparent 60%),
+    linear-gradient(170deg, #1a1218, #0a0710);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .7), 0 0 30px rgba(255, 106, 85, .14);
+}
+.md-confirm-sigil {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: -52px auto 10px;
+  border: 1px solid var(--md-tone);
+  border-radius: 50%;
+  background: #0b111d;
+  color: var(--md-tone);
+  font-size: 24px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .6);
+}
+.md-confirm-dialog h2 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: .03em;
+}
+.md-confirm-dialog p {
+  margin: 0 0 20px;
+  color: #c7d2df;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.md-confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.md-confirm-actions .btn {
+  min-width: 150px;
+  min-height: 42px;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  border-radius: 11px !important;
+}
+.md-confirm-dialog.is-danger .md-confirm-ok {
+  border-color: #ff6a55 !important;
+  background: linear-gradient(160deg, #e2503c, #8e1f16) !important;
+  color: #fff !important;
+}
+@keyframes md-confirm-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes md-confirm-pop {
+  from { opacity: 0; transform: translateY(10px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Telas pequenas ---------- */
+@media (max-width: 720px), (max-height: 560px) {
+  .md-action-prompt { gap: 8px; padding: 7px 9px; border-radius: 11px; }
+  .md-action-prompt .md-prompt-icon { width: 32px; height: 32px; }
+  .md-prompt-copy strong { font-size: 13px; }
+  .md-prompt-copy small { font-size: 10.5px; }
+  .md-prompt-progress > span { width: 10px; height: 10px; }
+  .md-action-prompt .md-prompt-actions .btn { min-height: 30px; padding: 5px 10px !important; font-size: 11px !important; }
+  .md-action-prompt { flex-wrap: wrap; }
+  .md-prompt-actions { width: 100%; justify-content: flex-end; }
+  .md-shell-icon { width: 32px; height: 32px; }
+  .md-confirm-actions { flex-direction: column-reverse; }
+  .md-confirm-actions .btn { width: 100%; }
+  .duel-prompt-minimize small { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-wait-icon, .md-prompt-reopen, .md-confirm-backdrop, .md-confirm-dialog { animation: none; }
+}

@@ -1,0 +1,2 @@
+/* Keep the existing navigation typography and layout. The dot stays next to the label. */
+.md-reward-notice-label > .md-reward-notice-dot { display: inline-block; flex: 0 0 8px; width: 8px; height: 8px; margin-inline-start: 5px; border-radius: 50%; background: #ff334c; box-shadow: 0 0 0 1px #501322; vertical-align: middle; pointer-events: none; }

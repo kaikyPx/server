@@ -1,0 +1,297 @@
+/* Overlay global de jokenpô/duelo em andamento (fora de /duelo). */
+
+.md-presence-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 28px);
+  background: radial-gradient(circle at 50% 40%, rgba(232, 199, 116, .14), rgba(3, 8, 14, .86) 62%);
+  backdrop-filter: blur(6px);
+  animation: md-presence-fade .28s ease-out;
+}
+
+.md-presence-card {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 460px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  padding: clamp(18px, 3.4vw, 28px);
+  border: 1px solid rgba(232, 199, 116, .55);
+  border-radius: 18px;
+  background:
+    linear-gradient(160deg, rgba(16, 35, 50, .97), rgba(7, 17, 27, .98) 70%),
+    var(--md-panel, #0b1925);
+  box-shadow: 0 0 0 1px rgba(91, 211, 210, .12) inset, 0 24px 70px rgba(0, 0, 0, .6),
+    0 0 46px rgba(232, 199, 116, .22);
+  color: var(--md-text, #e8f0f5);
+  text-align: center;
+  animation: md-presence-rise .38s cubic-bezier(.2, .9, .3, 1.2);
+}
+
+.md-presence-card.is-active { border-color: rgba(91, 211, 210, .6); }
+
+.md-presence-sigil {
+  position: absolute;
+  top: -38px;
+  right: -18px;
+  font-size: 150px;
+  line-height: 1;
+  color: rgba(232, 199, 116, .07);
+  pointer-events: none;
+  animation: md-presence-spin 18s linear infinite;
+}
+
+.md-presence-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.md-presence-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  color: var(--md-gold, #e8c774);
+}
+
+.md-presence-card.is-active .md-presence-kicker { color: var(--md-teal, #5bd3d2); }
+
+.md-presence-card h2 {
+  margin: 12px 0 6px;
+  font-size: clamp(22px, 5vw, 30px);
+  line-height: 1.1;
+}
+
+.md-presence-card h2 span { color: var(--md-gold, #e8c774); }
+
+.md-presence-mode {
+  display: inline-block;
+  padding: 3px 11px;
+  border: 1px solid var(--md-line, rgba(113, 183, 205, .24));
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--md-cyan, #a0eaff);
+}
+
+.md-presence-opponent {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px auto 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(232, 199, 116, .22);
+  border-radius: 14px;
+  background: rgba(3, 10, 17, .55);
+  text-align: left;
+}
+
+/* Especificidade acima de .md-avatar-portrait (width/height 100%) do CSS legado,
+   que pode carregar depois deste arquivo ao voltar da arena. */
+.md-presence-opponent .md-avatar-portrait.md-presence-avatar {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  border-radius: 14px;
+  border: 1px solid rgba(232, 199, 116, .35);
+  background: rgba(16, 35, 50, .9);
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.md-presence-opponent-info { display: grid; gap: 3px; min-width: 0; }
+.md-presence-opponent-info strong {
+  overflow: hidden;
+  font-size: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.md-presence-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  color: var(--md-muted, #8da6b5);
+}
+
+.md-presence-rank {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--md-muted, #8da6b5);
+}
+
+.md-presence-rank img { width: 22px; height: 22px; object-fit: contain; }
+
+.md-presence-desc {
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--md-muted, #8da6b5);
+}
+
+.md-presence-desc strong { color: var(--md-gold, #e8c774); font-variant-numeric: tabular-nums; }
+
+.md-presence-actions { display: grid; gap: 8px; }
+
+.md-presence-enter,
+.md-presence-pill-enter {
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f4d98c, #c99a3c);
+  color: #1b1405;
+  font-weight: 900;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(232, 199, 116, .3);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.md-presence-enter { min-height: 48px; font-size: 15px; animation: md-presence-pulse 2.2s ease-in-out infinite; }
+.md-presence-enter:hover,
+.md-presence-pill-enter:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(232, 199, 116, .45); }
+
+.md-presence-minimize {
+  min-height: 40px;
+  border: 1px solid var(--md-line, rgba(113, 183, 205, .24));
+  border-radius: 12px;
+  background: transparent;
+  color: var(--md-text, #e8f0f5);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.md-presence-minimize:hover { border-color: var(--md-teal, #5bd3d2); }
+
+.md-duel-music-toggle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border: 1px solid var(--md-line, rgba(113, 183, 205, .24));
+  border-radius: 10px;
+  background: rgba(3, 10, 17, .6);
+  cursor: pointer;
+}
+
+.md-duel-music-toggle .md-duel-icon { width: 22px; height: 22px; }
+.md-duel-music-toggle[aria-pressed='false'] { opacity: .65; }
+
+/* ---------- Selo minimizado ---------- */
+
+.md-presence-pill {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 1290;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(420px, calc(100vw - 28px));
+  padding: 6px 6px 6px 8px;
+  border: 1px solid rgba(232, 199, 116, .55);
+  border-radius: 16px;
+  background: linear-gradient(150deg, rgba(16, 35, 50, .97), rgba(7, 17, 27, .98));
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .55), 0 0 24px rgba(232, 199, 116, .2);
+  color: var(--md-text, #e8f0f5);
+  animation: md-presence-rise .3s ease-out;
+}
+
+.md-presence-pill.is-active { border-color: rgba(91, 211, 210, .6); }
+
+.md-presence-pill-body {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.md-presence-opponent.is-compact { margin: 0; padding: 0; border: 0; background: none; gap: 8px; }
+.md-presence-opponent.is-compact .md-avatar-portrait.md-presence-avatar { width: 38px; height: 38px; min-width: 38px; border-radius: 10px; font-size: 16px; }
+.md-presence-opponent.is-compact strong { font-size: 13px; max-width: 120px; }
+
+.md-presence-pill-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  color: var(--md-gold, #e8c774);
+  font-variant-numeric: tabular-nums;
+}
+
+.md-presence-pill.is-active .md-presence-pill-status { color: var(--md-teal, #5bd3d2); }
+.md-presence-pill-music { width: 32px; height: 32px; }
+.md-presence-pill-enter { min-height: 36px; padding: 0 14px; font-size: 12px; }
+
+/* Mobile vertical: o selo fica acima do menu inferior. */
+@media (max-width: 600px) {
+  .md-presence-pill {
+    right: 10px;
+    left: 10px;
+    max-width: none;
+    bottom: calc(env(safe-area-inset-bottom) + 78px);
+  }
+  .md-presence-pill-body { flex: 1; }
+  .md-presence-pill-status { margin-left: auto; }
+  .md-presence-opponent.is-compact strong { max-width: 90px; }
+}
+
+/* Mobile horizontal: tudo compacto, nada que dependa de altura. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .md-presence-card { width: min(100%, 560px); padding: 12px 16px; }
+  .md-presence-sigil { display: none; }
+  .md-presence-card h2 { margin: 4px 0 2px; font-size: 20px; }
+  .md-presence-opponent { margin: 8px auto; padding: 8px 10px; }
+  .md-presence-opponent .md-avatar-portrait.md-presence-avatar { width: 46px; height: 46px; min-width: 46px; }
+  .md-presence-desc { margin-bottom: 10px; font-size: 12px; }
+  .md-presence-actions { grid-template-columns: 2fr 1fr; }
+  .md-presence-enter { min-height: 40px; animation: none; }
+  .md-presence-pill { bottom: max(10px, env(safe-area-inset-bottom)); }
+}
+
+@keyframes md-presence-fade { from { opacity: 0; } }
+@keyframes md-presence-rise { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+@keyframes md-presence-spin { to { transform: rotate(360deg); } }
+@keyframes md-presence-pulse {
+  0%, 100% { box-shadow: 0 8px 24px rgba(232, 199, 116, .3); }
+  50% { box-shadow: 0 8px 34px rgba(232, 199, 116, .6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-presence-backdrop,
+  .md-presence-card,
+  .md-presence-pill,
+  .md-presence-sigil,
+  .md-presence-enter { animation: none; }
+}
+
+body.md-low-fx .md-presence-sigil,
+body.md-low-fx .md-presence-enter { animation: none; }
+
+/* Botão de música no jokenpô (mesma preferência da arena). */
+#janken-view .janken-heading { position: relative; }
+#janken-view .janken-music-toggle { position: absolute; top: 0; right: 0; }

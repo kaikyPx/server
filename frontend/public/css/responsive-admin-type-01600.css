@@ -1,0 +1,14 @@
+/* MetaDuel v0.16.00 — interfaces administrativas legíveis em qualquer tela. */
+body{font-size:clamp(14px,.45vw + 10px,16px);line-height:1.6}
+:where(.hero p,.tile p,.footnote,.rank-name small,.store-row span,.ban-card small,.site-editorial-shortcuts p,.metric em,.tile-head small,.loading,.top-actions span){font-size:clamp(13px,.3vw + 10px,15px)!important;line-height:1.55}
+:where(.eyebrow,.section-label,.brand small,.topbar small,.metric small,.divider-title,.chart-day small){font-size:clamp(11px,.25vw + 9px,12px)!important;letter-spacing:.06em}
+:where(.nav-tab,.sidebar nav button,.side-footer a,button.primary,button.secondary,.ban-actions button,.pagination,.pagination span){font-size:clamp(13px,.35vw + 10px,15px)!important;line-height:1.35}
+:where(label,.tournament-form label,.ban-card strong,.rank-name strong,.rank-val,.ban-selected,.site-editorial-shortcuts strong){font-size:clamp(14px,.3vw + 11px,16px)!important;line-height:1.48}
+:where(input,select,textarea){font-size:clamp(14px,.3vw + 11px,16px)!important;min-height:42px}
+:where(.hero h1){line-height:1.2;overflow-wrap:break-word}
+.tile h2{font-size:clamp(20px,1.5vw,27px)!important;line-height:1.35}
+.metric strong{font-size:clamp(25px,2vw,34px)!important}
+.rank-row,.store-row,.ban-card{min-width:0;overflow-wrap:anywhere}
+@media(max-width:1080px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.admin-shell{display:block}.admin-shell>.sidebar{position:relative;top:auto;width:100%;height:auto;padding:12px}.sidebar nav{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}.nav-tab{min-height:44px;white-space:nowrap;flex:0 0 auto;scroll-snap-align:start}.sidebar .side-footer,.sidebar .section-label{display:none}.content{padding-inline:clamp(12px,3vw,20px)}.dashboard-grid{grid-template-columns:1fr}.tile.wide{grid-column:auto}.tournament-form{grid-template-columns:1fr}.tournament-form .full{grid-column:auto}}
+@media(max-width:480px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{padding:13px}.metric strong{font-size:clamp(22px,5vw,27px)!important}.tile{padding:14px}.topbar{align-items:flex-start;flex-wrap:wrap}.top-actions{width:100%;justify-content:flex-start}.ban-grid{grid-template-columns:minmax(0,1fr)}.ban-card{grid-template-columns:48px minmax(0,1fr)}.ban-card img{max-width:48px}.chart-day small{font-size:10px!important;writing-mode:vertical-rl;transform:rotate(180deg)}}

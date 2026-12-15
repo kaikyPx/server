@@ -1,0 +1,29 @@
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { strict as assert } from 'node:assert';
+import { test } from 'node:test';
+import { DuelLobbyView, DuelLobbyContent, seasonTimeLabel } from '../src/features/duel/components/DuelLobbyView';
+import { queryKeys } from '../src/lib/queryClient';
+import type { DeckSummary } from '../src/features/decks/services/decks.service';
+const decks:DeckSummary[]=[{id:12,name:'Deck Terra',isActive:false,mainCount:40,extraCount:0,sideCount:0},{id:17,name:'Deck Vento',isActive:true,mainCount:42,extraCount:2,sideCount:0,deckboxImageUrl:'/assets/structures/kaiba.svg'}];
+const season={id:3,title:'Ascensão real',status:'active',startAt:'2026-11-01T00:00:00Z',endAt:'2099-12-01T00:00:00Z'};
+const history=[{id:1,opponentName:'FaraóBot',opponentId:null,opponentAvatarUrl:null,ranked:true,result:'win',pointsChange:10,finishedAt:'2026-11-28T12:00:00Z'},{id:2,opponentName:'Rival',opponentId:5,opponentAvatarUrl:'/uploads/avatar.gif',ranked:true,result:'loss',pointsChange:-20,finishedAt:'2026-11-28T11:00:00Z'},{id:3,opponentName:'Amigo',opponentId:6,opponentAvatarUrl:null,ranked:false,result:'win',pointsChange:null,finishedAt:null}];
+const noop=()=>{};
+function render({searching=false,offer=false,empty=false,custom=false,pending=false}: {searching?:boolean;offer?:boolean;empty?:boolean;custom?:boolean;pending?:boolean}={}){
+ const q=new QueryClient({defaultOptions:{queries:{staleTime:Infinity,retry:false}}});
+ q.setQueryData(queryKeys.auth.session,{id:1,username:'Duelista',rating:970});
+ if(!pending){q.setQueryData(queryKeys.decks.mine,{data:empty?[]:decks});q.setQueryData(['duel','lobby','history'],{history:empty?[]:history,limit:100});q.setQueryData(queryKeys.clans.list,{clans:empty?[]:[{id:1,name:'Clã Fênix',tag:'FNX',logoUrl:'/uploads/clan.webp',ratingPoints:900,memberCount:4,capacity:10}]});q.setQueryData(['ranking','active'],{season:empty?null:season,players:empty?[]:[{id:8,username:'Vega',rank:1,rating:1460,seasonPoints:1460,wins:22,losses:10,avatarUrl:'/uploads/vega.gif'}],totalPlayers:1});}
+ q.setQueryData(['home','overview'],{sectionHeroes:custom?[{pageKey:'duelo',published:true,imageUrl:'/uploads/site-posters/12345678901234567890123456789012.webp',imagePosition:'right',title:'Templo dos Duelistas',description:'Descrição configurada'}]:[]});
+ try{return renderToStaticMarkup(<QueryClientProvider client={q}><MemoryRouter>{searching||offer ? <DuelLobbyContent onFindMatch={noop} onCancelMatch={noop} searching={searching} rankedBotAvailable={offer} searchMessage="Buscando adversário ranqueado…"/> : <DuelLobbyView onFindMatch={noop} onCancelMatch={noop}/>}</MemoryRouter></QueryClientProvider>);}finally{q.clear();}
+}
+function tag(html:string,id:string){return (html.match(/<(?:button|select)[^>]*>/g)||[]).find(s=>s.includes(`id="${id}"`))||'';}
+test('lobby renderiza patente real, deck ativo, duas filas e reconexão',()=>{const h=render();assert.match(h,/970/);assert.match(h,/Faltam 180 pontos para Prata/);assert.match(h,/<option value="17" selected="">Deck Vento/);assert.match(h,/ranked-device-aaa.webp/);assert.match(h,/casual-mage-aaa.webp/);assert.ok(tag(h,'return-active-duel-btn'));assert.doesNotMatch(tag(h,'find-match-btn'),/disabled/);assert.doesNotMatch(tag(h,'duel-casual-queue-btn'),/disabled/);assert.doesNotMatch(h,/JOGAR CONTRA BOT/);});
+test('temporada, clã, histórico e ranking refletem dados reais',()=>{const h=render();for(const t of ['Ascensão real','Clã Fênix','4/10 membros','FaraóBot','Vega','1.460','+10 PTS','-20 PTS','/uploads/vega.gif','/uploads/clan.webp','/uploads/avatar.gif'])assert.ok(h.includes(t),t);assert.match(h,/Casual/);});
+test('busca sem autorização não mostra botão de bot',()=>{const h=render({searching:true});assert.match(h,/Buscando adversário ranqueado/);assert.doesNotMatch(h,/JOGAR CONTRA BOT/);assert.match(tag(h,'find-match-btn'),/disabled/);assert.match(tag(h,'duel-casual-queue-btn'),/disabled/);assert.match(tag(h,'duel-deck-select'),/disabled/);assert.ok(tag(h,'cancel-match-btn'));});
+test('oferta do servidor habilita ação voluntária e mostra recompensas exatas',()=>{const h=render({searching:true,offer:true});assert.match(h,/JOGAR CONTRA BOT/);assert.match(h,/Vitória \+10 pts \/ 200 ouro · Derrota −20 pts \/ 100 ouro/);assert.ok(tag(h,'cancel-match-btn'));assert.doesNotMatch(render({offer:true}),/JOGAR CONTRA BOT/);});
+test('sem decks ou dados, não inventa conteúdo e impede iniciar partidas',()=>{const h=render({empty:true});assert.match(tag(h,'find-match-btn'),/disabled/);assert.match(tag(h,'duel-casual-queue-btn'),/disabled/);for(const t of ['Sem temporada ativa','Nenhum deck disponível','Nenhum clã criado ainda','Nenhuma partida finalizada ainda','Ainda não há duelistas classificados'])assert.ok(h.includes(t),t);});
+test('carregamento distinto de ausência de dados',()=>{const h=render({pending:true});assert.match(h,/Carregando decks/);assert.match(h,/Carregando clãs/);assert.match(h,/Carregando ranking/);assert.match(h,/Sincronizando resultados/);});
+test('capa configurada preserva imagem, posição e título do Pegasus',()=>{const h=render({custom:true});assert.match(h,/12345678901234567890123456789012.webp/);assert.match(h,/data-focus="right"/);assert.match(h,/Templo dos <em>Duelistas/);assert.match(h,/Descrição configurada/);});
+test('prazo da temporada não fica negativo nem mostra datas inválidas',()=>{assert.equal(seasonTimeLabel('2026-12-01T00:00:00Z',Date.parse('2026-11-28T00:00:00Z')),'3 dias restantes');assert.equal(seasonTimeLabel('2026-12-01T00:00:00Z',Date.parse('2026-11-30T12:00:00Z')),'Menos de 1 dia restante');assert.equal(seasonTimeLabel('invalid',0),'Prazo indisponível');assert.equal(seasonTimeLabel('2026-11-01T00:00:00Z',Date.parse('2026-12-01T00:00:00Z')),'Prazo encerrado');});

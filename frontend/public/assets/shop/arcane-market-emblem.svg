@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="Emblema arcano original da loja MetaDuel">
+ <defs>
+  <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8d393"/><stop offset=".44" stop-color="#e4a84d"/><stop offset=".66" stop-color="#9b72cd"/><stop offset="1" stop-color="#59d6ff"/></linearGradient>
+  <radialGradient id="b"><stop stop-color="#6848aa" stop-opacity=".36"/><stop offset="1" stop-color="#6848aa" stop-opacity="0"/></radialGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="6"/></filter>
+ </defs>
+ <ellipse cx="235" cy="180" rx="214" ry="147" fill="url(#b)"/>
+ <g transform="translate(238 181)" fill="none" stroke="url(#a)" opacity=".85">
+  <circle r="119" stroke-width="2"/>
+  <circle r="105" stroke-width="1" stroke-dasharray="3 10"/>
+  <circle r="87" stroke-width="2" opacity=".5"/>
+  <g stroke-width="1.2" opacity=".55">
+    <path d="M0 -130 95 95 -95 95 Z"/>
+    <path d="M0 130 95 -95 -95 -95 Z"/>
+    <path d="M-132 0H132M0 -132V132"/>
+  </g>
+  <path d="M-91 1Q0 -86 91 1Q0 88 -91 1Z" fill="#0a1b35" fill-opacity=".74" stroke-width="5"/>
+  <circle r="34" fill="#10375a" stroke-width="6"/>
+  <circle r="13" fill="#65d7e8" stroke-width="4"/>
+  <circle r="5" fill="#fff6dc" stroke="none"/>
+  <g stroke-width="4"><path d="M-115 -125l9 -15 9 15 -9 15z"/><path d="M115 125l9 -15 9 15 -9 15z"/><path d="M-115 125l9 -15 9 15 -9 15z"/><path d="M115 -125l9 -15 9 15 -9 15z"/></g>
+  <path d="M-104 -36q-19 -11 -32 -28M104 -36q19 -11 32 -28" stroke-width="3"/>
+ </g>
+ <g fill="#ffdb83" opacity=".8"><circle cx="49" cy="56" r="3"/><circle cx="428" cy="80" r="3"/><circle cx="406" cy="308" r="3"/><circle cx="86" cy="309" r="3"/></g>
+</svg>

@@ -1,0 +1,46 @@
+{
+  "name": "metaduel",
+  "version": "0.16.14",
+  "private": true,
+  "description": "MetaDuel — jogo de cartas competitivo com fantasia e mitologia do Antigo Egito",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "typecheck:frontend": "npm --prefix frontend run typecheck",
+    "check": "node scripts/check.js",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "import:classic": "node -e \"console.error('Importador antigo desativado. Use npm run catalog:release -- --year 2002');process.exit(1)\"",
+    "import:normals:2003": "node -e \"console.error('Importador antigo desativado. Use npm run catalog:release -- --year 2002');process.exit(1)\"",
+    "audit:cards": "node scripts/audit-card-candidates.js",
+    "audit:effects": "node scripts/audit-enabled-effects.js",
+    "audit:tournament-pack": "node scripts/audit-tournament-pack-membership.js",
+    "audit:tournaments": "node scripts/audit-tournaments.js",
+    "audit:clans": "node scripts/audit-clans.js",
+    "start:lan": "node scripts/start-lan.js",
+    "check:lan": "powershell -ExecutionPolicy Bypass -File .\\scripts\\windows\\check-metaduel-lan.ps1",
+    "grant:diamonds": "node scripts/grant-diamonds.js",
+    "engine:install": "bash engine/ocgcore/build-addon.sh",
+    "catalog:release": "node scripts/ocg-catalog-release.js",
+    "test:ocgcore": "node --test tests/ocgcore-migration.test.js",
+    "engine:build": "bash engine/ocgcore/build-core.sh"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.5",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}

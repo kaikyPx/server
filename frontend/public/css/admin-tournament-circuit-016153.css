@@ -1,0 +1,34 @@
+/* Pegasus: administração dos campeonatos, sem estilos inline. */
+#panel-tournaments .tc-admin-manager{margin-top:17px;border:1px solid #c79c5065}
+#panel-tournaments .tc-admin-manager>p{color:#d6c5a6;line-height:1.55}
+#panel-tournaments .tc-admin-toolbar{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:12px 0}
+#panel-tournaments .tc-admin-toolbar label{min-width:200px;flex:1}
+#panel-tournaments #tc-admin-notice{padding:7px 0;color:#f4d697;font-size:12px}#panel-tournaments #tc-admin-notice.error{color:#ff9999}
+#panel-tournaments .tc-admin-prizes{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(200px,1fr));margin:0;border:0;padding:0}
+#panel-tournaments .tc-admin-prize{min-width:0;display:grid;gap:9px;background:rgba(11,20,38,.58);border:1px solid #c99d5365;border-radius:9px;padding:12px}
+#panel-tournaments .tc-admin-prize legend{font-weight:900;color:#f1c272;letter-spacing:.05em;padding:0 8px}
+#panel-tournaments .tc-admin-prize label{display:grid;gap:5px;min-width:0}
+#panel-tournaments .tc-admin-table-wrap{margin-top:19px;overflow:auto;max-width:100%;color:#e4d4b7;font-size:12px}
+#panel-tournaments .tc-admin-table-wrap h3{color:#ffe1a2;font-size:19px;border-bottom:1px solid #aa875763;padding:0 0 9px}
+#panel-tournaments .tc-admin-table-wrap table{width:100%;border-collapse:collapse;min-width:500px}
+#panel-tournaments .tc-admin-table-wrap td,#panel-tournaments .tc-admin-table-wrap th{text-align:left;border-bottom:1px solid #806f645c;padding:9px 8px}
+#panel-tournaments .tc-admin-table-wrap select{max-width:150px;width:100%;margin:0 5px 5px 0}
+#panel-tournaments .tc-admin-table-wrap button{margin:3px;padding:7px}
+#panel-tournaments .tc-admin-audit-list{display:grid;gap:6px}#panel-tournaments .tc-admin-audit-list>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid #8d6a3f54;padding:6px 0}
+#panel-tournaments .tc-admin-audit-list b{color:#f3c576}#panel-tournaments .tc-admin-audit-list small{color:#adb6c5}
+#panel-tournaments #tc-admin-edit-form[hidden]{display:none!important}
+#panel-tournaments #tc-admin-edit-form input:disabled,#panel-tournaments #tc-admin-edit-form textarea:disabled,#panel-tournaments #tc-admin-edit-form select:disabled{opacity:.65}
+@media(max-width:930px){#panel-tournaments .tc-admin-prizes{grid-template-columns:1fr}}
+
+/* 0.16.160 — Editor de banners por categoria no Pegasus */
+.tc-category-banner-panel{max-width:none}
+.tc-category-banner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:15px}
+.tc-category-banner-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:13px;border:1px solid #a88756;border-radius:11px;background:linear-gradient(140deg,#111b2e,#090d19)}
+.tc-category-banner-card h3{margin:0;color:#ffe4a2}
+.tc-category-banner-card>img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#080c15;border:1px solid #9e772d;border-radius:8px}
+.tc-category-banner-card label{display:flex;flex-direction:column;gap:7px;font-size:12px;color:#dcd4c3}
+.tc-category-banner-card input[type=file]{width:100%;min-width:0}
+.tc-category-banner-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.tc-category-banner-actions button{flex:1 1 145px;min-height:39px}
+#tc-category-banner-status{color:#f0d9a2;margin-top:14px}#tc-category-banner-status.error{color:#ff9d9d}
+@media(max-width:720px){.tc-category-banner-grid{grid-template-columns:minmax(0,1fr)}}

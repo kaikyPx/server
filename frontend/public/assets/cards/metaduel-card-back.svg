@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" role="img" aria-labelledby="title desc">
+  <title id="title">Verso de carta MetaDuel</title>
+  <desc id="desc">Verso original em lápis-lazúli e ouro antigo, com emblema arcano de inspiração egípcia.</desc>
+  <defs>
+    <linearGradient id="obsidian" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102f49"/><stop offset=".48" stop-color="#050d18"/><stop offset="1" stop-color="#0b2235"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0bd"/><stop offset=".28" stop-color="#d8a94f"/><stop offset=".64" stop-color="#80551f"/><stop offset="1" stop-color="#f2d58c"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8ffff"/><stop offset=".42" stop-color="#5ce0ef"/><stop offset="1" stop-color="#176a8b"/>
+    </linearGradient>
+    <radialGradient id="core" cx=".5" cy=".38" r=".65">
+      <stop offset="0" stop-color="#1b6f8d" stop-opacity=".65"/><stop offset=".58" stop-color="#0b2c43" stop-opacity=".55"/><stop offset="1" stop-color="#030914" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 9H18M9 0V18" stroke="#75c9d7" stroke-opacity=".055" stroke-width=".7"/>
+      <path d="M0 0 18 18M18 0 0 18" stroke="#d8a94f" stroke-opacity=".035" stroke-width=".55"/>
+    </pattern>
+    <filter id="blueGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="goldGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="3" y="3" width="294" height="414" rx="13" fill="#020711" stroke="url(#gold)" stroke-width="5"/>
+  <rect x="11" y="11" width="278" height="398" rx="9" fill="url(#obsidian)" stroke="#5ce0ef" stroke-opacity=".46" stroke-width="1.3"/>
+  <rect x="17" y="17" width="266" height="386" rx="6" fill="url(#grid)" stroke="url(#gold)" stroke-opacity=".56" stroke-width="1"/>
+  <path d="M27 95V27H95M205 27H273V95M27 325V393H95M205 393H273V325" fill="none" stroke="url(#gold)" stroke-width="3"/>
+  <path d="M34 88 88 34M212 34 266 88M34 332 88 386M212 386 266 332" fill="none" stroke="#5ce0ef" stroke-opacity=".48" stroke-width="1.2"/>
+  <g fill="none" stroke="url(#gold)" stroke-width="1.6" opacity=".78">
+    <path d="M48 112h22l-11-17Z M252 112h-22l11-17Z M48 308h22l-11 17Z M252 308h-22l11 17Z"/>
+    <path d="M150 35v40m-10-29 10-12 10 12M150 345v40m-10-12 10 12 10-12"/>
+  </g>
+  <circle cx="150" cy="205" r="111" fill="url(#core)"/>
+  <circle cx="150" cy="205" r="103" fill="none" stroke="url(#gold)" stroke-width="2.4"/>
+  <circle cx="150" cy="205" r="93" fill="none" stroke="#5ce0ef" stroke-opacity=".48" stroke-width="1.2" stroke-dasharray="2 6"/>
+  <circle cx="150" cy="205" r="81" fill="none" stroke="url(#gold)" stroke-width="1.2"/>
+  <path d="M150 96 166 151 221 132 199 179 257 205 199 231 221 278 166 259 150 314 134 259 79 278 101 231 43 205 101 179 79 132 134 151Z" fill="#0d334b" fill-opacity=".56" stroke="url(#gold)" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M51 195Q82 160 117 184Q150 150 183 184Q218 160 249 195Q218 250 183 226Q150 261 117 226Q82 250 51 195Z" fill="#071522" stroke="url(#gold)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M78 205Q113 169 150 193Q187 169 222 205Q187 240 150 216Q113 240 78 205Z" fill="none" stroke="url(#cyan)" stroke-width="3.3" stroke-linejoin="round" filter="url(#blueGlow)"/>
+  <path d="M91 205Q120 181 150 199Q180 181 209 205Q180 229 150 211Q120 229 91 205Z" fill="#06121f" stroke="url(#gold)" stroke-width="2"/>
+  <circle cx="150" cy="205" r="14" fill="url(#cyan)" stroke="#e2ffff" stroke-width="1.4" filter="url(#blueGlow)"/>
+  <circle cx="150" cy="205" r="5" fill="#03111c"/>
+  <path d="M150 224V292m-24-21h48m-38 14 14 14 14-14" fill="none" stroke="url(#gold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#goldGlow)"/>
+  <path d="M150 74 160 91 150 107 140 91Z M150 303 160 320 150 337 140 320Z" fill="url(#gold)"/>
+  <text x="150" y="357" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="18" font-weight="700" letter-spacing="2.8" fill="url(#gold)" filter="url(#goldGlow)">METADUEL</text>
+  <path d="M61 369H239" stroke="url(#gold)" stroke-width="1" opacity=".7"/>
+  <text x="150" y="386" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="7" font-weight="600" letter-spacing="2.1" fill="#8fe8ef">O DESTINO É FORJADO</text>
+</svg>

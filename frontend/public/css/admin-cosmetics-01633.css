@@ -1,0 +1,17 @@
+#panel-cosmetics .admin-cosmetics-layout{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,1.3fr);gap:18px;align-items:start}
+#panel-cosmetics .md-admin-cosmetics-list{max-height:70vh;overflow:auto;display:grid;gap:9px}
+#panel-cosmetics .md-admin-cos-item{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid #879bb740;border-radius:10px;background:#0a1222;min-width:0}
+#panel-cosmetics .md-admin-cos-item img{width:54px;height:72px;object-fit:contain;border-radius:5px;flex:none}
+#panel-cosmetics .md-admin-cos-item div{flex:1;min-width:0;overflow-wrap:anywhere}
+#panel-cosmetics .md-admin-cos-item small{display:block;color:#a7bbcb}
+#panel-cosmetics .md-admin-cosmetics-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#panel-cosmetics .md-admin-cosmetics-form label{display:grid;gap:6px;min-width:0}
+#panel-cosmetics .md-admin-cosmetics-form .wide{grid-column:1/-1}
+#panel-cosmetics .md-admin-cosmetics-form input:not([type=checkbox]),#panel-cosmetics .md-admin-cosmetics-form select{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+#panel-cosmetics .md-admin-publish{display:flex!important;align-items:center;gap:12px}
+#panel-cosmetics .md-admin-cos-preview{grid-column:1/-1;display:grid;place-items:center;min-height:135px;border:1px dashed #8190a35c;border-radius:8px}
+#panel-cosmetics .md-admin-cos-preview img{max-width:240px;max-height:160px;object-fit:contain}
+#panel-cosmetics .md-admin-cos-actions{display:flex;gap:12px;flex-wrap:wrap}
+#panel-cosmetics .md-admin-cos-item button{flex:none}
+@media(max-width:1050px){#panel-cosmetics .admin-cosmetics-layout{grid-template-columns:1fr}}
+@media(max-width:520px){#panel-cosmetics .md-admin-cosmetics-form{grid-template-columns:1fr}#panel-cosmetics .md-admin-cosmetics-form label{grid-column:1}}

@@ -1,0 +1,86 @@
+/* MetaDuel 0.16.172 — faixa animada no centro do tabuleiro quando uma fase começa.
+   Só decora: pointer-events desligado, não bloqueia nenhuma ação. */
+.md-phase-banner {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+.md-phase-banner-band {
+  --md-banner-accent: #ffd57a;
+  --md-banner-glow: rgba(255, 196, 80, .45);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: clamp(14px, 2.2vh, 24px) 24px;
+  background: linear-gradient(90deg, transparent 0, rgba(5, 10, 18, .9) 18%, rgba(8, 16, 28, .94) 50%, rgba(5, 10, 18, .9) 82%, transparent 100%);
+  border-top: 2px solid transparent;
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, transparent, var(--md-banner-accent) 30%, var(--md-banner-accent) 70%, transparent) 1;
+  box-shadow: 0 0 40px var(--md-banner-glow);
+  animation: md-phase-band 1.7s cubic-bezier(.2, .8, .2, 1) forwards;
+}
+.md-phase-banner.is-rival .md-phase-banner-band {
+  --md-banner-accent: #ff8f7a;
+  --md-banner-glow: rgba(255, 110, 90, .35);
+}
+.md-phase-banner-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 40%, rgba(255, 255, 255, .22) 50%, transparent 60%);
+  background-size: 250% 100%;
+  animation: md-phase-shine 1.7s ease-out forwards;
+}
+.md-phase-banner-title {
+  color: #fff6dc;
+  font-size: clamp(30px, 4.2vw, 68px);
+  font-weight: 950;
+  line-height: 1;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px var(--md-banner-glow), 0 3px 0 rgba(0, 0, 0, .55);
+  animation: md-phase-title 1.7s cubic-bezier(.2, .8, .2, 1) forwards;
+}
+.md-phase-banner-subtitle {
+  color: var(--md-banner-accent);
+  font-size: clamp(11px, .95vw, 16px);
+  font-weight: 800;
+  letter-spacing: .28em;
+}
+@keyframes md-phase-band {
+  0% { transform: translateX(-100%) skewX(-12deg); opacity: 0; }
+  18% { transform: translateX(0) skewX(0); opacity: 1; }
+  78% { transform: translateX(0) skewX(0); opacity: 1; }
+  100% { transform: translateX(100%) skewX(-12deg); opacity: 0; }
+}
+@keyframes md-phase-title {
+  0%, 12% { letter-spacing: .5em; opacity: 0; }
+  30% { letter-spacing: .12em; opacity: 1; }
+  100% { letter-spacing: .14em; opacity: 1; }
+}
+@keyframes md-phase-shine {
+  0%, 20% { background-position: 150% 0; }
+  70%, 100% { background-position: -50% 0; }
+}
+@keyframes md-phase-fade {
+  0% { opacity: 0; }
+  15%, 80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (max-width: 720px) {
+  .md-phase-banner-band { padding: 10px 12px; }
+  .md-phase-banner-title { font-size: clamp(20px, 7vw, 30px); }
+  .md-phase-banner-subtitle { font-size: 9px; letter-spacing: .18em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-phase-banner-band,
+  .md-phase-banner-title { animation: md-phase-fade 1.7s ease forwards; }
+  .md-phase-banner-band::after { display: none; }
+}

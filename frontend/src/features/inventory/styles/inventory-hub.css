@@ -1,0 +1,124 @@
+/* Hub do Inventário: duas imagens grandes com título abaixo.
+ * Desktop grande/pequeno, tablet, mobile vertical e mobile horizontal. */
+
+.md-inv-hub-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2vw, 32px);
+}
+
+.md-inv-hub-header {
+  text-align: center;
+}
+
+.md-inv-hub-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #f0c77b;
+}
+
+.md-inv-hub-header h1 {
+  margin: 4px 0 0;
+  font-size: clamp(1.3rem, 1rem + 1.2vw, 2.2rem);
+  color: #fff6dc;
+}
+
+.md-inv-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 56px);
+  width: 100%;
+  max-width: 1100px;
+}
+
+.md-inv-hub-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.2vw, 18px);
+  padding: clamp(14px, 2vw, 28px);
+  border-radius: 20px;
+  border: 1px solid rgba(240, 199, 123, 0.3);
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(240, 199, 123, 0.14), transparent 62%),
+    linear-gradient(165deg, rgba(25, 20, 48, 0.86), rgba(11, 9, 23, 0.94));
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.md-inv-hub-card:hover,
+.md-inv-hub-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(240, 199, 123, 0.7);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45), 0 0 26px rgba(240, 168, 45, 0.22);
+}
+
+.md-inv-hub-card-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.md-inv-hub-card-art img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: clamp(220px, 34vw, 460px);
+  object-fit: contain;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.55));
+  transition: transform 220ms ease;
+}
+
+.md-inv-hub-card:hover .md-inv-hub-card-art img {
+  transform: scale(1.04);
+}
+
+.md-inv-hub-card-title {
+  font-family: Cinzel, Outfit, serif;
+  font-size: clamp(1.1rem, 0.9rem + 1vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #f5e7ca;
+  text-align: center;
+}
+
+/* Mobile vertical: um embaixo do outro */
+@media (max-width: 600px) {
+  .md-inv-hub-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .md-inv-hub-card-art img {
+    height: clamp(170px, 42vw, 240px);
+  }
+}
+
+/* Mobile horizontal: lado a lado, imagens limitadas pela altura da tela */
+@media (orientation: landscape) and (max-height: 520px) {
+  .md-inv-hub-container {
+    gap: 10px;
+  }
+  .md-inv-hub-header h1 {
+    font-size: 1.15rem;
+  }
+  .md-inv-hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .md-inv-hub-card {
+    padding: 10px;
+    gap: 6px;
+  }
+  .md-inv-hub-card-art img {
+    height: min(46vh, 200px);
+  }
+  .md-inv-hub-card-title {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,4041 @@
+/* ============================================================================
+ * MetaDuel — Loja Moderna (Tema Obsidiana, Lápis-Lazúli & Ouro)
+ * ============================================================================
+ * Remove caixas/fundos pesados por trás do conteúdo, amplia aproveitamento de
+ * tela e harmoniza todas as abas com a identidade visual do Shell & Topbar.
+ * ============================================================================ */
+
+/* Expande a largura útil da Loja com respiro confortável nas laterais */
+body:not(.duel-immersive):not(.janken-active):not(.deckbuilder-immersive)
+  .app-shell
+  .main-area
+  > #view-loja.md-shop-v2 {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-top: clamp(20px, 2.2vw, 32px) !important;
+  padding-inline: clamp(20px, 3vw, 48px) !important;
+  padding-bottom: 64px !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+}
+
+body:not(.duel-immersive):not(.janken-active):not(.deckbuilder-immersive)
+  .app-shell.md-shell-portrait
+  .main-area
+  > #view-loja.md-shop-v2 {
+  padding-inline: 8px !important;
+  padding-top: 12px !important;
+  padding-bottom: calc(var(--md-bottom-bar-h, 64px) + 24px) !important;
+}
+
+body:not(.duel-immersive):not(.janken-active):not(.deckbuilder-immersive)
+  .app-shell.md-shell-landscape
+  .main-area
+  > #view-loja.md-shop-v2 {
+  padding-inline: 12px !important;
+  padding-top: 10px !important;
+  padding-bottom: 24px !important;
+  gap: 12px !important;
+}
+
+#view-loja.md-shop-v2 {
+  --shop-surface: rgba(18, 15, 36, 0.68);
+  --shop-surface-strong: rgba(14, 11, 28, 0.86);
+  --shop-surface-hover: rgba(28, 22, 54, 0.82);
+  --shop-border: rgba(177, 160, 247, 0.16);
+  --shop-border-gold: rgba(240, 199, 123, 0.34);
+  --shop-gold: #f0c77b;
+  --shop-gold-bright: #ffdb96;
+  --shop-lapis: #a896ff;
+  --shop-text: #f5f2ff;
+  --shop-muted: #a9a2be;
+  --shop-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 1.8vw, 24px);
+  min-width: 0;
+}
+
+/* ============================================================================
+ * 1. Container Translúcido do Cabeçalho + Título + Menu da Loja
+ * ============================================================================ */
+
+#view-loja.md-shop-v2 .md-shop-hero-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(16px, 2vw, 24px) clamp(16px, 2.2vw, 28px);
+  border-radius: 18px;
+  border: 1px solid rgba(240, 199, 123, 0.2);
+  background:
+    radial-gradient(ellipse 68% 90% at 50% 0%, rgba(158, 138, 255, 0.14), transparent 72%),
+    linear-gradient(168deg, rgba(20, 16, 44, 0.56) 0%, rgba(10, 8, 24, 0.66) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 14px 36px rgba(0, 0, 0, 0.32);
+}
+
+#view-loja.md-shop-v2 .md-shop-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  padding: 2px 2px 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible;
+}
+
+#view-loja.md-shop-v2 .md-shop-header.has-cover {
+  min-height: clamp(150px, 15vw, 210px);
+  padding: clamp(20px, 2.4vw, 32px) clamp(20px, 2.6vw, 36px) !important;
+  border-radius: 18px !important;
+  border: 1px solid var(--shop-border-gold) !important;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42) !important;
+}
+
+#view-loja.md-shop-v2 .md-shop-header.has-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    95deg,
+    rgba(9, 7, 18, 0.92) 0%,
+    rgba(14, 11, 28, 0.72) 55%,
+    rgba(9, 7, 18, 0.35) 100%
+  );
+  pointer-events: none;
+}
+
+#view-loja.md-shop-v2 .md-shop-header.has-cover > *:not(.md-section-cover-media) {
+  position: relative;
+  z-index: 2;
+}
+
+#view-loja.md-shop-v2 .md-shop-header-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+#view-loja.md-shop-v2 .md-shop-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--shop-gold);
+}
+
+#view-loja.md-shop-v2 .md-shop-kicker-line {
+  width: 24px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--shop-gold-bright), rgba(240, 199, 123, 0.2));
+}
+
+#view-loja.md-shop-v2 .md-shop-header h1 {
+  margin: 0 !important;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.6vw, 2.55rem) !important;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--shop-text) !important;
+}
+
+#view-loja.md-shop-v2 .md-shop-header h1 span {
+  background: linear-gradient(120deg, #fff1c9 0%, #f0c77b 55%, #d69c42 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+#view-loja.md-shop-v2 .md-shop-header .md-shop-subtitle {
+  margin: 0;
+  max-width: 760px;
+  font-size: clamp(0.85rem, 0.82rem + 0.16vw, 0.96rem);
+  line-height: 1.55;
+  color: var(--shop-muted);
+}
+
+/* ============================================================================
+ * 2. Menu da Loja Remodelado (Frameless, sem BG pesado por trás, sem Diamantes)
+ * ============================================================================ */
+
+#view-loja.md-shop-v2 .md-shop-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  padding: 14px 0 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(240, 199, 123, 0.14) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#view-loja.md-shop-v2 .md-shop-nav-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+#view-loja.md-shop-v2 .md-shop-nav-group--secondary {
+  margin-left: 0;
+}
+
+#view-loja.md-shop-v2 .md-shop-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(177, 160, 247, 0.3) !important;
+  background: linear-gradient(160deg, rgba(31, 25, 62, 0.94), rgba(16, 13, 34, 0.98)) !important;
+  color: #e9e4ff !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.86rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 4px 12px rgba(0, 0, 0, 0.34) !important;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+#view-loja.md-shop-v2 .md-shop-tab-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  object-fit: contain;
+  color: var(--shop-gold);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+  transition: color 160ms ease, transform 160ms ease, filter 160ms ease;
+}
+
+#view-loja.md-shop-v2 .md-shop-tab:hover {
+  color: #ffffff !important;
+  border-color: rgba(240, 199, 123, 0.56) !important;
+  background: linear-gradient(160deg, rgba(46, 36, 88, 0.98), rgba(22, 18, 46, 0.98)) !important;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 220, 0.12),
+    0 8px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+#view-loja.md-shop-v2 .md-shop-tab:hover .md-shop-tab-icon {
+  color: var(--shop-gold-bright);
+}
+
+#view-loja.md-shop-v2 .md-shop-tab.active {
+  color: #fff7df !important;
+  border-color: rgba(240, 199, 123, 0.82) !important;
+  background: linear-gradient(
+    135deg,
+    rgba(138, 98, 36, 0.86) 0%,
+    rgba(68, 48, 128, 0.94) 100%
+  ) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 210, 0.34),
+    0 8px 24px rgba(0, 0, 0, 0.44),
+    0 0 22px rgba(240, 199, 123, 0.22) !important;
+}
+
+#view-loja.md-shop-v2 .md-shop-tab.active .md-shop-tab-icon {
+  color: #ffeaaf;
+}
+
+#view-loja.md-shop-v2 .md-shop-tab--secondary {
+  background: linear-gradient(160deg, rgba(24, 20, 48, 0.94), rgba(13, 10, 28, 0.98)) !important;
+  border-color: rgba(177, 160, 247, 0.24) !important;
+  color: #d7d0f0 !important;
+}
+
+#view-loja.md-shop-v2 .md-shop-tab--secondary.active {
+  color: #fff7df !important;
+  border-color: rgba(240, 199, 123, 0.8) !important;
+}
+
+/* ============================================================================
+ * 3. Títulos de Seção e Páginas Internas (limpos, abertos e proporcionais)
+ * ============================================================================ */
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja#view-loja.md-shop-v2 .market-pages,
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja#view-loja.md-shop-v2 .market-products-section,
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja#view-loja.md-shop-v2 .market-card-grid,
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja#view-loja.md-shop-v2 .store-singles-grid {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* Superfície das seções da Loja (vence a especificidade 2-ID do tema legado cinza) */
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja#view-loja.md-shop-v2:not(#view-duelo):not(#view-decks) .market-page,
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja#view-loja.md-shop-v2:not(#view-duelo):not(#view-decks) .market-page.active {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(14px, 1.8vw, 22px) !important;
+  border-radius: 18px !important;
+  border: 1px solid rgba(240, 199, 123, 0.16) !important;
+  background:
+    radial-gradient(ellipse 72% 38% at 50% 0%, rgba(158, 138, 255, 0.11), transparent 68%),
+    radial-gradient(ellipse 55% 40% at 88% 100%, rgba(240, 199, 123, 0.06), transparent 65%),
+    linear-gradient(172deg, rgba(16, 13, 36, 0.54) 0%, rgba(9, 7, 22, 0.7) 100%) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.06),
+    0 18px 42px rgba(0, 0, 0, 0.36) !important;
+}
+
+/* Botões gráficos de Ação (/assets/shop/*.webp — cards e modais) */
+#view-loja.md-shop-v2 .md-shop-img-btn,
+.md-buy-modal-backdrop .md-shop-img-btn,
+.md-cosmetics-dialog .md-shop-img-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 100%;
+  max-width: 168px;
+  margin-inline: auto;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  line-height: 0;
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+#view-loja.md-shop-v2 .md-shop-img-btn img,
+.md-buy-modal-backdrop .md-shop-img-btn img,
+.md-cosmetics-dialog .md-shop-img-btn img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 150ms ease;
+}
+
+#view-loja.md-shop-v2 .md-shop-img-btn-normal,
+.md-buy-modal-backdrop .md-shop-img-btn-normal,
+.md-cosmetics-dialog .md-shop-img-btn-normal {
+  opacity: 1;
+}
+
+#view-loja.md-shop-v2 .md-shop-img-btn-hover,
+.md-buy-modal-backdrop .md-shop-img-btn-hover,
+.md-cosmetics-dialog .md-shop-img-btn-hover {
+  opacity: 0;
+}
+
+#view-loja.md-shop-v2 .md-shop-img-btn:hover:not(:disabled),
+#view-loja.md-shop-v2 .md-shop-img-btn:focus-visible:not(:disabled),
+.md-buy-modal-backdrop .md-shop-img-btn:hover:not(:disabled),
+.md-buy-modal-backdrop .md-shop-img-btn:focus-visible:not(:disabled),
+.md-cosmetics-dialog .md-shop-img-btn:hover:not(:disabled),
+.md-cosmetics-dialog .md-shop-img-btn:focus-visible:not(:disabled) {
+  transform: translateY(-1px) scale(1.02);
+}
+
+#view-loja.md-shop-v2 .md-shop-img-btn:hover:not(:disabled) .md-shop-img-btn-normal,
+#view-loja.md-shop-v2 .md-shop-img-btn:focus-visible:not(:disabled) .md-shop-img-btn-normal,
+.md-buy-modal-backdrop .md-shop-img-btn:hover:not(:disabled) .md-shop-img-btn-normal,
+.md-buy-modal-backdrop .md-shop-img-btn:focus-visible:not(:disabled) .md-shop-img-btn-normal,
+.md-cosmetics-dialog .md-shop-img-btn:hover:not(:disabled) .md-shop-img-btn-normal,
+.md-cosmetics-dialog .md-shop-img-btn:focus-visible:not(:disabled) .md-shop-img-btn-normal {
+  opacity: 0;
+}
+
+#view-loja.md-shop-v2 .md-shop-img-btn:hover:not(:disabled) .md-shop-img-btn-hover,
+#view-loja.md-shop-v2 .md-shop-img-btn:focus-visible:not(:disabled) .md-shop-img-btn-hover,
+.md-buy-modal-backdrop .md-shop-img-btn:hover:not(:disabled) .md-shop-img-btn-hover,
+.md-buy-modal-backdrop .md-shop-img-btn:focus-visible:not(:disabled) .md-shop-img-btn-hover,
+.md-cosmetics-dialog .md-shop-img-btn:hover:not(:disabled) .md-shop-img-btn-hover,
+.md-cosmetics-dialog .md-shop-img-btn:focus-visible:not(:disabled) .md-shop-img-btn-hover {
+  opacity: 1;
+}
+
+#view-loja.md-shop-v2 .md-shop-img-btn:active:not(:disabled),
+.md-buy-modal-backdrop .md-shop-img-btn:active:not(:disabled),
+.md-cosmetics-dialog .md-shop-img-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+#view-loja.md-shop-v2 .md-shop-img-btn:disabled,
+.md-buy-modal-backdrop .md-shop-img-btn:disabled,
+.md-cosmetics-dialog .md-shop-img-btn:disabled {
+  opacity: 0.42;
+  filter: grayscale(0.65);
+  cursor: not-allowed;
+}
+
+#view-loja.md-shop-v2 .md-shop-img-btn.is-loading:disabled,
+.md-buy-modal-backdrop .md-shop-img-btn.is-loading:disabled,
+.md-cosmetics-dialog .md-shop-img-btn.is-loading:disabled {
+  opacity: 1;
+  filter: none;
+  cursor: progress;
+}
+
+.md-modal-img-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.md-modal-img-btn-row .md-shop-img-btn {
+  max-width: 174px;
+  margin-inline: 0;
+}
+
+.md-modal-price-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(240, 199, 123, 0.28);
+  background: rgba(14, 11, 32, 0.72);
+  font-size: 0.88rem;
+  color: #e6e0f8;
+}
+
+.md-modal-price-banner strong {
+  font-size: 1.05rem;
+  color: #ffdb96;
+}
+
+.md-modal-price-banner .is-insufficient {
+  font-size: 0.78rem;
+  color: #f87171;
+}
+
+.md-buy-currency-confirming {
+  display: block;
+  height: 36px;
+  width: auto;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+/* Cabeçalho em destaque da aba Destaques */
+#view-loja.md-shop-v2 .md-featured-hero-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin: 0 0 18px 0;
+  padding: 16px 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(240, 199, 123, 0.36);
+  background: linear-gradient(
+    135deg,
+    rgba(64, 44, 118, 0.42) 0%,
+    rgba(22, 16, 46, 0.86) 55%,
+    rgba(130, 92, 34, 0.28) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 196, 0.16),
+    0 10px 28px rgba(0, 0, 0, 0.34);
+  box-sizing: border-box;
+}
+
+#view-loja.md-shop-v2 .md-featured-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+#view-loja.md-shop-v2 .md-featured-title-icon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 10px rgba(240, 199, 123, 0.48));
+}
+
+#view-loja.md-shop-v2 .md-featured-title {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: 'Cinzel', Georgia, serif !important;
+  font-size: clamp(1.2rem, 2vw, 1.7rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  background: linear-gradient(100deg, #fff6d6 0%, #f5cb78 52%, #d89b3c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  text-shadow: none;
+}
+
+#view-loja.md-shop-v2 .md-featured-catalog-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 10px 20px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 222, 148, 0.72);
+  background: linear-gradient(135deg, rgba(186, 134, 48, 0.92) 0%, rgba(124, 78, 22, 0.96) 100%);
+  color: #fff9e6;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 220, 0.42),
+    0 6px 20px rgba(202, 146, 48, 0.34);
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+}
+
+#view-loja.md-shop-v2 .md-featured-catalog-cta:hover {
+  transform: translateY(-1px) scale(1.02);
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 230, 0.55),
+    0 10px 26px rgba(240, 199, 123, 0.45);
+}
+
+#view-loja.md-shop-v2 .md-featured-catalog-cta:active {
+  transform: translateY(0) scale(0.98);
+}
+
+#view-loja.md-shop-v2 .md-featured-catalog-arrow {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .md-featured-hero-bar {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  text-align: center;
+  padding: 14px 16px;
+  gap: 12px;
+}
+
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .md-featured-title-wrap {
+  justify-content: center;
+}
+
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .md-featured-title-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .md-featured-title {
+  font-size: 1.15rem !important;
+}
+
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .md-featured-catalog-cta {
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 0.88rem;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-featured-hero-bar {
+  padding: 12px 16px;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-featured-title-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-featured-title {
+  font-size: 1.15rem !important;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-featured-catalog-cta {
+  padding: 8px 16px;
+  font-size: 0.84rem;
+}
+
+/* Mobile (Portrait e Landscape): em Spells e Traps, exibir apenas a tag Spell/Trap e a raridade */
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-portrait #view-loja.md-shop-v2 .market-card[data-card-theme="spell"] .market-card-type,
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-portrait #view-loja.md-shop-v2 .market-card[data-card-theme="trap"] .market-card-type,
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card[data-card-theme="spell"] .market-card-type,
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card[data-card-theme="trap"] .market-card-type {
+  display: none !important;
+}
+
+#view-loja.md-shop-v2 .pack-vitrine-buy-img {
+  max-width: 170px;
+}
+
+#view-loja.md-shop-v2 .structure-buy-img {
+  max-width: 200px;
+}
+
+/* Ícones de moeda inline (ICONE VALOR) */
+#view-loja.md-shop-v2 .md-price-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+#view-loja.md-shop-v2 .md-price-icon--lg {
+  width: 22px;
+  height: 22px;
+}
+
+#view-loja.md-shop-v2 .md-price-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+#view-loja.md-shop-v2 .pack-vitrine-price {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 7px;
+}
+
+#view-loja.md-shop-v2 .market-section-heading,
+#view-loja.md-shop-v2 .market-page-heading,
+#view-loja.md-shop-v2 .pack-vault-list-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin: 0 0 18px !important;
+  padding: 0 0 12px !important;
+  border-bottom: 1px solid rgba(177, 160, 247, 0.12) !important;
+}
+
+#view-loja.md-shop-v2 .market-section-heading .eyebrow,
+#view-loja.md-shop-v2 .market-page-heading .eyebrow,
+#view-loja.md-shop-v2 .pack-vault-list-heading .eyebrow {
+  font-size: 11px !important;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--shop-gold) !important;
+  margin-bottom: 4px;
+}
+
+#view-loja.md-shop-v2 .market-section-heading h2,
+#view-loja.md-shop-v2 .market-page-heading h2,
+#view-loja.md-shop-v2 .pack-vault-list-heading h2 {
+  margin: 0 0 4px !important;
+  font-family: var(--font-serif) !important;
+  font-size: clamp(1.25rem, 1.7vw, 1.65rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.2;
+  color: var(--shop-text) !important;
+}
+
+#view-loja.md-shop-v2 .market-section-heading p,
+#view-loja.md-shop-v2 .market-page-heading p,
+#view-loja.md-shop-v2 .pack-vault-list-heading p {
+  margin: 0 !important;
+  font-size: 0.88rem !important;
+  line-height: 1.5;
+  color: var(--shop-muted) !important;
+}
+
+#view-loja.md-shop-v2 .pack-vault-assurance,
+#view-loja.md-shop-v2 .market-catalog-total {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(74, 222, 154, 0.28);
+  background: rgba(74, 222, 154, 0.08);
+  color: #8be5c4 !important;
+  font-size: 0.74rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+#view-loja.md-shop-v2 .market-catalog-total {
+  border-color: rgba(177, 160, 247, 0.24);
+  background: rgba(158, 138, 255, 0.1);
+  color: #d9ceff !important;
+}
+
+/* ============================================================================
+ * 5. Grade de Cartas (Destaques e Cartas Avulsas)
+ *    6 colunas no Desktop | 3 no Mobile Horizontal | 2 no Mobile Vertical
+ * ============================================================================ */
+
+#view-loja.md-shop-v2 .market-card-grid,
+#view-loja.md-shop-v2 .store-singles-grid {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  min-width: 0;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card {
+  border-radius: 14px !important;
+  border: 1px solid rgba(177, 160, 247, 0.22) !important;
+  background: linear-gradient(165deg, rgba(27, 21, 52, 0.56), rgba(11, 9, 23, 0.7)) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28) !important;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(240, 199, 123, 0.62) !important;
+  box-shadow:
+    0 16px 32px rgba(0, 0, 0, 0.44),
+    0 0 22px rgba(240, 199, 123, 0.14) !important;
+}
+
+/* Topo da carta na vitrine:
+ * Desktop e Mobile Vertical mantêm layout padrão (arte em cima, tags embaixo).
+ * As colunas laterais (.market-card-side-tags) ficam ativas apenas no Mobile Horizontal. */
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card-top {
+  display: block;
+  padding: 0;
+  background: transparent !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card-side-tags {
+  display: none;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card-art {
+  padding: 16px 18px 8px !important;
+  aspect-ratio: 0.7 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card-art img {
+  border-radius: 5px;
+  box-shadow: none !important;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.48));
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card-stats .market-card-tag--spell,
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card-side-tags .market-card-tag--spell {
+  background: rgba(20, 152, 122, 0.34) !important;
+  border-color: rgba(54, 224, 180, 0.55) !important;
+  color: #8bf7dc !important;
+  font-weight: 800;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card-stats .market-card-tag--trap,
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card-side-tags .market-card-tag--trap {
+  background: rgba(204, 58, 130, 0.34) !important;
+  border-color: rgba(244, 114, 178, 0.55) !important;
+  color: #ffb4da !important;
+  font-weight: 800;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card-side-tags .market-card-tag--kind-normal {
+  background: rgba(214, 174, 88, 0.24) !important;
+  border-color: rgba(240, 199, 123, 0.48) !important;
+  color: #ffe5a6 !important;
+  font-weight: 800;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card-side-tags .market-card-tag--kind-efeito {
+  background: rgba(218, 122, 54, 0.28) !important;
+  border-color: rgba(244, 154, 86, 0.52) !important;
+  color: #ffd0a6 !important;
+  font-weight: 800;
+}
+
+/* Padrão de cores translúcido no card inteiro (arte + infos) por Elemento / Magia / Armadilha */
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card[data-card-theme='spell'] {
+  border-color: rgba(45, 212, 168, 0.36) !important;
+  background:
+    radial-gradient(ellipse 85% 55% at 50% 18%, rgba(29, 184, 146, 0.24), transparent 72%),
+    linear-gradient(170deg, rgba(16, 108, 88, 0.22) 0%, rgba(10, 48, 42, 0.34) 55%, rgba(7, 22, 22, 0.56) 100%) !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card[data-card-theme='trap'] {
+  border-color: rgba(236, 98, 162, 0.38) !important;
+  background:
+    radial-gradient(ellipse 85% 55% at 50% 18%, rgba(226, 70, 148, 0.24), transparent 72%),
+    linear-gradient(170deg, rgba(128, 30, 82, 0.22) 0%, rgba(62, 16, 44, 0.34) 55%, rgba(26, 9, 22, 0.56) 100%) !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card[data-card-theme='earth'] {
+  border-color: rgba(196, 134, 72, 0.38) !important;
+  background:
+    radial-gradient(ellipse 85% 55% at 50% 18%, rgba(194, 126, 58, 0.24), transparent 72%),
+    linear-gradient(170deg, rgba(110, 66, 28, 0.22) 0%, rgba(54, 32, 15, 0.34) 55%, rgba(24, 15, 10, 0.56) 100%) !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card[data-card-theme='water'] {
+  border-color: rgba(86, 204, 248, 0.38) !important;
+  background:
+    radial-gradient(ellipse 85% 55% at 50% 18%, rgba(58, 196, 250, 0.22), transparent 72%),
+    linear-gradient(170deg, rgba(24, 102, 152, 0.22) 0%, rgba(12, 46, 76, 0.34) 55%, rgba(8, 20, 34, 0.56) 100%) !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card[data-card-theme='fire'] {
+  border-color: rgba(244, 102, 66, 0.4) !important;
+  background:
+    radial-gradient(ellipse 85% 55% at 50% 18%, rgba(242, 86, 48, 0.24), transparent 72%),
+    linear-gradient(170deg, rgba(132, 38, 20, 0.22) 0%, rgba(64, 20, 12, 0.34) 55%, rgba(28, 10, 10, 0.56) 100%) !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card[data-card-theme='wind'] {
+  border-color: rgba(94, 232, 174, 0.38) !important;
+  background:
+    radial-gradient(ellipse 85% 55% at 50% 18%, rgba(74, 224, 160, 0.22), transparent 72%),
+    linear-gradient(170deg, rgba(26, 108, 80, 0.2) 0%, rgba(14, 52, 42, 0.32) 55%, rgba(8, 24, 22, 0.56) 100%) !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card[data-card-theme='light'] {
+  border-color: rgba(250, 214, 118, 0.4) !important;
+  background:
+    radial-gradient(ellipse 85% 55% at 50% 18%, rgba(250, 214, 112, 0.22), transparent 72%),
+    linear-gradient(170deg, rgba(132, 98, 28, 0.2) 0%, rgba(62, 46, 16, 0.32) 55%, rgba(26, 20, 10, 0.56) 100%) !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card[data-card-theme='dark'] {
+  border-color: rgba(164, 108, 245, 0.4) !important;
+  background:
+    radial-gradient(ellipse 85% 55% at 50% 18%, rgba(152, 84, 236, 0.24), transparent 72%),
+    linear-gradient(170deg, rgba(74, 34, 130, 0.22) 0%, rgba(34, 16, 64, 0.34) 55%, rgba(14, 9, 28, 0.56) 100%) !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card[data-card-theme='divine'] {
+  border-color: rgba(252, 198, 86, 0.46) !important;
+  background:
+    radial-gradient(ellipse 85% 55% at 50% 18%, rgba(250, 194, 72, 0.26), transparent 72%),
+    linear-gradient(170deg, rgba(132, 56, 26, 0.22) 0%, rgba(62, 26, 16, 0.34) 55%, rgba(26, 12, 12, 0.56) 100%) !important;
+}
+
+/* Tags de Spell (jade) e Trap (rosa) */
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card-side-tags .market-card-tag--spell {
+  background: rgba(20, 152, 122, 0.34) !important;
+  border-color: rgba(54, 224, 180, 0.55) !important;
+  color: #8bf7dc !important;
+  font-weight: 800;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .market-card-side-tags .market-card-tag--trap {
+  background: rgba(204, 58, 130, 0.34) !important;
+  border-color: rgba(244, 114, 178, 0.55) !important;
+  color: #ffb4da !important;
+  font-weight: 800;
+}
+
+#view-loja.md-shop-v2 .market-card-copy h3 {
+  cursor: pointer;
+}
+
+#view-loja.md-shop-v2 .market-card-rarity {
+  top: 8px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 8px !important;
+  border-radius: 6px !important;
+  font-size: 0.68rem !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.04em !important;
+  box-sizing: border-box;
+}
+
+#view-loja.md-shop-v2 .market-card-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px !important;
+  padding: 12px 10px !important;
+}
+
+#view-loja.md-shop-v2 .market-card-copy h3 {
+  min-height: 34px;
+  width: 100%;
+  font-size: 0.84rem !important;
+  font-weight: 750 !important;
+  line-height: 1.28 !important;
+  text-align: center;
+  color: var(--shop-text) !important;
+}
+
+#view-loja.md-shop-v2 .market-card-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 5px;
+  min-height: 24px;
+  width: 100%;
+}
+
+#view-loja.md-shop-v2 .market-card-stats > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(177, 160, 247, 0.18) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700;
+  line-height: 1 !important;
+  white-space: nowrap;
+  box-sizing: border-box;
+  color: #cfc8e6 !important;
+  background: rgba(9, 7, 18, 0.66) !important;
+}
+
+#view-loja.md-shop-v2 .market-card-stats > span > span,
+#view-loja.md-shop-v2 .market-card-side-tags > span > span {
+  display: inline !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  line-height: inherit !important;
+  color: inherit !important;
+}
+
+#view-loja.md-shop-v2 .market-card-stats b {
+  font-size: 0.74rem !important;
+  color: var(--shop-gold-bright) !important;
+}
+
+#view-loja.md-shop-v2 .market-card-stock {
+  width: 100%;
+  justify-content: center;
+  gap: 6px;
+  padding-top: 7px;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.05em;
+  color: var(--shop-muted) !important;
+}
+
+#view-loja.md-shop-v2 .market-card-stock strong {
+  font-size: 0.82rem !important;
+  color: #ded2ff !important;
+}
+
+#view-loja.md-shop-v2 .market-card-buy-row {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-items: center !important;
+  width: 100%;
+  gap: 8px !important;
+  padding-top: 4px;
+}
+
+#view-loja.md-shop-v2 .market-card-buy-row .market-card-price-dual {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
+  width: auto !important;
+  max-width: 100%;
+  margin-inline: auto;
+  text-align: center !important;
+  font-size: 0.84rem !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+}
+
+#view-loja.md-shop-v2 .market-card-buy-row .market-card-price-dual > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  width: auto !important;
+}
+
+#view-loja.md-shop-v2 .market-card-buy-row .market-dual-price-gold,
+#view-loja.md-shop-v2 .market-card-buy-row .market-dual-price-diamond {
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+#view-loja.md-shop-v2 .market-card-buy-row .market-dual-price-gold {
+  color: var(--shop-gold-bright) !important;
+  font-weight: 800 !important;
+  font-size: 0.84rem !important;
+}
+
+#view-loja.md-shop-v2 .market-card-buy-row .market-dual-price-sep {
+  color: rgba(177, 160, 247, 0.5) !important;
+  font-weight: 700 !important;
+  font-size: 0.8rem !important;
+}
+
+#view-loja.md-shop-v2 .market-card-buy-row .market-dual-price-diamond {
+  color: #d2bfff !important;
+  font-weight: 800 !important;
+  font-size: 0.84rem !important;
+}
+
+/* Paginação de Destaques e Catálogo */
+#view-loja.md-shop-v2 .md-featured-pagination,
+#view-loja.md-shop-v2 .store-catalog-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px !important;
+  margin-bottom: 16px;
+  border-radius: 12px !important;
+  border: 1px solid var(--shop-border) !important;
+  background: rgba(16, 13, 32, 0.5) !important;
+  box-shadow: none !important;
+  font-size: 0.84rem;
+  color: var(--shop-muted);
+}
+
+#view-loja.md-shop-v2 .store-catalog-pagination {
+  margin-top: 20px;
+  margin-bottom: 0;
+}
+
+/* Promo cards na aba Destaques */
+#view-loja.md-shop-v2 .market-promo-row {
+  gap: 16px;
+  margin-top: 24px;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja#view-loja.md-shop-v2 .market-promo-card {
+  padding: 18px 20px !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--shop-border) !important;
+  background: linear-gradient(135deg, rgba(24, 19, 48, 0.72), rgba(11, 9, 24, 0.84)) !important;
+  gap: 16px;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja#view-loja.md-shop-v2 .market-promo-card.market-promo-gold {
+  border-color: rgba(240, 199, 123, 0.28) !important;
+  background: linear-gradient(135deg, rgba(46, 34, 22, 0.58), rgba(12, 10, 26, 0.86)) !important;
+}
+
+#view-loja.md-shop-v2 .market-promo-icon {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  font-size: 20px;
+}
+
+#view-loja.md-shop-v2 .market-promo-card small {
+  font-size: 0.68rem !important;
+  letter-spacing: 0.14em;
+}
+
+#view-loja.md-shop-v2 .market-promo-card strong {
+  font-size: 1rem !important;
+  color: var(--shop-text);
+}
+
+#view-loja.md-shop-v2 .market-promo-card p {
+  font-size: 0.82rem !important;
+  color: var(--shop-muted);
+}
+
+#view-loja.md-shop-v2 .market-promo-card .btn {
+  font-size: 0.8rem !important;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+}
+
+/* ============================================================================
+ * 6. Barra de Filtros Compacta e Moderna (Cartas Avulsas)
+ * ============================================================================ */
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja.md-shop-v2 .md-singles-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(177, 160, 247, 0.2);
+  background: linear-gradient(160deg, rgba(20, 16, 44, 0.58), rgba(10, 8, 24, 0.68));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+#view-loja.md-shop-v2 .md-singles-search-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 240px;
+  min-width: 0;
+  margin: 0;
+}
+
+#view-loja.md-shop-v2 .md-singles-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+#view-loja.md-shop-v2 .md-singles-search-icon {
+  position: absolute;
+  left: 11px;
+  color: #a9a2be;
+  pointer-events: none;
+}
+
+#view-loja.md-shop-v2 .md-singles-search-box input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 33px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(177, 160, 247, 0.22) !important;
+  background: rgba(9, 7, 18, 0.68) !important;
+  color: #f5f2ff !important;
+  font-size: 0.82rem !important;
+  outline: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+#view-loja.md-shop-v2 .md-singles-search-box input::placeholder {
+  color: #8f87a8;
+}
+
+#view-loja.md-shop-v2 .md-singles-search-box input:focus {
+  border-color: rgba(240, 199, 123, 0.6) !important;
+  background: rgba(9, 7, 18, 0.86) !important;
+}
+
+#view-loja.md-shop-v2 .md-singles-search-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(240, 199, 123, 0.52);
+  background: linear-gradient(135deg, rgba(212, 158, 62, 0.88), rgba(140, 94, 24, 0.92));
+  color: #fff8e4;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 150ms ease, transform 140ms ease;
+}
+
+#view-loja.md-shop-v2 .md-singles-search-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+#view-loja.md-shop-v2 .md-singles-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+#view-loja.md-shop-v2 .md-singles-select {
+  height: 36px;
+  padding: 0 26px 0 10px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(177, 160, 247, 0.2) !important;
+  background-color: rgba(9, 7, 18, 0.68) !important;
+  color: #e4dff7 !important;
+  font-size: 0.78rem !important;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+#view-loja.md-shop-v2 .md-singles-select:hover,
+#view-loja.md-shop-v2 .md-singles-select:focus {
+  border-color: rgba(240, 199, 123, 0.52) !important;
+  background-color: rgba(15, 12, 30, 0.9) !important;
+}
+
+#view-loja.md-shop-v2 .md-singles-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(227, 93, 106, 0.36);
+  background: rgba(227, 93, 106, 0.14);
+  color: #ffc2c8;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease;
+}
+
+#view-loja.md-shop-v2 .md-singles-reset-btn:hover {
+  background: rgba(227, 93, 106, 0.26);
+}
+
+#view-loja.md-shop-v2 .md-singles-count {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(177, 160, 247, 0.16);
+  background: rgba(158, 138, 255, 0.1);
+  color: #d6c8ff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  #view-loja.md-shop-v2 .md-shop-hero-shell {
+    padding: 12px 12px 10px;
+    gap: 10px;
+    border-radius: 14px;
+  }
+
+  #view-loja.md-shop-v2 .md-singles-toolbar {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  #view-loja.md-shop-v2 .md-singles-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+  }
+
+  #view-loja.md-shop-v2 .md-singles-select {
+    width: 100%;
+    height: 34px;
+    font-size: 0.74rem !important;
+  }
+
+  #view-loja.md-shop-v2 .md-singles-count {
+    justify-content: center;
+    height: 34px;
+  }
+}
+
+/* ============================================================================
+ * 7. Boosters (Packs) — Grade Ampla & Cards Obsidiana/Ouro
+ * ============================================================================ */
+
+#view-loja.md-shop-v2 .store-packs-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)) !important;
+  gap: 18px !important;
+  margin: 0 0 24px !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja#view-loja.md-shop-v2 .pack-vitrine-card {
+  gap: 14px;
+  padding: 16px;
+  border-radius: 16px !important;
+  border: 1px solid var(--shop-border) !important;
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(158, 138, 255, 0.14), transparent 58%),
+    linear-gradient(155deg, rgba(24, 19, 46, 0.78), rgba(11, 9, 23, 0.88)) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34) !important;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja#view-loja.md-shop-v2 .pack-vitrine-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(240, 199, 123, 0.55) !important;
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.45),
+    0 0 24px rgba(240, 199, 123, 0.12) !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja#view-loja.md-shop-v2 .pack-vitrine-content {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja#view-loja.md-shop-v2 .pack-vitrine-art {
+  position: relative;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 214px !important;
+  margin: 0 auto !important;
+  padding: 4px 0 !important;
+  box-sizing: border-box !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja#view-loja.md-shop-v2 .pack-vitrine-art::before {
+  display: none !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja#view-loja.md-shop-v2 .pack-vitrine-cover {
+  display: block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.56)) !important;
+}
+
+#view-loja.md-shop-v2 .pack-vitrine-edition {
+  color: #b7a4ff;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+#view-loja.md-shop-v2 .pack-vitrine-name {
+  color: #fff5dc;
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.15vw, 1.12rem);
+}
+
+#view-loja.md-shop-v2 .pack-vitrine-count {
+  color: var(--shop-muted);
+  font-size: 0.78rem;
+}
+
+#view-loja.md-shop-v2 .pack-vitrine-price {
+  color: var(--shop-gold-bright);
+  font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+}
+
+#view-loja.md-shop-v2 .pack-vitrine-view,
+#view-loja.md-shop-v2 .pack-vitrine-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 10px !important;
+  border: 1px solid rgba(177, 160, 247, 0.48) !important;
+  background: linear-gradient(145deg, rgba(118, 86, 224, 0.34), rgba(56, 40, 122, 0.52)) !important;
+  color: #efe9ff !important;
+  font-weight: 800;
+  transition: border-color 150ms ease, background 150ms ease, transform 140ms ease;
+}
+
+#view-loja.md-shop-v2 .pack-vitrine-view:hover:not(:disabled),
+#view-loja.md-shop-v2 .pack-vitrine-info:hover:not(:disabled) {
+  border-color: rgba(212, 194, 255, 0.78) !important;
+  background: linear-gradient(145deg, rgba(138, 104, 242, 0.5), rgba(74, 52, 152, 0.68)) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+#view-loja.md-shop-v2 .pack-vitrine-buy {
+  border-radius: 10px;
+  border: 1px solid rgba(240, 199, 123, 0.68);
+  background: linear-gradient(135deg, #d4a147, #8b601c);
+  color: #fff9e8;
+  box-shadow: inset 0 1px 0 rgba(255, 244, 210, 0.3), 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+#view-loja.md-shop-v2 .pack-vitrine-buy:hover:not(:disabled) {
+  filter: brightness(1.08);
+  border-color: #ffe39c;
+}
+
+/* ============================================================================
+ * 8. Decks Estruturais — Grade Ampla & Cards Modernos
+ * ============================================================================ */
+
+#view-loja.md-shop-v2 .structure-deck-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)) !important;
+  gap: 20px !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja#view-loja.md-shop-v2 .structure-deck-card {
+  border-radius: 16px !important;
+  border: 1px solid var(--shop-border) !important;
+  background: linear-gradient(160deg, rgba(24, 19, 46, 0.78), rgba(11, 9, 23, 0.9)) !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36) !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja#view-loja.md-shop-v2 .structure-deck-card:hover {
+  border-color: rgba(240, 199, 123, 0.58) !important;
+}
+
+/* ============================================================================
+ * 9. Cosméticos — Remove caixa externa pesada, cards respirando na tela toda
+ * ============================================================================ */
+
+#view-loja.md-shop-v2.md-shop-cosmetics-mode .md-shop-header {
+  display: flex !important;
+}
+
+#view-loja.md-shop-v2 #shop-page-cosmetics .md-cosmetics-main {
+  gap: 18px;
+}
+
+#view-loja.md-shop-v2 #shop-page-cosmetics .md-cosmetics-hero {
+  display: none !important;
+}
+
+#view-loja.md-shop-v2 #shop-page-cosmetics .md-cosmetics-tabs {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#view-loja.md-shop-v2 #shop-page-cosmetics .md-cosmetics-tabs button {
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--shop-border);
+  background: rgba(20, 16, 40, 0.55);
+  color: #d6cee8;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: all 150ms ease;
+}
+
+#view-loja.md-shop-v2 #shop-page-cosmetics .md-cosmetics-tabs button.is-active,
+#view-loja.md-shop-v2 #shop-page-cosmetics .md-cosmetics-tabs button:hover {
+  color: #fff6dc;
+  border-color: rgba(240, 199, 123, 0.58);
+  background: linear-gradient(135deg, rgba(240, 199, 123, 0.2), rgba(126, 94, 232, 0.2));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+/* Sem caixa pesada envolvendo todo o catálogo de cosméticos */
+#view-loja.md-shop-v2 #shop-page-cosmetics .md-cosmetics-catalog,
+#view-loja.md-shop-v2 #shop-page-cosmetics .md-cosmetics-rename-section {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+#view-loja.md-shop-v2 #shop-page-cosmetics .md-cosmetics-catalog-heading {
+  border-bottom-color: rgba(177, 160, 247, 0.14);
+  padding-bottom: 12px;
+}
+
+#view-loja.md-shop-v2 #shop-page-cosmetics .md-cosmetics-controls {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--shop-border);
+  background: rgba(16, 13, 33, 0.55);
+  margin: 16px 0 20px;
+}
+
+#view-loja.md-shop-v2 #shop-page-cosmetics .md-cosmetics-controls input,
+#view-loja.md-shop-v2 #shop-page-cosmetics .md-cosmetics-controls select {
+  border-color: rgba(177, 160, 247, 0.22);
+  background: rgba(9, 7, 18, 0.78);
+  border-radius: 9px;
+}
+
+#view-loja.md-shop-v2 #shop-page-cosmetics .md-cosmetics-grid {
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)) !important;
+  gap: 16px !important;
+}
+
+#view-loja.md-shop-v2 #shop-page-cosmetics .md-cosmetic-card {
+  border-radius: 14px;
+  border: 1px solid var(--shop-border);
+  background: linear-gradient(165deg, rgba(25, 20, 48, 0.86), rgba(11, 9, 23, 0.94));
+  padding: 12px;
+  gap: 10px;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+#view-loja.md-shop-v2 #shop-page-cosmetics .md-cosmetic-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(240, 199, 123, 0.52);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+}
+
+#view-loja.md-shop-v2 #shop-page-cosmetics .md-cosmetics-item-art {
+  border-radius: 10px;
+  border-color: rgba(177, 160, 247, 0.16);
+  background: radial-gradient(circle at center, rgba(64, 50, 114, 0.45), rgba(9, 7, 18, 0.92) 82%);
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell #view-loja#view-loja.md-shop-v2 #shop-page-cosmetics .md-rename-form {
+  border-radius: 16px !important;
+  border: 1px solid var(--shop-border-gold) !important;
+  background: rgba(18, 15, 36, 0.72) !important;
+  padding: 24px !important;
+}
+
+/* ============================================================================
+ * 10. Vender Cartas & Histórico
+ * ============================================================================ */
+
+#view-loja.md-shop-v2 .temple-sell-hero {
+  border-radius: 18px !important;
+  border: 1px solid rgba(240, 199, 123, 0.28) !important;
+  background:
+    radial-gradient(ellipse at 85% 30%, rgba(240, 199, 123, 0.12), transparent 55%),
+    linear-gradient(125deg, rgba(25, 20, 48, 0.84), rgba(11, 9, 23, 0.92)) !important;
+  margin-bottom: 20px;
+}
+
+#view-loja.md-shop-v2 .temple-sell-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)) !important;
+  gap: 16px !important;
+}
+
+#view-loja.md-shop-v2 .temple-sell-card {
+  border-radius: 14px !important;
+  border: 1px solid var(--shop-border) !important;
+  background: linear-gradient(165deg, rgba(24, 19, 46, 0.84), rgba(11, 9, 23, 0.94)) !important;
+}
+
+#view-loja.md-shop-v2 .temple-sell-card-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+#view-loja.md-shop-v2 .temple-sell-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+#view-loja.md-shop-v2 .temple-sell-card-actions .md-shop-img-btn--sell {
+  max-width: 132px;
+  margin-inline: 0;
+}
+
+#view-loja.md-shop-v2 .md-economy-history {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+#view-loja.md-shop-v2 .md-economy-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--shop-border);
+  background: rgba(18, 15, 36, 0.62);
+}
+
+#view-loja.md-shop-v2 .md-economy-entry strong {
+  color: var(--shop-text);
+  font-size: 0.92rem;
+}
+
+#view-loja.md-shop-v2 .md-economy-entry small {
+  color: var(--shop-muted);
+  font-size: 0.82rem;
+}
+
+/* ============================================================================
+ * 11. Responsividade (Mobile Horizontal 3 cols, Mobile Vertical 2 cols)
+ * ============================================================================ */
+
+/* Mobile Horizontal (Landscape): 3 colunas, info compacta, ATK/DEF lado a lado, menos espaçamento */
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-shop-hero-shell {
+  padding: 10px 14px;
+  gap: 8px;
+  border-radius: 14px;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-shop-header h1 {
+  font-size: 1.35rem !important;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-shop-header .md-shop-subtitle {
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-shop-nav {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  overflow-x: visible;
+  gap: 5px;
+  padding: 8px 0 0 !important;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-shop-nav-group {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px 6px;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-shop-tab {
+  min-height: 29px;
+  padding: 4px 10px !important;
+  border-radius: 9px !important;
+  font-size: 0.72rem !important;
+  gap: 5px;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-shop-tab-icon {
+  width: 13px;
+  height: 13px;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell.md-shell-landscape
+  #view-loja.md-shop-v2
+  .md-singles-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px 6px;
+  padding: 7px 9px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-singles-search-form {
+  flex: 1 1 175px;
+  max-width: 220px;
+  min-width: 150px;
+  gap: 5px;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-singles-search-icon {
+  left: 8px;
+  width: 13px;
+  height: 13px;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-singles-search-box input {
+  height: 30px;
+  padding: 0 8px 0 26px !important;
+  font-size: 0.72rem !important;
+  border-radius: 8px !important;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-singles-search-btn {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 0.72rem;
+  border-radius: 8px;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-singles-filters {
+  display: contents;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-singles-select {
+  flex: 1 1 92px;
+  width: auto;
+  min-width: 0;
+  height: 30px;
+  padding: 0 20px 0 7px !important;
+  font-size: 0.7rem !important;
+  border-radius: 8px !important;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-singles-reset-btn {
+  height: 30px;
+  padding: 0 8px;
+  font-size: 0.7rem;
+  border-radius: 8px;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-singles-count {
+  height: 30px;
+  padding: 0 8px;
+  font-size: 0.7rem;
+  border-radius: 8px;
+  margin-left: auto;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2:not(#view-duelo):not(#view-decks) .market-page.active {
+  padding: 10px 10px !important;
+  border-radius: 14px !important;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-grid,
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .store-singles-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+
+/* Mobile Horizontal (Landscape): 3 colunas no grid; dentro do card:
+ * Esquerda (ATK/DEF ou Spell/Trap) | Centro (carta) | Direita (Raridade + Normal/Efeito) */
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-top {
+  display: grid;
+  grid-template-columns: minmax(44px, 1fr) 78px minmax(44px, 1fr);
+  align-items: center;
+  gap: 5px;
+  padding: 8px 6px 2px;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-side-tags {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+  max-width: none;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-side-tags .market-card-rarity,
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-side-stat,
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-side-tags .market-card-tag,
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-side-tags .market-card-type {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  max-width: 100% !important;
+  height: 24px;
+  padding: 0 5px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(177, 160, 247, 0.2) !important;
+  background: rgba(9, 7, 18, 0.64) !important;
+  color: #dcd5f5 !important;
+  font-size: 0.62rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.02em !important;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-side-tags .md-shop-inline-icon {
+  width: 11px;
+  height: 11px;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-side-stat small {
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #a9a2be;
+  line-height: 1;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-side-stat b {
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: var(--shop-gold-bright);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-art {
+  aspect-ratio: auto !important;
+  height: 108px !important;
+  padding: 2px !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-rarity--overlay,
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-stats {
+  display: none !important;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-copy {
+  padding: 8px 8px 9px !important;
+  gap: 5px !important;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-copy h3 {
+  min-height: 28px;
+  font-size: 0.78rem !important;
+  line-height: 1.2 !important;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-stats {
+  flex-wrap: nowrap !important;
+  gap: 4px !important;
+  min-height: 20px;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-stats > span {
+  height: 22px;
+  padding: 0 6px !important;
+  font-size: 0.66rem !important;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-stats b {
+  font-size: 0.7rem !important;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-stock {
+  padding-top: 4px;
+  font-size: 0.64rem !important;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-stock strong {
+  font-size: 0.74rem !important;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-buy-row {
+  gap: 5px;
+  padding-top: 2px;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-buy-row .market-card-price-dual {
+  gap: 5px !important;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-buy-row .market-dual-price-gold,
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .market-card-buy-row .market-dual-price-diamond {
+  font-size: 0.76rem !important;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-price-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-shop-img-btn {
+  max-width: 124px;
+}
+
+/* Mobile Horizontal — Packs: card horizontal (capa à esquerda, info e botões à direita) */
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .store-packs-grid {
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)) !important;
+  gap: 10px !important;
+  margin: 0 0 14px !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .pack-vitrine-card {
+  display: grid !important;
+  grid-template-columns: 88px minmax(0, 1fr) !important;
+  grid-template-rows: 1fr auto !important;
+  align-items: center !important;
+  gap: 8px 12px !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 10px 12px !important;
+  border-radius: 12px !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .pack-vitrine-card:hover {
+  transform: none;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .pack-vitrine-content {
+  display: contents !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .pack-vitrine-art {
+  grid-column: 1 !important;
+  grid-row: 1 / span 2 !important;
+  width: 88px !important;
+  height: 124px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .pack-vitrine-cover {
+  position: static !important;
+  inset: auto !important;
+  width: auto !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  transform: none !important;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5)) !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .pack-vitrine-copy {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  align-self: end !important;
+  gap: 2px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .pack-vitrine-edition {
+  font-size: 8.5px !important;
+  letter-spacing: 0.12em !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .pack-vitrine-name {
+  max-width: 100% !important;
+  max-height: calc(2 * 1.2em) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  font-size: 0.88rem !important;
+  line-height: 1.2 !important;
+  text-align: left !important;
+  white-space: normal !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .pack-vitrine-count {
+  font-size: 0.68rem !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .pack-vitrine-price {
+  margin: 2px 0 0 !important;
+  gap: 5px !important;
+  font-size: 1rem !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .pack-vitrine-price .md-price-icon {
+  width: 16px;
+  height: 16px;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .pack-vitrine-actions {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .pack-vitrine-view {
+  width: 100% !important;
+  min-height: 32px !important;
+  height: 32px !important;
+  padding: 0 6px !important;
+  font-size: 9.5px !important;
+  letter-spacing: 0.04em !important;
+  white-space: nowrap !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .pack-vitrine-buy-img {
+  width: 100% !important;
+  max-width: 112px !important;
+  margin: 0 auto !important;
+}
+
+/* Mobile Horizontal — Decks Estruturais: uma coluna, card em linha (arte à esquerda, corpo compacto à direita) */
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .structure-deck-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)) !important;
+  gap: 12px !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .structure-deck-card {
+  display: grid !important;
+  grid-template-columns: minmax(150px, 34%) minmax(0, 1fr) !important;
+  min-height: 0 !important;
+  height: auto !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .structure-deck-card:hover {
+  transform: none;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .structure-deck-art {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .structure-deck-hero-image {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 6px !important;
+  object-fit: contain !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .structure-deck-edition {
+  top: 8px !important;
+  right: 8px !important;
+  left: auto !important;
+  padding: 3px 6px !important;
+  font-size: 7px !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .structure-deck-body {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-content: center !important;
+  gap: 5px 8px !important;
+  min-width: 0 !important;
+  padding: 10px 12px !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .structure-deck-body > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0 !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .structure-deck-body .eyebrow {
+  font-size: 9px !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .structure-deck-body h3 {
+  font-size: 1.05rem !important;
+  line-height: 1.2 !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .structure-deck-body p {
+  min-height: 0 !important;
+  max-height: calc(2 * 1.35em) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  font-size: 0.68rem !important;
+  line-height: 1.35 !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .structure-bonus-row {
+  gap: 6px !important;
+  padding: 4px 6px !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .structure-bonus-item img {
+  width: 26px !important;
+  height: 26px !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .structure-preview-row {
+  gap: 4px !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .structure-mini-card {
+  width: 26px !important;
+  height: 36px !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .structure-deck-meta {
+  padding: 5px 0 !important;
+  font-size: 0.68rem !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .structure-list-button {
+  grid-column: 1 !important;
+  min-height: 34px !important;
+  height: 34px !important;
+  padding: 0 6px !important;
+  font-size: 0.66rem !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .structure-buy-img {
+  grid-column: 2 !important;
+  width: 100% !important;
+  max-width: 112px !important;
+  margin: 0 auto !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .structure-buy-note {
+  font-size: 8.5px !important;
+  line-height: 1.3 !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-landscape #view-loja#view-loja.md-shop-v2 .store-structure-note {
+  margin-top: 10px !important;
+  font-size: 0.72rem !important;
+}
+
+/* Mobile Vertical (Portrait): 2 colunas aproveitando laterais, ATK/DEF lado a lado, nome menor */
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .md-shop-hero-shell {
+  padding: 12px 10px 10px;
+  gap: 10px;
+  border-radius: 14px;
+}
+
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .md-shop-nav {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: center;
+  overflow-x: visible;
+  padding: 10px 0 0 !important;
+  gap: 6px;
+}
+
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .md-shop-nav-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  gap: 6px;
+}
+
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .md-shop-tab {
+  flex: 1 1 auto;
+  min-height: 34px;
+  padding: 6px 9px !important;
+  border-radius: 10px !important;
+  font-size: 0.74rem !important;
+  gap: 5px;
+}
+
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .md-shop-tab-icon {
+  width: 14px;
+  height: 14px;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-portrait #view-loja#view-loja.md-shop-v2:not(#view-duelo):not(#view-decks) .market-page.active {
+  padding: 10px 8px !important;
+  border-radius: 14px !important;
+}
+
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .market-card-grid,
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .store-singles-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+
+html body:not(.duel-immersive):not(.deckbuilder-immersive) .app-shell.md-shell-portrait #view-loja.md-shop-v2 .market-card-art {
+  padding: 12px 15px 6px !important;
+}
+
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .market-card-copy {
+  padding: 10px 8px !important;
+  gap: 6px !important;
+}
+
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .market-card-copy h3 {
+  min-height: 30px;
+  font-size: 0.76rem !important;
+  line-height: 1.24 !important;
+}
+
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .market-card-stats {
+  flex-wrap: nowrap !important;
+  gap: 4px !important;
+  min-height: 20px;
+}
+
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .market-card-rarity {
+  height: 22px;
+  padding: 0 7px !important;
+  font-size: 0.64rem !important;
+}
+
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .market-card-stats > span {
+  height: 22px;
+  padding: 0 6px !important;
+  font-size: 0.64rem !important;
+}
+
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .market-card-stats b {
+  font-size: 0.68rem !important;
+}
+
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .market-card-buy-row .market-card-price-dual {
+  gap: 4px !important;
+}
+
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .market-card-buy-row .market-dual-price-gold,
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .market-card-buy-row .market-dual-price-diamond {
+  font-size: 0.76rem !important;
+}
+
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .md-price-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.app-shell.md-shell-portrait #view-loja.md-shop-v2 .md-shop-img-btn {
+  max-width: 136px;
+}
+
+@media (max-width: 760px) {
+  #view-loja.md-shop-v2 .md-shop-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-x: visible;
+    padding-bottom: 0 !important;
+    gap: 6px;
+  }
+
+  #view-loja.md-shop-v2 .md-shop-nav-group {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  #view-loja.md-shop-v2 .md-shop-tab {
+    min-height: 34px;
+    padding: 6px 10px !important;
+    font-size: 0.74rem !important;
+  }
+
+  #view-loja.md-shop-v2 .store-packs-grid,
+  #view-loja.md-shop-v2 .structure-deck-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  #view-loja.md-shop-v2 .market-promo-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  #view-loja.md-shop-v2 #shop-page-cosmetics .md-cosmetics-grid,
+  #view-loja.md-shop-v2 .temple-sell-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+
+/* ============================================================================
+ * 12. Modal Moderno de Compra de Carta (BuySingleCardModal)
+ * ============================================================================ */
+
+.md-buy-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(5, 4, 14, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: md-buy-fade-in 0.16s ease-out;
+}
+
+@keyframes md-buy-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes md-buy-scale-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.md-buy-modal-card {
+  position: relative;
+  width: min(760px, 95vw);
+  max-height: min(90dvh, 720px);
+  overflow-y: auto;
+  border-radius: 22px;
+  border: 1px solid rgba(240, 199, 123, 0.28);
+  background: linear-gradient(168deg, rgba(22, 18, 46, 0.76) 0%, rgba(12, 9, 26, 0.82) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 28px 72px rgba(0, 0, 0, 0.68);
+  color: #f5f2ff;
+  animation: md-buy-scale-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.md-buy-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid rgba(177, 160, 247, 0.28);
+  background: rgba(16, 13, 34, 0.72);
+  color: #e4dff7;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.md-buy-modal-close:hover {
+  background: rgba(38, 30, 74, 0.92);
+  border-color: rgba(240, 199, 123, 0.65);
+  color: #ffffff;
+  transform: scale(1.04);
+}
+
+.md-buy-modal-grid {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    'art title'
+    'art meta'
+    'art body';
+  column-gap: 24px;
+  row-gap: 12px;
+  padding: 24px 26px;
+  align-items: start;
+}
+
+.md-buy-modal-art-stage {
+  grid-area: art;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  padding: 0;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.md-buy-modal-rarity {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(240, 199, 123, 0.42);
+  background: rgba(9, 7, 18, 0.82);
+  color: #f4df9e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+.md-buy-modal-art-img {
+  width: 100%;
+  max-width: 215px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: none !important;
+  display: block;
+}
+
+.md-buy-modal-no-art {
+  font-size: 56px;
+  color: #d6c5ff;
+}
+
+.md-buy-modal-title {
+  grid-area: title;
+  margin: 0;
+  padding-right: 38px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.22rem, 1.8vw, 1.62rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.md-buy-modal-meta {
+  grid-area: meta;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.md-buy-modal-body {
+  grid-area: body;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  height: 100%;
+}
+
+.md-buy-modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.md-buy-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(177, 160, 247, 0.22);
+  background: rgba(24, 19, 46, 0.78);
+  color: #dcd5f5;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.md-buy-tag--level {
+  border-color: rgba(240, 199, 123, 0.36);
+  color: #ffe3a0;
+}
+
+.md-buy-tag--spell {
+  background: rgba(20, 152, 122, 0.26);
+  border-color: rgba(54, 224, 180, 0.5);
+  color: #8bf7dc;
+}
+
+.md-buy-tag--trap {
+  background: rgba(204, 58, 130, 0.26);
+  border-color: rgba(244, 114, 178, 0.5);
+  color: #ffb4da;
+}
+
+.md-buy-tag--attr {
+  border-color: rgba(240, 199, 123, 0.4);
+  color: #ffe3a0;
+}
+
+.md-buy-tag--owned {
+  background: rgba(158, 138, 255, 0.16);
+  border-color: rgba(177, 160, 247, 0.34);
+  color: #e2d7ff;
+}
+
+.md-buy-modal-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.md-buy-stat-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(177, 160, 247, 0.18);
+  background: rgba(10, 8, 22, 0.65);
+}
+
+.md-buy-stat-box small {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #a9a2be;
+}
+
+.md-buy-stat-box strong {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #ffdb96;
+  font-variant-numeric: tabular-nums;
+}
+
+.md-buy-modal-desc {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(177, 160, 247, 0.14);
+  background: rgba(8, 6, 18, 0.55);
+  max-height: 155px;
+  overflow-y: auto;
+}
+
+.md-buy-modal-desc p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #dcd6ee;
+}
+
+.md-buy-modal-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.md-buy-currency-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 58px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+}
+
+.md-buy-currency-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.md-buy-currency-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.md-buy-currency-btn:disabled {
+  opacity: 0.44;
+  filter: grayscale(0.5);
+  cursor: not-allowed;
+}
+
+.md-buy-currency-btn--gold {
+  border: 1px solid rgba(255, 232, 168, 0.88);
+  background: linear-gradient(145deg, #f9dc8c 0%, #d89e35 50%, #9b6614 100%);
+  color: #1c1103;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 224, 0.7),
+    0 10px 24px rgba(212, 152, 42, 0.34);
+}
+
+.md-buy-currency-btn--diamond {
+  border: 1px solid rgba(162, 226, 255, 0.85);
+  background: linear-gradient(145deg, #74d4ff 0%, #2a85d6 50%, #144084 100%);
+  color: #f4fbff;
+  box-shadow:
+    inset 0 1px 0 rgba(215, 245, 255, 0.62),
+    0 10px 24px rgba(42, 133, 214, 0.36);
+}
+
+.md-buy-currency-icon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+}
+
+.md-buy-currency-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.md-buy-currency-copy small {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.9;
+}
+
+.md-buy-currency-copy strong {
+  font-size: 1.15rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.md-buy-modal-wallet-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(177, 160, 247, 0.14);
+  font-size: 0.8rem;
+  color: #a9a2be;
+}
+
+.md-buy-wallet-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #f5f2ff;
+}
+
+.md-buy-wallet-chip img {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+}
+
+/* Mobile Vertical (Portrait): tudo cabe na tela sem scroll */
+@media (max-width: 680px) and (orientation: portrait) {
+  .md-buy-modal-backdrop {
+    padding: 10px;
+  }
+
+  .md-buy-modal-card {
+    width: min(440px, 95vw);
+    max-height: 92dvh;
+    overflow: hidden;
+    border-radius: 18px;
+  }
+
+  .md-buy-modal-close {
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+
+  .md-buy-modal-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      'art'
+      'title'
+      'meta'
+      'body';
+    gap: 8px;
+    padding: 14px 14px 12px;
+  }
+
+  .md-buy-modal-art-stage {
+    padding: 0;
+  }
+
+  .md-buy-modal-rarity {
+    top: 6px;
+    left: 6px;
+    padding: 3px 7px;
+    font-size: 9px;
+  }
+
+  .md-buy-modal-art-img {
+    max-width: 96px;
+    max-height: 140px;
+    width: auto;
+  }
+
+  .md-buy-modal-title {
+    font-size: 1.02rem;
+    padding-right: 0;
+    text-align: center;
+  }
+
+  .md-buy-modal-meta {
+    gap: 6px;
+    align-items: center;
+  }
+
+  .md-buy-modal-body {
+    gap: 8px;
+  }
+
+  .md-buy-modal-tags {
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .md-buy-tag {
+    padding: 2px 7px;
+    font-size: 0.66rem;
+  }
+
+  .md-buy-modal-stats {
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .md-buy-stat-box {
+    padding: 4px 9px;
+    gap: 6px;
+  }
+
+  .md-buy-stat-box small {
+    font-size: 0.6rem;
+  }
+
+  .md-buy-stat-box strong {
+    font-size: 0.78rem;
+  }
+
+  .md-buy-modal-desc {
+    padding: 8px 10px;
+    max-height: 88px;
+  }
+
+  .md-buy-modal-desc p {
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
+  .md-buy-modal-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 2px;
+  }
+
+  .md-buy-currency-btn {
+    min-height: 46px;
+    padding: 6px 8px;
+    gap: 7px;
+    border-radius: 10px;
+  }
+
+  .md-buy-currency-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .md-buy-currency-copy small {
+    font-size: 0.58rem;
+  }
+
+  .md-buy-currency-copy strong {
+    font-size: 0.92rem;
+  }
+
+  .md-buy-modal-wallet-bar {
+    padding-top: 7px;
+    font-size: 0.72rem;
+    gap: 10px;
+  }
+
+  .md-buy-wallet-chip img {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Mobile Horizontal (Landscape): tags + ATK/DEF à esquerda da carta, info/botões à direita */
+@media (max-height: 540px) and (orientation: landscape) {
+  .md-buy-modal-backdrop {
+    padding: 8px 14px;
+  }
+
+  .md-buy-modal-card {
+    width: min(740px, 95vw);
+    max-height: 92dvh;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+
+  .md-buy-modal-close {
+    top: 8px;
+    right: 8px;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  .md-buy-modal-grid {
+    grid-template-columns: 124px 128px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'meta art title'
+      'meta art body';
+    column-gap: 12px;
+    row-gap: 6px;
+    padding: 12px 14px;
+    align-items: center;
+  }
+
+  .md-buy-modal-meta {
+    align-self: center;
+    gap: 6px;
+  }
+
+  .md-buy-modal-tags {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .md-buy-tag {
+    padding: 3px 7px;
+    font-size: 0.64rem;
+    text-align: center;
+  }
+
+  .md-buy-modal-stats {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .md-buy-stat-box {
+    justify-content: space-between;
+    padding: 3px 8px;
+    gap: 6px;
+  }
+
+  .md-buy-stat-box small {
+    font-size: 0.58rem;
+  }
+
+  .md-buy-stat-box strong {
+    font-size: 0.76rem;
+  }
+
+  .md-buy-modal-art-stage {
+    padding: 0;
+  }
+
+  .md-buy-modal-rarity {
+    top: 5px;
+    left: 5px;
+    padding: 2px 6px;
+    font-size: 8px;
+  }
+
+  .md-buy-modal-art-img {
+    max-width: 120px;
+    max-height: 68dvh;
+    width: auto;
+  }
+
+  .md-buy-modal-title {
+    font-size: 0.98rem;
+    padding-right: 28px;
+    align-self: end;
+  }
+
+  .md-buy-modal-body {
+    gap: 7px;
+    align-self: stretch;
+  }
+
+  .md-buy-modal-desc {
+    padding: 7px 10px;
+    max-height: 86px;
+  }
+
+  .md-buy-modal-desc p {
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .md-buy-modal-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 2px;
+  }
+
+  .md-buy-currency-btn {
+    min-height: 42px;
+    padding: 5px 10px;
+    gap: 8px;
+    border-radius: 10px;
+  }
+
+  .md-buy-currency-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .md-buy-currency-copy small {
+    font-size: 0.56rem;
+  }
+
+  .md-buy-currency-copy strong {
+    font-size: 0.9rem;
+  }
+
+  .md-buy-modal-wallet-bar {
+    padding-top: 5px;
+    font-size: 0.7rem;
+    gap: 10px;
+  }
+
+  .md-buy-wallet-chip img {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* ============================================================================
+ * 13. Ícones de Cartas, Estrelas de Nível e Selects Customizados da Loja
+ * ============================================================================ */
+
+.md-shop-inline-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+#view-loja.md-shop-v2 .market-card-stats .md-shop-inline-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.md-level-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.md-level-stars-num {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.md-level-stars-row {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 1.5px;
+}
+
+.md-level-star-icon {
+  width: 13px;
+  height: 13px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
+.md-level-stars--compact {
+  gap: 3px;
+}
+
+.md-level-stars--compact .md-level-stars-row {
+  gap: 1px;
+}
+
+.md-level-stars--compact .md-level-star-icon {
+  width: 11px;
+  height: 11px;
+}
+
+#view-loja.md-shop-v2 .md-shop-filter-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 9px 0 9px !important;
+  text-align: left;
+}
+
+#view-loja.md-shop-v2 .md-shop-filter-trigger.is-open {
+  border-color: rgba(240, 199, 123, 0.62) !important;
+  background-color: rgba(15, 12, 30, 0.94) !important;
+}
+
+#view-loja.md-shop-v2 .md-shop-filter-trigger-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#view-loja.md-shop-v2 .md-shop-filter-chevron {
+  flex-shrink: 0;
+  color: #a9a2be;
+  transition: transform 150ms ease;
+}
+
+#view-loja.md-shop-v2 .md-shop-filter-trigger.is-open .md-shop-filter-chevron {
+  transform: rotate(180deg);
+  color: var(--shop-gold);
+}
+
+.md-shop-filter-menu {
+  position: fixed;
+  z-index: 13000;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px;
+  overflow-y: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(240, 199, 123, 0.34);
+  background: linear-gradient(168deg, rgba(22, 18, 46, 0.97) 0%, rgba(11, 9, 25, 0.98) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.62);
+}
+
+.md-shop-filter-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #e4dff7;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.md-shop-filter-option:hover {
+  background: rgba(158, 138, 255, 0.16);
+  color: #ffffff;
+}
+
+.md-shop-filter-option.is-selected {
+  background: linear-gradient(135deg, rgba(138, 98, 36, 0.52), rgba(68, 48, 128, 0.62));
+  color: #fff6db;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-shop-filter-trigger {
+  padding: 0 7px !important;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-shop-filter-trigger .md-shop-inline-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.app-shell.md-shell-landscape #view-loja.md-shop-v2 .md-level-stars--compact .md-level-star-icon {
+  width: 10px;
+  height: 10px;
+}
+
+@media (max-width: 680px) and (orientation: portrait) {
+  .md-buy-tag .md-shop-inline-icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .md-buy-tag .md-level-star-icon {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .md-buy-tag .md-shop-inline-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .md-buy-tag .md-level-star-icon {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+/* ============================================================================
+ * 14. Vender Cartas (padronizado), Cosméticos, Modais de Confirmação e Histórico
+ * ============================================================================ */
+
+#view-loja.md-shop-v2 .md-cosmetics-item-art,
+#view-loja.md-shop-v2 .md-cosmetic-card h4 {
+  cursor: pointer;
+}
+
+#view-loja.md-shop-v2 .md-cosmetics-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+}
+
+#view-loja.md-shop-v2 .md-cosmetics-actions .md-shop-img-btn {
+  max-width: 152px;
+}
+
+#view-loja.md-shop-v2 .md-sell-toolbar-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+#view-loja.md-shop-v2 .md-sell-toolbar-bar .md-singles-search-box {
+  flex: 1 1 240px;
+}
+
+#view-loja.md-shop-v2 .md-sell-toolbar-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#view-loja.md-shop-v2 .md-sell-rate-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(240, 199, 123, 0.28);
+  background: rgba(240, 199, 123, 0.08);
+  color: #f3dfb0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#view-loja.md-shop-v2 .md-sell-rate-pill strong {
+  color: var(--shop-gold-bright);
+  font-weight: 800;
+}
+
+#view-loja.md-shop-v2 .md-sell-refresh-btn {
+  border-color: rgba(177, 160, 247, 0.28);
+  background: rgba(158, 138, 255, 0.12);
+  color: #e4dcff;
+}
+
+#view-loja.md-shop-v2 .md-sell-refresh-btn:hover {
+  background: rgba(158, 138, 255, 0.24);
+}
+
+#view-loja.md-shop-v2 .market-card.temple-sell-blocked {
+  opacity: 0.72;
+}
+
+/* Modais de confirmação adicionais (Venda, Cosméticos, Packs, Estruturais, Rename) */
+.md-buy-modal-actions--single {
+  grid-template-columns: 1fr;
+}
+
+.md-buy-modal-card--compact {
+  width: min(440px, 94vw);
+}
+
+.md-confirm-simple-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 24px 20px;
+}
+
+.md-confirm-simple-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #d6d0ea;
+}
+
+.md-confirm-simple-text strong {
+  color: #ffdf9a;
+}
+
+.md-cosmetic-modal-preview {
+  display: grid;
+  place-items: center;
+  width: 196px;
+  height: 196px;
+  border-radius: 14px;
+  border: 1px solid rgba(177, 160, 247, 0.26);
+  background: radial-gradient(circle at center, rgba(66, 52, 120, 0.5), rgba(9, 7, 18, 0.92) 82%);
+  overflow: hidden;
+  padding: 10px;
+}
+
+.md-cosmetic-modal-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.md-cosmetic-modal-symbol {
+  font-size: 54px;
+  font-weight: 800;
+  color: #f0d796;
+}
+
+.md-qty-select {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.md-qty-select-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.md-qty-select-options.has-max {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr);
+}
+
+.md-qty-select-option--max {
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.md-qty-select-option {
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid rgba(177, 160, 247, 0.28);
+  background: rgba(26, 20, 52, 0.82);
+  color: #f5f2ff;
+  font-size: 0.92rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.md-qty-select-option:hover:not(:disabled) {
+  border-color: rgba(240, 199, 123, 0.65);
+  background: rgba(42, 32, 82, 0.94);
+}
+
+.md-qty-select-option.is-active {
+  border-color: rgba(240, 199, 123, 0.85);
+  background: linear-gradient(160deg, rgba(240, 199, 123, 0.28), rgba(120, 84, 24, 0.32));
+  color: #ffe3a0;
+  box-shadow: 0 0 0 1px rgba(240, 199, 123, 0.25) inset;
+}
+
+.md-qty-select-option:focus-visible {
+  outline: 2px solid rgba(240, 199, 123, 0.9);
+  outline-offset: 2px;
+}
+
+.md-qty-select-option:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .md-qty-select-option {
+    height: 30px;
+    font-size: 0.82rem;
+  }
+}
+
+/* Histórico agrupado por dia com dropdown */
+#view-loja.md-shop-v2 .md-history-empty {
+  padding: 22px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--shop-border);
+  background: rgba(14, 11, 28, 0.52);
+  color: var(--shop-muted);
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+#view-loja.md-shop-v2 .md-history-day-group {
+  border-radius: 14px;
+  border: 1px solid rgba(177, 160, 247, 0.2);
+  background: linear-gradient(165deg, rgba(22, 18, 46, 0.68), rgba(11, 9, 25, 0.82));
+  overflow: hidden;
+  transition: border-color 150ms ease;
+}
+
+#view-loja.md-shop-v2 .md-history-day-group.is-open {
+  border-color: rgba(240, 199, 123, 0.34);
+}
+
+#view-loja.md-shop-v2 .md-history-day-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 16px;
+  border: 0;
+  background: transparent;
+  color: #f5f2ff;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 140ms ease;
+}
+
+#view-loja.md-shop-v2 .md-history-day-trigger:hover {
+  background: rgba(158, 138, 255, 0.08);
+}
+
+#view-loja.md-shop-v2 .md-history-day-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #fff3d2;
+}
+
+#view-loja.md-shop-v2 .md-history-day-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#view-loja.md-shop-v2 .md-history-day-count {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(177, 160, 247, 0.22);
+  background: rgba(10, 8, 22, 0.56);
+  color: #c8bfe2;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+#view-loja.md-shop-v2 .md-history-day-chevron {
+  color: var(--shop-gold);
+  transition: transform 160ms ease;
+}
+
+#view-loja.md-shop-v2 .md-history-day-group.is-open .md-history-day-chevron {
+  transform: rotate(180deg);
+}
+
+#view-loja.md-shop-v2 .md-history-day-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 12px 12px;
+  border-top: 1px solid rgba(177, 160, 247, 0.12);
+  padding-top: 10px;
+}
+
+#view-loja.md-shop-v2 .md-history-day-list .md-economy-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(177, 160, 247, 0.14);
+  background: rgba(10, 8, 24, 0.62);
+}
+
+#view-loja.md-shop-v2 .md-history-entry-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+#view-loja.md-shop-v2 .md-history-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#view-loja.md-shop-v2 .md-history-badge--sale {
+  background: rgba(74, 222, 154, 0.16);
+  border: 1px solid rgba(74, 222, 154, 0.4);
+  color: #8af5c4;
+}
+
+#view-loja.md-shop-v2 .md-history-badge--buy {
+  background: rgba(240, 199, 123, 0.16);
+  border: 1px solid rgba(240, 199, 123, 0.4);
+  color: #ffe3a0;
+}
+
+#view-loja.md-shop-v2 .md-history-badge--reward {
+  background: rgba(158, 138, 255, 0.2);
+  border: 1px solid rgba(177, 160, 247, 0.44);
+  color: #dcd0ff;
+}
+
+#view-loja.md-shop-v2 .md-history-badge--topup {
+  background: rgba(86, 204, 248, 0.18);
+  border: 1px solid rgba(86, 204, 248, 0.44);
+  color: #a4e4ff;
+}
+
+#view-loja.md-shop-v2 .md-history-badge--neutral {
+  background: rgba(169, 162, 190, 0.16);
+  border: 1px solid rgba(169, 162, 190, 0.34);
+  color: #d6d0e8;
+}
+
+#view-loja.md-shop-v2 .md-history-entry-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+#view-loja.md-shop-v2 .md-history-entry-info strong {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #f5f2ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#view-loja.md-shop-v2 .md-history-entry-info small {
+  font-size: 0.72rem;
+  color: #a9a2be;
+}
+
+#view-loja.md-shop-v2 .md-history-entry-values {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+#view-loja.md-shop-v2 .md-history-amount {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#view-loja.md-shop-v2 .md-history-amount.is-positive {
+  background: rgba(74, 222, 154, 0.12);
+  border: 1px solid rgba(74, 222, 154, 0.28);
+  color: #8af5c4;
+}
+
+#view-loja.md-shop-v2 .md-history-amount.is-negative {
+  background: rgba(240, 199, 123, 0.12);
+  border: 1px solid rgba(240, 199, 123, 0.28);
+  color: #ffdf9a;
+}
+
+#view-loja.md-shop-v2 .md-history-amount.is-neutral {
+  color: #a9a2be;
+}
+
+@media (max-width: 680px) {
+  .md-cosmetic-modal-preview {
+    width: 112px;
+    height: 112px;
+  }
+
+  #view-loja.md-shop-v2 .md-history-day-list .md-economy-entry {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #view-loja.md-shop-v2 .md-history-entry-values {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* ============================================================================
+ * 15. Modal Showcase de Cartas do Booster / Deck Estrutural (PackDetailsModal)
+ * ============================================================================ */
+
+.md-pack-modal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(1040px, 95vw);
+  max-height: 90dvh;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(240, 199, 123, 0.34);
+  background:
+    radial-gradient(ellipse 70% 35% at 50% 0%, rgba(158, 138, 255, 0.16), transparent 70%),
+    linear-gradient(168deg, rgba(20, 16, 44, 0.96) 0%, rgba(10, 8, 24, 0.98) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.1),
+    0 30px 80px rgba(0, 0, 0, 0.72);
+  color: #f5f2ff;
+  animation: md-buy-scale-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.md-pack-modal-card--structure {
+  width: min(920px, 95vw);
+}
+
+.md-pack-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid rgba(240, 199, 123, 0.16);
+  background: linear-gradient(125deg, rgba(32, 24, 68, 0.62), rgba(12, 9, 28, 0.5));
+  flex-shrink: 0;
+}
+
+.md-pack-modal-header--compact {
+  padding-right: 54px;
+}
+
+.md-buy-currency-btn--gold-multi {
+  border: 1px solid rgba(202, 182, 255, 0.78);
+  background: linear-gradient(145deg, #b898ff 0%, #7c56e0 52%, #472d96 100%);
+  color: #fdfbff;
+  box-shadow:
+    inset 0 1px 0 rgba(242, 234, 255, 0.55),
+    0 10px 24px rgba(124, 86, 224, 0.34);
+}
+
+.md-pack-modal-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 136px;
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+
+.md-pack-modal-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55));
+}
+
+.md-pack-modal-cover-fallback {
+  font-size: 38px;
+  color: var(--shop-gold-bright);
+}
+
+.md-pack-modal-header-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+  padding-right: 34px;
+}
+
+.md-pack-modal-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f0c77b;
+}
+
+.md-pack-modal-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #c6bfd9;
+}
+
+.md-pack-modal-cta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.md-pack-modal-cta {
+  min-height: 46px;
+  padding: 6px 14px;
+  gap: 9px;
+  border-radius: 11px;
+}
+
+.md-pack-modal-cta .md-buy-currency-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.md-pack-modal-cta .md-buy-currency-copy small {
+  font-size: 0.62rem;
+}
+
+.md-pack-modal-cta .md-buy-currency-copy strong {
+  font-size: 0.96rem;
+}
+
+.md-pack-modal-wallet {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(177, 160, 247, 0.2);
+  background: rgba(10, 8, 22, 0.66);
+  font-size: 0.78rem;
+  color: #bcb4d4;
+}
+
+.md-pack-modal-wallet img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.md-pack-modal-wallet strong {
+  color: #fff6de;
+  font-variant-numeric: tabular-nums;
+}
+
+.md-pack-rarity-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 24px;
+  border-bottom: 1px solid rgba(177, 160, 247, 0.14);
+  background: rgba(11, 9, 25, 0.64);
+  flex-shrink: 0;
+}
+
+.md-pack-rarity-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(177, 160, 247, 0.24);
+  background: rgba(24, 19, 48, 0.72);
+  color: #dcd5f5;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.md-pack-rarity-tab span {
+  opacity: 0.72;
+  font-weight: 600;
+}
+
+.md-pack-rarity-tab:hover {
+  border-color: rgba(240, 199, 123, 0.54);
+  color: #ffffff;
+}
+
+.md-pack-rarity-tab.is-active {
+  border-color: rgba(240, 199, 123, 0.85);
+  background: linear-gradient(135deg, rgba(138, 98, 36, 0.78), rgba(68, 48, 128, 0.88));
+  color: #fff8e2;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34);
+}
+
+.md-pack-modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 24px 24px;
+}
+
+.md-pack-modal-empty {
+  text-align: center;
+  color: #a9a2be;
+  padding: 28px 12px;
+  margin: 0;
+}
+
+.md-pack-groups-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.md-pack-rarity-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.md-pack-rarity-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(177, 160, 247, 0.14);
+}
+
+.md-pack-rarity-heading small {
+  font-size: 0.76rem;
+  color: #a9a2be;
+  font-weight: 600;
+}
+
+.md-pack-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.md-pack-card-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(177, 160, 247, 0.2);
+  background: linear-gradient(165deg, rgba(28, 22, 56, 0.72), rgba(11, 9, 25, 0.88));
+  color: #f5f2ff;
+  font-family: var(--font-sans);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.md-pack-card-tile:hover {
+  transform: translateY(-3px);
+  border-color: rgba(240, 199, 123, 0.65);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.44), 0 0 18px rgba(240, 199, 123, 0.14);
+}
+
+.md-pack-card-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 0.69;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.md-pack-card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
+}
+
+.md-pack-card-no-art {
+  font-size: 32px;
+  color: #cbbaff;
+}
+
+.md-pack-card-rarity-badge {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(9, 7, 18, 0.82);
+  border: 1px solid rgba(240, 199, 123, 0.36);
+  color: #f4df9e;
+}
+
+.md-pack-card-qty-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  background: rgba(158, 138, 255, 0.88);
+  color: #ffffff;
+}
+
+.md-pack-card-name {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f2edff;
+}
+
+.md-pack-card-name span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.md-pack-card-name .md-shop-inline-icon {
+  width: 13px;
+  height: 13px;
+}
+
+/* Zoom lightbox ao clicar em uma carta dentro do PackDetailsModal */
+.md-pack-zoom-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(5, 4, 14, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.md-pack-zoom-card {
+  position: relative;
+  width: min(620px, 94%);
+  max-height: 84dvh;
+  overflow-y: auto;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(240, 199, 123, 0.42);
+  background: linear-gradient(168deg, rgba(24, 19, 52, 0.96), rgba(10, 8, 24, 0.98));
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+}
+
+.md-pack-zoom-grid {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.md-pack-zoom-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.md-pack-zoom-art img {
+  width: 100%;
+  max-width: 185px;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+
+.md-pack-zoom-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding-right: 28px;
+}
+
+.md-pack-zoom-info h4 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .md-pack-cards-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .md-pack-modal-card {
+    width: 96vw;
+    max-height: 92dvh;
+    border-radius: 16px;
+  }
+
+  .md-pack-modal-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 14px 14px 12px;
+  }
+
+  .md-pack-modal-cover {
+    width: 72px;
+    height: 102px;
+  }
+
+  .md-pack-modal-header-copy {
+    align-items: center;
+    padding-right: 0;
+  }
+
+  .md-pack-modal-cta-row {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .md-pack-modal-wallet {
+    margin-left: 0;
+  }
+
+  .md-pack-rarity-tabs {
+    padding: 8px 12px;
+    justify-content: center;
+  }
+
+  .md-pack-modal-body {
+    padding: 12px 12px 18px;
+  }
+
+  .md-pack-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .md-pack-zoom-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .md-pack-zoom-art img {
+    max-width: 132px;
+  }
+
+  .md-pack-zoom-info {
+    align-items: center;
+    padding-right: 0;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .md-pack-modal-header {
+    flex-direction: row;
+    text-align: left;
+    gap: 14px;
+    padding: 10px 14px;
+  }
+
+  .md-pack-modal-cover {
+    width: 58px;
+    height: 82px;
+  }
+
+  .md-pack-modal-desc {
+    display: none;
+  }
+
+  .md-pack-cards-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .md-pack-zoom-grid {
+    grid-template-columns: 130px minmax(0, 1fr);
+    text-align: left;
+    align-items: center;
+  }
+
+  .md-pack-zoom-info {
+    align-items: flex-start;
+  }
+}

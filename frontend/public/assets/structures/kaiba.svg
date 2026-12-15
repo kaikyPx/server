@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="Dragão Branco lendário">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06152c"/><stop offset=".54" stop-color="#154976"/><stop offset="1" stop-color="#050b1c"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5ca"/><stop offset=".32" stop-color="#b8f5ff"/><stop offset=".7" stop-color="#2aa9ff"/><stop offset="1" stop-color="#fff9d8"/></linearGradient>
+<radialGradient id="aura"><stop stop-color="#b8f5ff" stop-opacity=".55"/><stop offset=".54" stop-color="#b8f5ff" stop-opacity=".12"/><stop offset="1" stop-color="#2aa9ff" stop-opacity="0"/></radialGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
+<pattern id="rune" width="42" height="42" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V42M0 0H42" stroke="#b8f5ff" stroke-opacity=".12" stroke-width="1"/></pattern>
+</defs>
+<rect width="900" height="520" fill="url(#bg)"/><rect width="900" height="520" fill="url(#rune)"/>
+<ellipse cx="660" cy="255" rx="300" ry="270" fill="url(#aura)"/>
+<circle cx="660" cy="250" r="220" stroke="#b8f5ff" stroke-opacity=".24" stroke-width="2"/>
+<circle cx="660" cy="250" r="184" stroke="#b8f5ff" stroke-opacity=".15" stroke-width="1" stroke-dasharray="8 15"/>
+<path d="M30 40h135M30 40v82M870 40H735M870 40v82M30 480h135M30 480v-82M870 480H735M870 480v-82" fill="none" stroke="#b8f5ff" stroke-width="3" opacity=".6"/>
+<path d="M0 470c205-110 380-53 515-68S778 355 900 433v87H0z" fill="#050b16" fill-opacity=".58"/>
+<g transform="translate(350 12)">
+<!-- white dragon with wings -->
+<path d="M245 270 68 42l46 188 98 75-110-24 96 84 126 38 178-70 89-108-169 23-72-133-40 118z" fill="#d0f3ff" stroke="#78c4fc" stroke-width="10" stroke-linejoin="round"/>
+<path d="M199 300 84 80l46 137 118 75M375 249l138-155-88 168M238 338l-107-22 125 77" fill="none" stroke="#0a4e98" stroke-width="11"/>
+<path d="M248 355Q222 241 288 157l53-56 67 76 96 12-69 43 41 69-113 98z" fill="#e2f7ff" stroke="url(#metal)" stroke-width="11"/>
+<path d="M332 111l28-66 17 68M369 121l63-54-19 68M418 172l57-11-31 32" fill="#b6e9ff" stroke="#80baf9" stroke-width="8"/>
+<path d="M357 206l48 5-39 13" fill="#00cefc"/><circle cx="398" cy="216" r="9" fill="#156bfc"/>
+<path d="M331 266l40 27 42-19-25 65-67 20-41-54" fill="#0f3c7e" stroke="#c9f5ff" stroke-width="8"/>
+<path d="M205 220l-65-78-10 50 88 100" stroke="#f0f9ff" stroke-width="12"/>
+</g>
+<g font-family="Georgia,'Times New Roman',serif" text-anchor="start">
+<text x="48" y="98" fill="#b8f5ff" font-size="24" letter-spacing="5" font-weight="bold">META DUEL  ·  DECK ESTRUTURAL</text>
+<text x="48" y="185" fill="#fff9eb" font-size="72" letter-spacing="1" font-weight="bold">KAIBA</text>
+<text x="48" y="253" fill="#b8f5ff" font-size="72" letter-spacing="1" font-weight="bold">DRAGÃO</text>
+<path d="M48 275h350" stroke="url(#metal)" stroke-width="3"/>
+<text x="48" y="315" fill="#dfdbe7" font-size="25" font-family="Arial,sans-serif" letter-spacing="2">BRANCO</text>
+</g><rect x="20" y="18" width="860" height="484" rx="26" fill="none" stroke="#b8f5ff" stroke-opacity=".38" stroke-width="3"/>
+</svg>

@@ -1,0 +1,18 @@
+/* Visual-only markers: do not intercept targeting or clicks. No perpetual animation. */
+#duel-board-view .md-visual-blocked{border-color:#ee7887!important;background:repeating-linear-gradient(135deg,#421f31a6 0 5px,#181521b0 5px 10px)!important;}
+#duel-board-view .md-visual-zone-lock,#duel-board-view .md-visual-relation{position:absolute;z-index:5;pointer-events:none;display:flex;align-items:center;justify-content:center;line-height:1.1;font-weight:800;}
+#duel-board-view .md-visual-zone-lock{inset:0;flex-direction:column;gap:2px;color:#ffd7dc;text-shadow:0 1px 3px #000;font-size:clamp(15px,2.5vw,27px);}
+#duel-board-view .md-visual-zone-lock small{font-size:clamp(7px,1vw,10px);}
+#duel-board-view .md-visual-relation{top:2px;left:2px;max-width:90%;overflow:hidden;padding:2px 4px;background:#151c2b;color:#ffe4a0;border:1px solid #cda45d;border-radius:4px;font-size:clamp(8px,1.1vw,12px);}
+#duel-board-view .opponent-hand-backs .is-revealed{outline:1px solid #f3d28c;outline-offset:-1px;}
+
+.md-target-arrows .md-arrow-relation{--md-arrow:#f0c873;}
+.md-target-arrows .md-arrow-relation .md-arrow-line{stroke-width:2.5;animation:none;}
+.md-target-arrows .md-arrow-relation .md-arrow-head{animation:none;}
+.md-target-arrows .md-arrow-relation .md-arrow-glow{display:none;}
+
+#duel-board-view [data-public-top="true"] .md-reveal-close{pointer-events:auto;margin-left:auto;padding:5px 9px;border:1px solid #cda45d;border-radius:4px;background:#141322;color:#ffe4a0;cursor:pointer;font-size:11px;}
+#duel-board-view [data-public-top="true"] .stern-mystic-reveal-cards{pointer-events:auto;overscroll-behavior:contain;touch-action:pan-y;}
+
+#duel-board-view .md-visual-deck-reversed{position:absolute;top:3px;left:3px;z-index:5;color:#ffe1a0;background:#161526;border:1px solid #cba65f;border-radius:4px;padding:1px 4px;font-weight:bold;pointer-events:none;font-size:clamp(10px,1.4vw,17px)}
+.md-ghost-tribute .md-flash{background:#ffdf88!important}

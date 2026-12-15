@@ -1,0 +1,12 @@
+import type { AdminRewardPayload } from '@/features/admin/services/admin-content.service';
+import type { MissionRewardVisual } from '@/features/missions/services/missions.service';
+export type Track = 'free' | 'premium';
+export type PassMission = { id: number; title: string; cadence: 'daily'|'weekly'|'monthly'|'pass'; metric: string; target: number; xp: number; progress?: number; claimed?: boolean; ready?: boolean; periodEnds?: number };
+export type PassAward = {kind:'trophy'|'medal';title:string;imageUrl:string};
+export type PassReward = AdminRewardPayload & {award?:PassAward};
+export type ClaimedPassAward = PassAward & {id:string;passTitle:string;level:number;track:Track};
+export type PassLevel = { level: number; free: PassReward|null; premium: PassReward|null };
+export type BattlePass = { id: number; revision: number; published: boolean; title: string; description: string; image: string; starts: number; ends: number; xpPerLevel: number; price: number; levels: PassLevel[]; missions: PassMission[] };
+export type PassStatus = {pass: BattlePass|null; serverNow: number; nextStart?: number|null; level?: number; xp?: number; premium?: boolean; claims?: string[]; visuals?: Array<{level:number;track:Track;rewardVisuals:MissionRewardVisual[]}>};
+export const cadenceNames = {daily:'Diária',weekly:'Semanal',monthly:'Mensal',pass:'Durante o passe'};
+export const metricNames: Record<string,string> = {duels:'Duelos com recompensa',wins:'Vitórias com recompensa',ranked_duels:'Duelos ranqueados',ranked_wins:'Vitórias ranqueadas',boosters:'Abrir boosters na loja',cards_bought:'Comprar cartas avulsas',logins:'Resgates de login',shop_orders:'Compras na loja'};

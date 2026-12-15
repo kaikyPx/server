@@ -1,0 +1,112 @@
+/* MetaDuel 0.16.129 — menu compacto da arena. Não altera a grade nem o motor. */
+#duel-board-view #duel-menu-panel[hidden] { display:none!important; }
+body.duel-immersive #duel-board-view .duel-settings-menu {
+  box-sizing:border-box!important;position:fixed!important;top:174px!important;left:20px!important;
+  right:auto!important;bottom:auto!important;width:max-content!important;height:auto!important;
+  z-index:420!important;pointer-events:auto!important;isolation:isolate;
+}
+body.duel-immersive #duel-board-view #duel-menu-toggle {
+  box-sizing:border-box!important;display:inline-flex!important;gap:7px!important;align-items:center!important;
+  justify-content:center!important;position:relative!important;cursor:pointer!important;
+  min-height:38px!important;min-width:88px!important;height:auto!important;max-height:46px!important;
+  padding:8px 12px!important;border:1px solid rgba(97,231,209,.72)!important;
+  border-radius:10px!important;color:#e7fff4!important;background:rgba(4,21,26,.96)!important;
+  font-weight:800!important;font-size:11px!important;line-height:1.2!important;font-family:inherit!important;letter-spacing:.025em!important;
+  box-shadow:0 4px 15px rgba(0,0,0,.52),inset 0 1px 0 rgba(190,255,229,.08)!important;
+  pointer-events:auto!important;touch-action:manipulation!important;
+}
+body.duel-immersive #duel-board-view #duel-menu-toggle[aria-expanded="true"] {
+  background:rgba(8,52,59,.98)!important;border-color:#92f5d6!important;
+}
+body.duel-immersive #duel-board-view .duel-menu-glyph {font-size:17px!important;line-height:1!important;}
+body.duel-immersive #duel-board-view #duel-menu-toggle:focus-visible,
+body.duel-immersive #duel-board-view .duel-menu-panel button:focus-visible {outline:2px solid #a5fff1!important;outline-offset:2px!important;}
+body.duel-immersive #duel-board-view .duel-menu-panel {
+  box-sizing:border-box!important;position:absolute!important;top:calc(100% + 8px)!important;
+  left:0!important;right:auto!important;bottom:auto!important;width:226px!important;max-width:calc(100vw - 22px)!important;
+  max-height:min(350px,calc(100dvh - 70px))!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+  padding:11px!important;border:1px solid rgba(103,215,195,.68)!important;border-radius:13px!important;
+  background:linear-gradient(145deg,rgba(5,23,32,.99),rgba(4,12,23,.99))!important;
+  box-shadow:0 17px 42px rgba(0,0,0,.76),inset 0 1px 0 rgba(184,245,223,.1)!important;
+  color:#ecfff4!important;z-index:2!important;pointer-events:auto!important;
+}
+body.duel-immersive #duel-board-view .duel-menu-header {
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+  margin:0 0 8px!important;padding:0 0 8px!important;border-bottom:1px solid rgba(109,197,187,.24)!important;
+  font-weight:800!important;font-size:10px!important;line-height:1.25!important;font-family:inherit!important;letter-spacing:.07em!important;color:#b5ddcf!important;
+}
+body.duel-immersive #duel-board-view .duel-menu-close {
+  display:grid!important;place-items:center!important;position:static!important;flex:0 0 26px!important;
+  width:26px!important;height:26px!important;min-height:26px!important;border:1px solid rgba(139,210,207,.36)!important;
+  border-radius:7px!important;background:rgba(23,47,57,.72)!important;color:#e6fff9!important;
+  font-weight:700!important;font-size:18px!important;line-height:1!important;font-family:inherit!important;cursor:pointer!important;touch-action:manipulation!important;
+}
+body.duel-immersive #duel-board-view .duel-menu-options,
+body.duel-immersive #duel-board-view .duel-menu-panel .duel-audio-toolbar {
+  box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:7px!important;position:static!important;transform:none!important;inset:auto!important;
+  top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
+  width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;max-height:none!important;
+  padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;
+  box-shadow:none!important;z-index:auto!important;overflow:visible!important;pointer-events:auto!important;
+}
+body.duel-immersive #duel-board-view .duel-menu-panel .duel-audio-button,
+body.duel-immersive #duel-board-view .duel-menu-panel #duel-visual-toggle,
+body.duel-immersive #duel-board-view .duel-menu-panel #surrender-btn {
+  box-sizing:border-box!important;position:static!important;transform:none!important;inset:auto!important;
+  top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
+  display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-start!important;
+  gap:9px!important;min-width:0!important;max-width:none!important;width:100%!important;
+  min-height:38px!important;max-height:none!important;height:38px!important;margin:0!important;
+  padding:8px 11px!important;text-align:left!important;border-radius:9px!important;
+  font-size:12px!important;line-height:1.2!important;font-weight:750!important;
+  white-space:normal!important;pointer-events:auto!important;cursor:pointer!important;
+}
+body.duel-immersive #duel-board-view .duel-menu-panel .duel-audio-label,
+body.duel-immersive #duel-board-view .duel-menu-panel .duel-visual-toggle-label {
+  display:inline!important;font-size:12px!important;line-height:1.2!important;
+}
+body.duel-immersive #duel-board-view .duel-menu-panel .duel-audio-icon,
+body.duel-immersive #duel-board-view .duel-menu-panel .duel-visual-toggle-icon {
+  display:inline-block!important;flex:0 0 19px!important;text-align:center!important;font-size:17px!important;
+}
+body.duel-immersive #duel-board-view .duel-menu-panel #surrender-btn {
+  color:#ffd4de!important;border:1px solid rgba(231,95,129,.56)!important;
+  background:rgba(101,33,53,.6)!important;z-index:auto!important;
+}
+body.duel-immersive #duel-board-view .duel-menu-panel button:disabled {opacity:.55!important;cursor:not-allowed!important;}
+/* Celular horizontal: menu na faixa superior, próximo de fullscreen, sem ocupar zonas. */
+@media screen and (orientation:landscape) and (max-height:650px),
+       screen and (orientation:landscape) and (max-width:1120px) and (pointer:coarse) {
+  body.duel-immersive #duel-board-view .duel-settings-menu {
+    top:calc(6px + env(safe-area-inset-top,0px))!important;
+    left:auto!important;right:calc(92px + env(safe-area-inset-right,0px))!important;bottom:auto!important;
+  }
+  body.duel-immersive #duel-board-view #duel-menu-toggle {
+    min-height:30px!important;height:33px!important;min-width:64px!important;max-height:33px!important;padding:4px 7px!important;font-size:10px!important;
+  }
+  body.duel-immersive #duel-board-view .duel-menu-panel {
+    top:calc(100% + 5px)!important;left:auto!important;right:0!important;bottom:auto!important;
+    width:208px!important;max-height:calc(100dvh - 48px)!important;
+  }
+}
+/* Celular vertical: menu entre o retrato do jogador e o botão de fases. */
+@media screen and (orientation:portrait) and (max-width:760px) {
+  body.duel-immersive #duel-board-view .duel-settings-menu {
+    top:auto!important;left:auto!important;
+    right:calc(72px + env(safe-area-inset-right,0px))!important;
+    bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;
+  }
+  body.duel-immersive #duel-board-view #duel-menu-toggle {
+    min-height:36px!important;height:38px!important;max-height:38px!important;min-width:58px!important;
+    padding:5px 8px!important;gap:4px!important;font-size:10px!important;
+  }
+  body.duel-immersive #duel-board-view .duel-menu-glyph {font-size:15px!important;}
+  body.duel-immersive #duel-board-view .duel-menu-panel {
+    top:auto!important;bottom:calc(100% + 8px)!important;right:0!important;left:auto!important;
+    max-height:min(310px,calc(100dvh - 120px))!important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  body.duel-immersive #duel-board-view .duel-menu-panel {scroll-behavior:auto!important;}
+}

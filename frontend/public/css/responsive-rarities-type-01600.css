@@ -1,0 +1,8 @@
+/* MetaDuel v0.16.00 — Oficina de Raridades: texto legível, cards preservados. */
+body{font-size:clamp(14px,.45vw + 10px,16px);line-height:1.55}
+:where(.intro p,.notice,.results-bar,.card-header small,.card small,.search,label,.batch label){font-size:clamp(13px,.28vw + 10px,15px)!important;line-height:1.5}
+:where(button,input,select,.back){font-size:clamp(13px,.36vw + 10px,16px)!important;line-height:1.35;min-height:42px}
+.intro h1{font-size:clamp(27px,3.3vw,44px);line-height:1.2}
+.cards,.card{min-width:0}
+@media(max-width:740px){.rarity-app{width:100%;padding-inline:clamp(10px,3vw,18px)}.control{gap:10px}.intro p{max-width:70ch}}
+@media(max-width:490px){.control .batch{flex-wrap:wrap}.results-bar{flex-wrap:wrap;gap:8px}.pages{flex-wrap:wrap;gap:8px}}

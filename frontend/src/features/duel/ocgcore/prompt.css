@@ -1,0 +1,159 @@
+.ocg-context-actions { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; }
+.ocg-prompt-options { display:flex; flex-wrap:wrap; gap:8px; padding:12px; align-items:center; }
+.ocg-prompt-options h3,.ocg-prompt-options p { flex-basis:100%; }
+.ocg-prompt-options button[aria-pressed=true] { outline:2px solid #ecc47e; background:rgba(170,117,235,.25); }
+.ocg-prompt-options button { white-space:normal; max-width:100%; }
+.ocg-prompt-options label { display:flex; align-items:center; gap:8px; }
+
+/* All actionable highlights are derived from the current private decision. */
+#duel-board-view .zone.md-legal-zone,
+#duel-board-view .arena-special-zone.md-legal-zone {
+  outline: 2px solid #78f3de !important; outline-offset: -2px;
+  box-shadow: inset 0 0 16px #45e8c88c, 0 0 14px #45e8c8a0 !important;
+  cursor: pointer !important;
+}
+#duel-board-view .zone.md-legal-attack-target {
+  outline: 3px solid #ff414c !important; outline-offset: -2px;
+  box-shadow: inset 0 0 18px #ff283f9c, 0 0 15px #ff283fc0 !important;
+  cursor: crosshair !important;
+}
+#duel-board-view .hand-card.md-playable-card,
+#duel-board-view .zone.md-playable-card,
+#duel-board-view .arena-special-zone.md-playable-card {
+  outline: 2px solid #ffe49a !important; outline-offset: -2px;
+  box-shadow: 0 0 10px 2px #ffd36b9e, inset 0 0 6px #ffd36b66 !important;
+}
+#duel-board-view .hand-card.md-playable-card.selected {outline-color:#78f3de !important;}
+.ocg-context-actions { max-width: min(74vw, 840px); }
+.md-offboard-action { display:inline-flex;align-items:center;gap:5px; }
+.md-offboard-action img {width:24px;height:34px;object-fit:contain;}
+.md-decision-grid {display:flex;flex-wrap:wrap;gap:10px;flex:1 1 100%;justify-content:center;align-items:stretch;}
+.ocg-prompt-options .md-decision-card {display:flex; flex-direction:column;align-items:center;gap:5px;width:116px;max-width:100%;padding:7px;border:1px solid #417b89;border-radius:8px;background:#0a2433;color:#f5e8ca;text-align:center;cursor:pointer;overflow:hidden;}
+.ocg-prompt-options .md-decision-card img {display:block;width:100%;height:132px;object-fit:contain;pointer-events:none;}
+.ocg-prompt-options .md-decision-card strong {font-size:12px;line-height:1.25;overflow-wrap:anywhere;}
+.ocg-prompt-options .md-decision-card small {font-size:11px;line-height:1.15;color:#b8d4df;overflow-wrap:anywhere;}
+.ocg-prompt-options .md-decision-card[aria-pressed=true] {outline:2px solid #f7d57e;background:#285367;}
+.ocg-prompt-options .md-decision-card:focus-visible {outline:2px solid #7cf5e6;}
+.ocg-prompt-options .md-decision-static {cursor:default;}
+.md-decision-controls {display:flex;justify-content:center;flex-wrap:wrap;gap:8px;flex:1 1 100%;}
+.md-decision-counter {display:flex;flex-direction:column;gap:5px;align-items:center;}
+.md-decision-counter input {width:58px;}
+@media (max-width:767px),(orientation:landscape) and (max-height:500px) {
+ .ocg-prompt-options .md-decision-card {width:86px;padding:5px;}
+ .ocg-prompt-options .md-decision-card img {height:95px;}
+ .md-decision-grid {gap:6px;}
+ .ocg-context-actions {max-width:92vw;}
+}
+
+/* Instructions must not intercept clicks on highlighted zones. */
+#duel-board-view .md-board-decision { pointer-events:none !important; display:flex; align-items:center; gap:8px; border-color:#78f3de !important; }
+#duel-board-view .md-board-decision.md-board-attack {border-color:#ff656e !important;}
+#duel-board-view .md-board-decision button {pointer-events:auto !important;}
+
+/* The legacy immersive stylesheet clips the panel (including its buttons).
+   Only the choice list scrolls; header and controls are outside that scrollport. */
+body.duel-immersive #duel-board-view .duel-activation-window.ocg-decision > .activation-window-panel {
+  display:flex !important; flex-direction:column !important;
+  min-height:0 !important; max-height:min(82dvh, 740px) !important;
+  height:auto !important; overflow:hidden !important;
+  grid-template-rows:none !important;
+}
+body.duel-immersive #duel-board-view .ocg-decision > .activation-window-panel > .activation-window-heading {
+  display:flex !important; flex:0 0 auto !important; min-height:0 !important;
+  align-items:center !important; gap:10px !important; padding:10px 14px !important;
+}
+body.duel-immersive #duel-board-view .ocg-decision .ocg-prompt-options {
+  display:flex !important; flex-direction:column !important; flex-wrap:nowrap !important; flex:1 1 auto !important;
+  min-height:0 !important; min-width:0; overflow:hidden !important;
+  align-items:stretch; gap:0; padding:0;
+}
+.ocg-decision .ocg-prompt-options > h3 { flex:0 0 auto; margin:0; padding:10px 14px 5px; }
+.ocg-decision .md-decision-scroll {
+  display:flex; flex-wrap:wrap; align-content:flex-start; align-items:center;
+  gap:8px; flex:1 1 auto; min-height:0; min-width:0;
+  overflow-y:auto !important; overflow-x:hidden; overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch; touch-action:pan-y; scrollbar-width:thin;
+  scrollbar-color:#70a6ab #0c2332; padding:8px 14px 12px;
+}
+.ocg-decision .md-decision-scroll:focus-visible {outline:2px solid #83e7dd;outline-offset:-2px;}
+.ocg-decision .md-decision-scroll > .md-decision-grid { flex:0 0 100%; min-width:0; }
+.ocg-decision .md-decision-scroll > p { margin:0 0 6px; }
+.ocg-decision .ocg-prompt-options > .md-decision-controls {
+  flex:0 0 auto; min-width:0; padding:10px 14px;
+  background:#0c2332; border-top:1px solid #417b89;
+  position:relative; z-index:1;
+}
+@media (max-height:500px) {
+  body.duel-immersive #duel-board-view .duel-activation-window.ocg-decision > .activation-window-panel {max-height:calc(100dvh - 76px) !important;}
+  body.duel-immersive #duel-board-view .ocg-decision > .activation-window-panel > .activation-window-heading {padding:5px 10px !important;}
+  .ocg-decision .ocg-prompt-options > h3 {font-size:14px;padding:5px 10px 2px;}
+  .ocg-decision .md-decision-scroll {padding:5px 10px 8px;}
+  .ocg-decision .ocg-prompt-options > .md-decision-controls {padding:5px 10px;}
+}
+
+/* A field mirror shares the existing scrollport; never moves the confirmation footer. */
+.ocg-decision .md-native-mirror { flex:0 0 100%; min-width:0; }
+.ocg-decision .md-native-mirror .md-tm-mirror { --tm-avail: 280px; }
+
+/* Mobile: the legacy modal sheets load after the React bundle and use
+   #duel-board-view#duel-board-view + !important. Keep the intermediate
+   wrapper bounded too; otherwise it grows to the full list height and
+   the inner scrollport never scrolls, carrying the footer off screen.
+   Chain prompts use a different component and retain their existing scroll. */
+html body.duel-immersive #duel-board-view#duel-board-view .duel-activation-window.ocg-decision:not(.is-chainPrompt) > .activation-window-panel > .activation-window-content {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  touch-action: pan-y;
+}
+html body.duel-immersive #duel-board-view#duel-board-view .ocg-decision .ocg-prompt-options > .md-decision-scroll {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y !important;
+}
+@media (max-width: 767px), (orientation: landscape) and (max-height: 500px) {
+  html body.duel-immersive #duel-board-view#duel-board-view .ocg-decision .ocg-prompt-options > .md-decision-controls {
+    flex: 0 0 auto !important;
+    padding: 6px 8px !important;
+    gap: 6px;
+  }
+  html body.duel-immersive #duel-board-view#duel-board-view .ocg-decision .md-decision-controls > button {
+    min-height: 44px !important;
+    height: auto !important;
+    min-width: 0 !important;
+    padding: 6px 12px !important;
+    touch-action: manipulation;
+  }
+}
+
+/* Ver campo: the neutral class has no legacy modal selectors. Keep children mounted,
+   regardless of the asynchronous legacy stylesheet load order. */
+html body.duel-immersive #duel-board-view#duel-board-view .md-decision-minimized[hidden] { display:none !important; pointer-events:none !important; }
+/* Also protect older/other modal instances that retain their identity while hidden. */
+html body.duel-immersive #duel-board-view#duel-board-view .duel-activation-window[hidden] { display:none !important; pointer-events:none !important; }
+/* Ver campo: keep prompt state mounted but remove the entire overlay from hit testing. */
+html body #duel-board-view#duel-board-view .duel-activation-window[hidden] { display:none !important; pointer-events:none !important; }
+html body #duel-board-view#duel-board-view #reopen-duel-prompt { z-index: 1800 !important; pointer-events:auto !important; animation:none !important; }
+#duel-board-view .md-turn-counter { border-color:#f4ce75; color:#fff2cb; }
+
+/* Position choice: show only the monster disclosed by the native prompt.
+   The existing scrollport and fixed footer keep the legal buttons accessible. */
+.md-position-preview { flex:1 1 100%; min-width:0; display:flex; justify-content:center; }
+.ocg-prompt-options .md-position-preview .md-decision-card { width:min(100%, 260px); max-width:100%; padding:8px; gap:6px; }
+.ocg-prompt-options .md-position-preview .md-decision-card img { height:clamp(104px, 27dvh, 230px); width:100%; object-fit:contain; }
+.ocg-prompt-options .md-position-preview .md-decision-card strong { font-size:15px; }
+.ocg-prompt-options .md-position-preview .md-decision-card small { font-size:12px; color:#f5d58b; }
+@media (orientation:landscape) and (max-height:500px) {
+  .ocg-prompt-options .md-position-preview .md-decision-card { width:min(100%, 340px); display:grid; grid-template-columns: minmax(60px, 90px) minmax(0,1fr); align-items:center; }
+  .ocg-prompt-options .md-position-preview .md-decision-card img { grid-row:1 / span 2; height:clamp(70px, 25dvh, 105px); }
+}
+
+/* Public graveyard target marker: no animation, no inferred card identity. */
+.arena-pile-card.md-grave-target { outline: 2px solid #ffab4b !important; outline-offset:-2px; box-shadow: inset 0 0 0 1px #ffab4b !important; }
+.arena-pile-card .md-grave-target-label { color:#ffc47a !important; font-weight:800; font-size:11px; letter-spacing:.035em; }

@@ -1,0 +1,16 @@
+/* Visual feedback does not intercept clicks, change layout or delay the server. */
+#duel-board-view #duel-chance-overlay {pointer-events:none!important;background:transparent!important;}
+#duel-board-view .md-public-roll-row {flex-wrap:wrap;max-width:100%;gap:clamp(4px,1vw,12px);}
+#duel-board-view .md-public-roll-row .duel-chance-item {width:clamp(43px,12vw,76px);}
+#duel-board-view .md-public-roll-row .duel-chance-symbol {width:clamp(37px,10vh,72px);height:clamp(37px,10vh,72px);}
+#duel-board-view .md-many-rolls {font-size:clamp(10px,2vh,16px);overflow-wrap:anywhere;max-width:100%;}
+#duel-board-view .md-declaration-panel {max-width:min(90vw,420px);gap:6px;}
+#duel-board-view .md-declaration-value {font-weight:900;color:#ffe2a1;font-size:clamp(14px,3vh,24px);overflow-wrap:anywhere;}
+#duel-board-view .md-declared-card {display:block;object-fit:contain;max-height:min(30vh,150px);max-width:100%;border-radius:3px;}
+#duel-board-view .md-counter-mark {position:absolute!important;top:24%;left:2%;z-index:18;display:flex;flex-direction:column;align-items:flex-start;gap:2px;pointer-events:none!important;line-height:1;}
+#duel-board-view .md-counter-total {padding:3px 5px;background:#102934f2;border:1px solid #9ee8ed;border-radius:8px;color:#e5fdff;font-weight:900;font-size:clamp(9px,1.2vw,14px);box-shadow:0 0 7px #4cd8e9a0;white-space:nowrap;}
+#duel-board-view .md-counter-total span {color:#79e5ff;}
+#duel-board-view .md-counter-delta {padding:3px 5px;border-radius:5px;background:#102934ed;color:#ffe3a1;font-weight:900;font-size:clamp(10px,1.3vw,16px);white-space:nowrap;animation:md-counter-rise 1.2s ease-out both;}
+@keyframes md-counter-rise {0%{transform:translateY(7px) scale(.7);opacity:0}20%{transform:translateY(0) scale(1.12);opacity:1}75%{opacity:1}100%{transform:translateY(-15px);opacity:0}}
+#duel-board-view .md-public-low-fx .md-counter-delta,#duel-board-view .md-public-low-fx .duel-chance-symbol,#duel-board-view .md-public-low-fx .duel-chance-result {animation:none!important;}
+@media(prefers-reduced-motion:reduce){#duel-board-view .md-counter-delta{animation:none!important;}}

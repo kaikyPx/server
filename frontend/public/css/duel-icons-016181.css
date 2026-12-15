@@ -1,0 +1,160 @@
+/* MetaDuel 0.16.181 — ícones do duelo (public/assets/icons). Todas as telas.
+   Os arquivos têm 128 px (256 px no Jokenpô e na busca de partida). */
+.md-duel-icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Botões de ação da carta (Invocar, Baixar, Ativar, Atacar…) e botões do painel. */
+body.duel-immersive #duel-board-view .btn:has(> .md-action-icon) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+body.duel-immersive #duel-board-view .md-action-icon {
+  width: 32px;
+  height: 32px;
+  margin-left: -4px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .6));
+}
+body.duel-immersive #duel-board-view .btn:disabled .md-action-icon { opacity: .45; filter: grayscale(.7); }
+@media (min-width: 1101px) and (min-height: 701px) {
+  /* Ações da carta selecionada: botão legível, com o ícone em destaque. */
+  /* Ícone grande em cima e o texto embaixo. */
+  body.duel-immersive #duel-board-view #selected-card-actions .btn:has(> .md-action-icon) {
+    flex-direction: column !important;
+    gap: 4px !important;
+    min-width: 92px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 8px 12px 7px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    letter-spacing: .04em !important;
+    white-space: normal !important;
+    text-align: center !important;
+    border-radius: 12px !important;
+  }
+  body.duel-immersive #duel-board-view #selected-card-actions .md-action-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0;
+  }
+  body.duel-immersive #duel-board-view #selected-card-actions .hand-actions-hint { font-size: 12px !important; }
+}
+
+/* Pilhas: ícone grande quando vazia, selo no canto quando tem carta. */
+body.duel-immersive #duel-board-view .arena-special-zone .arena-zone-icon {
+  width: 68%;
+  max-width: 64px;
+  height: auto;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .6));
+}
+body.duel-immersive #duel-board-view .arena-special-zone.is-empty .arena-zone-icon { opacity: .9; }
+body.duel-immersive #duel-board-view .arena-special-zone .arena-zone-badge {
+  position: absolute;
+  z-index: 3;
+  top: 3px;
+  left: 3px;
+  width: 34%;
+  max-width: 30px;
+  height: auto;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .85));
+}
+
+/* Menu do duelo: visuais, sons e música. */
+body.duel-immersive #duel-board-view .md-menu-icon {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+}
+body.duel-immersive #duel-board-view .md-menu-icon.is-off { opacity: .45; filter: grayscale(1); }
+body.duel-immersive #duel-board-view :is(.duel-visual-toggle-icon, .duel-audio-icon):has(> .md-menu-icon) {
+  display: inline-grid;
+  place-items: center;
+  font-size: 0;
+  line-height: 0;
+}
+
+/* Botão "Informações" da carta (celular). */
+body.duel-immersive #duel-board-view .mdm-card-info-trigger .md-info-icon { width: 20px; height: 20px; }
+
+/* Cronômetro. */
+body.duel-immersive #duel-board-view #duel-clock .md-clock-icon { width: 18px; height: 18px; }
+@media (min-width: 1101px) and (min-height: 701px) {
+  body.duel-immersive #duel-board-view #duel-clock .md-clock-icon { width: 24px; height: 24px; margin-left: -3px; }
+}
+
+/* Painel de fase: o selo da fase no lugar do emblema genérico. */
+body.duel-immersive .duel-top-actions > div:first-child::after {
+  background-image: url('/assets/icons/duel-arena/indicador-fase.webp') !important;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .55)) !important;
+}
+
+/* Jokenpô. */
+.janken-choice-symbol:has(> .janken-choice-icon) {
+  display: grid !important;
+  place-items: center;
+  width: auto !important;
+  height: auto !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  font-size: 0;
+  line-height: 0;
+}
+.janken-choice-icon {
+  width: clamp(64px, 5vw, 96px) !important;
+  height: clamp(64px, 5vw, 96px) !important;
+  max-width: none !important;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .55));
+  transition: transform .18s ease;
+}
+.janken-choice-button:not(:disabled):hover .janken-choice-icon { transform: scale(1.08) rotate(-4deg); }
+
+/* Lobby: busca de partida e histórico. */
+.arena-duel-queue-icon:has(> .md-queue-icon) {
+  display: inline-grid;
+  place-items: center;
+  font-size: 0;
+  line-height: 0;
+}
+.md-queue-icon {
+  width: clamp(48px, 5vw, 72px);
+  height: clamp(48px, 5vw, 72px);
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, .55));
+}
+.md-queue-icon.is-searching { animation: md-queue-spin 2.4s linear infinite; }
+@keyframes md-queue-spin { to { transform: rotate(360deg); } }
+.arena-duel-small-icon:has(> .md-panel-icon) {
+  display: inline-grid;
+  place-items: center;
+  font-size: 0;
+  line-height: 0;
+}
+.md-panel-icon { width: 28px; height: 28px; }
+
+/* Moeda e dado. */
+.duel-chance-symbol:has(> .md-chance-icon) {
+  display: grid;
+  place-items: center;
+  font-size: 0;
+  line-height: 0;
+}
+.md-chance-icon {
+  width: clamp(48px, 6vw, 76px);
+  height: clamp(48px, 6vw, 76px);
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, .6));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-queue-icon.is-searching { animation: none; }
+  .janken-choice-icon { transition: none; }
+}

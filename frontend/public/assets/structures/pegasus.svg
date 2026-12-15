@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="Mundo Toon e Ritual">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071d28"/><stop offset=".54" stop-color="#17625e"/><stop offset="1" stop-color="#050b1c"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5ca"/><stop offset=".32" stop-color="#e7ffce"/><stop offset=".7" stop-color="#32cdb8"/><stop offset="1" stop-color="#fff9d8"/></linearGradient>
+<radialGradient id="aura"><stop stop-color="#e7ffce" stop-opacity=".55"/><stop offset=".54" stop-color="#e7ffce" stop-opacity=".12"/><stop offset="1" stop-color="#32cdb8" stop-opacity="0"/></radialGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
+<pattern id="rune" width="42" height="42" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V42M0 0H42" stroke="#e7ffce" stroke-opacity=".12" stroke-width="1"/></pattern>
+</defs>
+<rect width="900" height="520" fill="url(#bg)"/><rect width="900" height="520" fill="url(#rune)"/>
+<ellipse cx="660" cy="255" rx="300" ry="270" fill="url(#aura)"/>
+<circle cx="660" cy="250" r="220" stroke="#e7ffce" stroke-opacity=".24" stroke-width="2"/>
+<circle cx="660" cy="250" r="184" stroke="#e7ffce" stroke-opacity=".15" stroke-width="1" stroke-dasharray="8 15"/>
+<path d="M30 40h135M30 40v82M870 40H735M870 40v82M30 480h135M30 480v-82M870 480H735M870 480v-82" fill="none" stroke="#e7ffce" stroke-width="3" opacity=".6"/>
+<path d="M0 470c205-110 380-53 515-68S778 355 900 433v87H0z" fill="#050b16" fill-opacity=".58"/>
+<g transform="translate(350 12)">
+<!-- arcane toon book and ritual eye -->
+<path d="M145 230l138-50 130 45 126-51v260l-126 45-133-45-135 44z" fill="#124e4c" stroke="url(#metal)" stroke-width="12"/>
+<path d="M281 181v255M413 226v246" stroke="#f4d690" stroke-width="9"/>
+<path d="M184 249l77-20v169l-77 23M448 258l57-18v179l-57 21" fill="#1b5d65" stroke="#8fffe4" stroke-width="7"/>
+<circle cx="347" cy="264" r="96" fill="#104a55" stroke="url(#metal)" stroke-width="12"/>
+<path d="M275 267q75-88 145 0-74 86-145 0z" fill="#ffe4a5" stroke="#db9f65" stroke-width="8"/>
+<circle cx="346" cy="268" r="39" fill="#02c7a3" stroke="#fff3bf" stroke-width="9"/>
+<circle cx="346" cy="268" r="17" fill="#072b3d"/>
+<path d="M347 155l-9-85 48 58M421 178l72-68-23 84" fill="none" stroke="#e2c27e" stroke-width="15"/>
+<path d="M208 142c-35-43-22-91 19-116 7 64 55 91 39 145" stroke="#8dfde5" stroke-width="9" fill="none"/>
+</g>
+<g font-family="Georgia,'Times New Roman',serif" text-anchor="start">
+<text x="48" y="98" fill="#e7ffce" font-size="24" letter-spacing="5" font-weight="bold">META DUEL  ·  DECK ESTRUTURAL</text>
+<text x="48" y="185" fill="#fff9eb" font-size="72" letter-spacing="1" font-weight="bold">PEGASUS</text>
+<text x="48" y="253" fill="#e7ffce" font-size="72" letter-spacing="1" font-weight="bold">REINO</text>
+<path d="M48 275h350" stroke="url(#metal)" stroke-width="3"/>
+<text x="48" y="315" fill="#dfdbe7" font-size="25" font-family="Arial,sans-serif" letter-spacing="2">TOON</text>
+</g><rect x="20" y="18" width="860" height="484" rx="26" fill="none" stroke="#e7ffce" stroke-opacity=".38" stroke-width="3"/>
+</svg>

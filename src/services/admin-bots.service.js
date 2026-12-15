@@ -1,0 +1,6 @@
+'use strict';
+const {pool}=require('../config/database');const config=require('../game/bot-config');const ai=require('../game/casual-ai');const {readIndex,playable}=require('../../engine/ocgcore/catalog');
+async function classicRows(){const [rows]=await pool.execute("SELECT id,name,card_type,frame_type,description,atk,def,level_value,image_url,attribute_value,race FROM cards WHERE is_in_game=TRUE AND first_tcg_date<='2002-12-31'");return rows;}
+async function get(){const rows=await classicRows();let defaultDeck=null;try{const d=ai.makeDeck(rows,readIndex(),playable);defaultDeck={main:d.cards.map(c=>c.id),extra:d.extra.map(c=>c.id)};}catch{}return {config:config.getConfig(),defaultDeck,cards:rows.filter(r=>playable(readIndex().get(Number(r.id)))).map(r=>({id:Number(r.id),name:r.name,type:r.card_type,atk:r.atk,def:r.def,imageUrl:r.image_url}))};}
+async function save(input){const normalized=config.validate(input);const rows=await classicRows();for(const bot of normalized.bots){if(!bot.enabled&&!bot.main.length)continue;try{ai.configuredDeck(bot,rows,readIndex(),playable);}catch(e){throw Object.assign(Error(`${bot.name}: ${e.message}`),{status:400});}}return config.saveConfig({...normalized,revision:input.revision});}
+module.exports={get,save};

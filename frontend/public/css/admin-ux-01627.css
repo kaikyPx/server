@@ -1,0 +1,150 @@
+/* MetaDuel 0.16.27 — navegação rolável e miniaturas da venda avulsa.
+   Arquivo carregado por último para evitar heranças das camadas antigas do painel. */
+
+@media (min-width: 781px) {
+  body.obsidian-admin .admin-shell > .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    padding-bottom: 16px;
+  }
+  body.obsidian-admin .admin-shell > .sidebar .brand,
+  body.obsidian-admin .admin-shell > .sidebar .section-label,
+  body.obsidian-admin .admin-shell > .sidebar .side-footer {
+    flex: 0 0 auto;
+  }
+  body.obsidian-admin .admin-shell > .sidebar nav {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-gutter: stable;
+    padding: 3px 7px 8px 2px;
+  }
+  body.obsidian-admin .admin-shell > .sidebar nav .nav-tab {
+    flex: 0 0 auto;
+    min-height: 43px;
+  }
+  body.obsidian-admin .admin-shell > .sidebar .side-footer {
+    margin-top: 11px;
+    padding-top: 12px;
+    gap: 8px;
+  }
+}
+
+/* Trilha e indicador visíveis sem destoar do tema obsidiana/prata. */
+body.obsidian-admin .admin-shell > .sidebar nav {
+  scrollbar-width: thin;
+  scrollbar-color: #a3b3c4 #19212b;
+}
+body.obsidian-admin .admin-shell > .sidebar nav::-webkit-scrollbar {width: 9px;height: 7px}
+body.obsidian-admin .admin-shell > .sidebar nav::-webkit-scrollbar-track {
+  background: #19212b;
+  border-radius: 12px;
+}
+body.obsidian-admin .admin-shell > .sidebar nav::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg,#d3dfe9,#8597aa);
+  border: 2px solid #19212b;
+  border-radius: 12px;
+}
+body.obsidian-admin .admin-shell > .sidebar nav::-webkit-scrollbar-thumb:hover {background:#edf4fa}
+
+/* Miniaturas protegidas de regras globais de <img> e de cargas tardias de CSS. */
+body.obsidian-admin #panel-shop-single-sales .shop-sale-row {
+  grid-template-columns: 66px minmax(0,1fr) auto;
+  align-items: center;
+  min-width: 0;
+}
+body.obsidian-admin #panel-shop-single-sales .shop-sale-thumb {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 94px;
+  max-width: 66px;
+  max-height: 94px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(190,209,227,.22);
+  background: rgba(2,5,9,.43);
+  border-radius: 7px;
+}
+body.obsidian-admin #panel-shop-single-sales .shop-sale-row img.shop-sale-art,
+body.obsidian-admin #panel-shop-single-sales .shop-sale-row > img {
+  display: block;
+  width: 58px !important;
+  height: 82px !important;
+  max-width: 58px !important;
+  max-height: 82px !important;
+  min-width: 0;
+  object-fit: contain !important;
+  object-position: center;
+  border-radius: 4px;
+}
+body.obsidian-admin #panel-shop-single-sales .shop-sale-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.obsidian-admin #panel-shop-single-sales .shop-sale-toggle {
+  justify-self: end;
+}
+
+@media (max-width: 780px) {
+  body.obsidian-admin .admin-shell > .sidebar {
+    position: relative;
+    top: auto;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  body.obsidian-admin .admin-shell > .sidebar nav {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: row;
+    min-width: 0;
+    min-height: 0;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    gap: 7px;
+    padding: 5px 4px 9px;
+  }
+  body.obsidian-admin .admin-shell > .sidebar nav .nav-tab {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    white-space: nowrap;
+    min-height: 44px;
+  }
+}
+@media (max-width: 630px) {
+  body.obsidian-admin #panel-shop-single-sales .shop-sale-row {
+    grid-template-columns: 56px minmax(0,1fr);
+    gap: 10px;
+  }
+  body.obsidian-admin #panel-shop-single-sales .shop-sale-thumb {
+    width: 56px;
+    max-width: 56px;
+    height: 80px;
+    max-height: 80px;
+  }
+  body.obsidian-admin #panel-shop-single-sales .shop-sale-row img.shop-sale-art,
+  body.obsidian-admin #panel-shop-single-sales .shop-sale-row > img {
+    width: 50px !important;
+    height: 70px !important;
+    max-width: 50px !important;
+    max-height: 70px !important;
+  }
+  body.obsidian-admin #panel-shop-single-sales .shop-sale-toggle {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

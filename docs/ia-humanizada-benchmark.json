@@ -1,0 +1,29 @@
+{
+  "baseline": "MetaDuel_IA_Classica_Pegasus.zip",
+  "method": "30 duels per curated card pool; same generated legal deck for both policies; alternating seat; independent native shuffle; max 1800 actions per game; no timing delays in simulation; no hidden opponent hand",
+  "results": [
+    {
+      "name": "classic-base",
+      "games": 30,
+      "win": 19,
+      "loss": 11,
+      "draw": 0,
+      "failed": 0,
+      "unfinished": 0,
+      "decisions": 5667,
+      "peakMs": 8.862196999999924
+    },
+    {
+      "name": "classic-expanded",
+      "games": 30,
+      "win": 15,
+      "loss": 15,
+      "draw": 0,
+      "failed": 0,
+      "unfinished": 0,
+      "decisions": 3469,
+      "peakMs": 0.816370000000461
+    }
+  ],
+  "limitations": "Small sample, not matched seeds; two curated test pools rather than every production deck; no human players; not a statistical proof of superiority."
+}

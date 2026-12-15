@@ -1,0 +1,433 @@
+/* MetaDuel 0.16.171 — layout do duelo no desktop (somente telas >= 1101px de largura e >= 701px de altura).
+   - Tabuleiro um pouco mais abaixo, centralizado entre a mão do oponente e a sua mão.
+   - Deck, Extra, Cemitério, Banidas e Campo do tamanho de uma zona de carta, alinhados às fileiras.
+   - Banidas ao lado do Cemitério (à direita do seu, à esquerda do rival), nunca por cima.
+   - Painel de fase/cronômetro estável em monitores ultrawide.
+   Celular e tablet continuam com as folhas anteriores. */
+@media (min-width: 1101px) and (min-height: 701px) {
+  body.duel-immersive #duel-board-view .duel-playmat {
+    /* Mesmas medidas das fileiras de zonas (.zone-row / .spell-zone-row).
+       Zonas maiores, limitadas pela altura para as quatro fileiras caberem entre as duas mãos. */
+    --mdd-w: clamp(56px, min(5.3vw, 10vh), 104px);
+    --mdd-h: calc(var(--mdd-w) * 1.458);
+    --mdd-row-gap: clamp(4px, .65vh, 8px);
+    /* Espaço entre colunas: a carta em Defesa deita no tamanho cheio (largura = altura da carta),
+       sobrando ~10px entre duas cartas deitadas lado a lado. */
+    --mdd-col-gap: calc(var(--mdd-h) - var(--mdd-w) + clamp(8px, .55vw, 12px));
+    --mdd-half: calc((5 * var(--mdd-w) + 4 * var(--mdd-col-gap)) / 2);
+    /* Distância do centro até a borda interna das colunas de pilhas. */
+    --mdd-side: calc(var(--mdd-half) + clamp(26px, 2.4vw, 44px));
+    --mdd-pile-gap: clamp(8px, .7vw, 12px);
+    /* Deslocamento vertical do tabuleiro inteiro. */
+    --mdd-shift: clamp(24px, 4.4vh, 56px);
+    /* Topo de cada fileira (campo do oponente centrado em 19%, o seu em 54.5% da mesa). */
+    --mdd-opp-spell: calc(19% - var(--mdd-h) - var(--mdd-row-gap) / 2 + var(--mdd-shift));
+    --mdd-opp-monster: calc(19% + var(--mdd-row-gap) / 2 + var(--mdd-shift));
+    --mdd-own-monster: calc(54.5% - var(--mdd-h) - var(--mdd-row-gap) / 2 + var(--mdd-shift));
+    --mdd-own-spell: calc(54.5% + var(--mdd-row-gap) / 2 + var(--mdd-shift));
+  }
+
+  body.duel-immersive #duel-board-view .duel-playmat .field-area,
+  body.duel-immersive #duel-board-view .duel-playmat .md-playmat-surface {
+    translate: 0 var(--mdd-shift);
+  }
+
+  /* Zonas de carta maiores e mais juntas: a coluna tem a largura da carta (antes tinha a altura,
+     reservando espaço para a carta deitada e deixando vãos grandes entre as zonas). */
+  body.duel-immersive #duel-board-view .duel-playmat :is(#opponent-monsters, #opponent-spells, #own-monsters, #own-spells) {
+    --duel-zone-width: var(--mdd-w) !important;
+    --duel-zone-height: var(--mdd-h) !important;
+    grid-template-columns: repeat(5, var(--mdd-w)) !important;
+    grid-auto-rows: var(--mdd-h) !important;
+    column-gap: var(--mdd-col-gap) !important;
+    max-width: none !important;
+  }
+  body.duel-immersive #duel-board-view .duel-playmat :is(#opponent-monsters, #opponent-spells, #own-monsters, #own-spells) > .zone {
+    width: var(--mdd-w) !important;
+    height: var(--mdd-h) !important;
+  }
+  /* Zona em Defesa vira um quadro deitado do tamanho da carta, centrado na coluna;
+     o espaço entre colunas comporta a parte que passa da largura da coluna. */
+  body.duel-immersive #duel-board-view .duel-playmat :is(#opponent-monsters, #own-monsters) > .zone.defense-position {
+    width: var(--mdd-h) !important;
+    height: var(--mdd-w) !important;
+    max-width: none !important;
+    aspect-ratio: auto !important;
+    justify-self: center !important;
+    align-self: center !important;
+    overflow: visible !important;
+  }
+  /* A carta (em pé no layout) gira 90° e preenche o quadro deitado. */
+  body.duel-immersive #duel-board-view .duel-playmat :is(#opponent-monsters, #own-monsters) > .zone.defense-position > img {
+    position: absolute !important;
+    width: var(--mdd-w) !important;
+    height: var(--mdd-h) !important;
+    left: 50% !important;
+    top: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    object-fit: cover !important;
+    transform: translate(-50%, -50%) rotate(90deg) !important;
+  }
+
+  /* Sem fundo atrás da mão do adversário. */
+  body.duel-immersive #duel-board-view .duel-playmat .opponent-hand-row {
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  body.duel-immersive #duel-board-view .duel-playmat .opponent-hand-row::before,
+  body.duel-immersive #duel-board-view .duel-playmat .opponent-hand-row::after { display: none !important; }
+
+  /* Botão X para fechar o painel da carta. */
+  body.duel-immersive #duel-board-view #duel-card-inspector.inspector-has-card #inspector-mobile-close {
+    display: grid !important;
+    place-items: center;
+    position: absolute !important;
+    top: 6px !important;
+    right: 6px !important;
+    left: auto !important;
+    z-index: 3;
+    width: 30px !important;
+    height: 30px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(255, 224, 150, .65) !important;
+    border-radius: 50% !important;
+    background: rgba(6, 14, 24, .88) !important;
+    color: #fff3cf !important;
+    font-size: 20px !important;
+    line-height: 1 !important;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .5);
+  }
+  body.duel-immersive #duel-board-view #duel-card-inspector.inspector-has-card #inspector-mobile-close:hover {
+    border-color: #ffd57a !important;
+    background: rgba(70, 40, 10, .92) !important;
+  }
+  body.duel-immersive #duel-board-view #duel-card-inspector.inspector-has-card { position: absolute; }
+
+  /* Pilhas: tamanho de uma zona de carta. */
+  body.duel-immersive #duel-board-view .duel-playmat .arena-special-zones > * {
+    width: var(--mdd-w) !important;
+    height: var(--mdd-h) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    bottom: auto !important;
+    right: auto !important;
+    transform: none !important;
+  }
+  body.duel-immersive #duel-board-view .duel-playmat .arena-special-zones > *:is(:hover, :focus-visible) {
+    transform: translateY(-2px) !important;
+  }
+
+  /* Conteúdo das pilhas acompanha o tamanho novo. */
+  body.duel-immersive #duel-board-view .duel-playmat .arena-special-zones > * .arena-zone-art {
+    position: absolute !important;
+    inset: 0 0 18% !important;
+    width: auto !important;
+    height: auto !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  body.duel-immersive #duel-board-view .duel-playmat .arena-special-zones > * :is(.arena-zone-art:has(.arena-zone-cardback), .arena-zone-art:has(img)) {
+    inset: 0 !important;
+  }
+  body.duel-immersive #duel-board-view .duel-playmat .arena-special-zones > * .arena-zone-glyph {
+    font-size: clamp(22px, 1.9vw, 32px) !important;
+  }
+  body.duel-immersive #duel-board-view .duel-playmat .arena-special-zones > * .arena-zone-count {
+    top: auto !important;
+    right: auto !important;
+    bottom: calc(18% + 2px) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    min-width: 22px;
+    font-size: clamp(11px, .75vw, 14px) !important;
+  }
+  body.duel-immersive #duel-board-view .duel-playmat .arena-special-zones > * .arena-zone-label {
+    top: auto !important;
+    bottom: 3px !important;
+    font-size: clamp(8px, .55vw, 10px) !important;
+    letter-spacing: .06em;
+  }
+
+  /* Coluna esquerda. */
+  body.duel-immersive #duel-board-view .duel-playmat :is(.opponent-pile-deck, .opponent-pile-grave, .own-pile-field, .own-pile-extra) {
+    left: calc(50% - var(--mdd-side) - var(--mdd-w)) !important;
+  }
+  /* Coluna direita. */
+  body.duel-immersive #duel-board-view .duel-playmat :is(.opponent-pile-extra, .opponent-pile-field, .own-pile-grave, .own-pile-deck) {
+    left: calc(50% + var(--mdd-side)) !important;
+  }
+  /* Banidas: fora das colunas, ao lado do Cemitério. */
+  body.duel-immersive #duel-board-view .duel-playmat .opponent-pile-banished {
+    left: calc(50% - var(--mdd-side) - 2 * var(--mdd-w) - var(--mdd-pile-gap)) !important;
+  }
+  body.duel-immersive #duel-board-view .duel-playmat .own-pile-banished {
+    left: calc(50% + var(--mdd-side) + var(--mdd-w) + var(--mdd-pile-gap)) !important;
+  }
+
+  /* Alinhamento com as fileiras. */
+  body.duel-immersive #duel-board-view .duel-playmat :is(.opponent-pile-deck, .opponent-pile-extra) { top: var(--mdd-opp-spell) !important; }
+  body.duel-immersive #duel-board-view .duel-playmat :is(.opponent-pile-grave, .opponent-pile-field, .opponent-pile-banished) { top: var(--mdd-opp-monster) !important; }
+  body.duel-immersive #duel-board-view .duel-playmat :is(.own-pile-field, .own-pile-grave, .own-pile-banished) { top: var(--mdd-own-monster) !important; }
+  body.duel-immersive #duel-board-view .duel-playmat :is(.own-pile-extra, .own-pile-deck) { top: var(--mdd-own-spell) !important; }
+
+  /* Painel de fase: o recuo esquerdo crescia com a largura da tela e esmagava o texto no ultrawide. */
+  body.duel-immersive #duel-board-view .duel-top-actions > div:first-child {
+    padding-left: clamp(18px, calc((100vw - 1660px) / 2), 130px) !important;
+  }
+}
+
+/* MetaDuel 0.16.172 — HUD maior no desktop: tags dos jogadores, painel de fase com cronômetro,
+   painel da carta mais legível, fases maiores e mão do adversário maior. */
+@media (min-width: 1101px) and (min-height: 701px) {
+  /* ---------- Tags dos jogadores ---------- */
+  body.duel-immersive #duel-board-view .duel-player-bars .duel-player-bar {
+    width: clamp(340px, 22vw, 440px) !important;
+    height: auto !important;
+    min-height: 96px !important;
+    padding: 11px 16px !important;
+    gap: 14px !important;
+    align-items: center !important;
+    border-radius: 14px !important;
+  }
+  body.duel-immersive #duel-board-view .duel-player-bars .player-avatar {
+    width: clamp(60px, 3.8vw, 74px) !important;
+    height: clamp(60px, 3.8vw, 74px) !important;
+    min-width: clamp(60px, 3.8vw, 74px) !important;
+    flex: 0 0 auto !important;
+    grid-template-columns: 100% !important;
+    border-radius: 11px !important;
+    font-size: 26px !important;
+  }
+  body.duel-immersive #duel-board-view .duel-player-bars .player-avatar .md-avatar-portrait {
+    width: 100% !important;
+    height: 100% !important;
+    font-size: 26px !important;
+  }
+  body.duel-immersive #duel-board-view .duel-player-bars .player-ident {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    gap: 3px !important;
+  }
+  body.duel-immersive #duel-board-view .duel-player-bars .player-ident strong {
+    font-size: clamp(16px, 1.05vw, 21px) !important;
+    line-height: 1.15 !important;
+    overflow-wrap: anywhere;
+  }
+  body.duel-immersive #duel-board-view .duel-player-bars .player-ident small {
+    font-size: clamp(9px, .6vw, 11px) !important;
+    letter-spacing: .12em !important;
+  }
+  body.duel-immersive #duel-board-view .duel-player-bars .lp-block {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: clamp(120px, 7.6vw, 150px) !important;
+    height: auto !important;
+  }
+  body.duel-immersive #duel-board-view .duel-player-bars .lp-block small {
+    font-size: 9px !important;
+    letter-spacing: .14em !important;
+  }
+  body.duel-immersive #duel-board-view .duel-player-bars .lp-block strong {
+    font-size: clamp(30px, 2.1vw, 42px) !important;
+    line-height: 1.05 !important;
+  }
+  body.duel-immersive #duel-board-view .duel-player-bars .lp-track {
+    width: 100% !important;
+    height: 8px !important;
+  }
+
+  /* ---------- Painel de fase + cronômetro ---------- */
+  body.duel-immersive #duel-board-view .duel-top-actions > div:first-child {
+    box-sizing: border-box !important;
+    width: clamp(330px, 21vw, 410px) !important;
+    min-height: 116px !important;
+    padding: 16px 78px 16px 22px !important;
+  }
+  body.duel-immersive #duel-board-view .duel-top-actions > div:first-child .eyebrow { display: none !important; }
+  body.duel-immersive #duel-board-view .duel-top-actions h2 {
+    margin: 0 !important;
+    font-size: clamp(22px, 1.55vw, 30px) !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+  }
+  body.duel-immersive #duel-board-view .duel-top-actions .duel-top-right {
+    top: 64px !important;
+    left: 22px !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: auto !important;
+    height: auto !important;
+  }
+  body.duel-immersive #duel-board-view #duel-clock .md-duel-clock {
+    gap: 8px !important;
+    padding: 5px 15px 5px 11px !important;
+    border: 1px solid rgba(255, 224, 150, .7) !important;
+    background: linear-gradient(135deg, rgba(10, 40, 58, .95), rgba(4, 18, 30, .95)) !important;
+    color: #fff3cf !important;
+    font-size: 20px !important;
+    line-height: 1.1 !important;
+    letter-spacing: .04em !important;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 0 16px rgba(255, 210, 110, .22), inset 0 1px rgba(255,255,255,.12) !important;
+    font-variant-numeric: tabular-nums;
+  }
+  body.duel-immersive #duel-board-view #duel-clock .md-duel-clock svg {
+    width: 19px !important;
+    height: 19px !important;
+    color: #ffd57a;
+  }
+  body.duel-immersive #duel-board-view #duel-clock .md-duel-clock[data-urgent="true"] {
+    border-color: rgba(255, 120, 110, .9) !important;
+    background: linear-gradient(135deg, rgba(110, 16, 22, .96), rgba(52, 6, 12, .96)) !important;
+    color: #ffe1dc !important;
+    animation: md-clock-urgent 1s ease-in-out infinite;
+  }
+  body.duel-immersive #duel-board-view #duel-clock .md-duel-clock[data-urgent="true"] svg { color: #ff9d92; }
+
+  /* ---------- Painel da carta: imagem menor, texto maior ---------- */
+  body.duel-immersive #duel-board-view #duel-card-inspector {
+    width: clamp(260px, 16.5vw, 320px) !important;
+    max-height: calc(100vh - 300px) !important;
+    overflow-y: auto !important;
+    padding: 14px !important;
+  }
+  body.duel-immersive #duel-board-view #duel-card-inspector .inspector-art {
+    width: 72% !important;
+    height: auto !important;
+    aspect-ratio: 59 / 86;
+    margin: 0 auto 4px !important;
+    justify-self: center;
+  }
+  body.duel-immersive #duel-board-view #duel-card-inspector .inspector-stat-line {
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+  }
+  body.duel-immersive #duel-board-view #duel-card-inspector .inspector-type {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+  }
+  body.duel-immersive #duel-board-view #duel-card-inspector #inspector-name {
+    font-size: 18px !important;
+    line-height: 1.25 !important;
+  }
+  body.duel-immersive #duel-board-view #duel-card-inspector #inspector-description {
+    font-size: 16px !important;
+    line-height: 1.55 !important;
+  }
+
+  /* ---------- Fases: maiores, sem fundo azul, com espaço entre elas ---------- */
+  body.duel-immersive #duel-board-view .duel-playmat #phase-strip {
+    width: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    left: auto !important;
+    top: 50% !important;
+    bottom: auto !important;
+    translate: 0 -50%;
+    gap: 10px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  body.duel-immersive #duel-board-view .duel-playmat #phase-strip::before,
+  body.duel-immersive #duel-board-view .duel-playmat #phase-strip::after { display: none !important; }
+  body.duel-immersive #duel-board-view .duel-playmat #phase-strip .phase-arrow { display: none !important; }
+  body.duel-immersive #duel-board-view .duel-playmat #phase-strip .phase-step {
+    width: clamp(62px, 3.9vw, 76px) !important;
+    height: clamp(44px, 5.4vh, 52px) !important;
+    padding: 0 !important;
+    border: 1px solid rgba(214, 186, 120, .45) !important;
+    border-radius: 10px !important;
+    background: linear-gradient(160deg, rgba(20, 24, 34, .92), rgba(6, 9, 16, .94)) !important;
+    color: #d9cfb5 !important;
+    font-size: clamp(14px, .9vw, 17px) !important;
+    font-weight: 900 !important;
+    letter-spacing: .06em !important;
+    box-shadow: 0 6px 16px rgba(0,0,0,.45), inset 0 1px rgba(255,255,255,.07) !important;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease, color .15s ease !important;
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+  body.duel-immersive #duel-board-view .duel-playmat #phase-strip .phase-step:disabled:not(.active):not(.past) {
+    opacity: .55 !important;
+  }
+  body.duel-immersive #duel-board-view .duel-playmat #phase-strip .phase-step.past {
+    color: rgba(217, 207, 181, .45) !important;
+    border-color: rgba(214, 186, 120, .2) !important;
+  }
+  body.duel-immersive #duel-board-view .duel-playmat #phase-strip .phase-step:not(:disabled):hover {
+    transform: translateX(-3px);
+    border-color: rgba(255, 220, 140, .9) !important;
+    color: #fff3cf !important;
+  }
+  body.duel-immersive #duel-board-view .duel-playmat #phase-strip .phase-step.active {
+    border-color: #ffd57a !important;
+    background: linear-gradient(160deg, #f3c860, #a8741f) !important;
+    color: #1b1206 !important;
+    transform: translateX(-6px) scale(1.06);
+    box-shadow: 0 0 0 2px rgba(255, 213, 122, .25), 0 0 22px rgba(255, 196, 80, .55), 0 6px 16px rgba(0,0,0,.5) !important;
+  }
+
+  /* ---------- Sua mão sem caixa de fundo ----------
+     A caixa (fundo + borda) invadia o campo e cobria a parte de baixo das zonas de magia/armadilha.
+     O contêiner deixa o clique passar; só as cartas recebem clique. */
+  body.duel-immersive #duel-board-view .duel-playmat .hand-area {
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    pointer-events: none !important;
+  }
+  body.duel-immersive #duel-board-view .duel-playmat .hand-area::before,
+  body.duel-immersive #duel-board-view .duel-playmat .hand-area::after { display: none !important; }
+  body.duel-immersive #duel-board-view .duel-playmat .hand-area :is(.hand-heading, #own-hand) { pointer-events: none !important; }
+  body.duel-immersive #duel-board-view .duel-playmat .hand-area #own-hand > *,
+  body.duel-immersive #duel-board-view .duel-playmat .hand-area .hand-actions { pointer-events: auto !important; }
+
+  /* ---------- Mão do adversário maior ---------- */
+  body.duel-immersive #duel-board-view .duel-playmat .opponent-hand-row { height: auto !important; }
+  body.duel-immersive #duel-board-view .duel-playmat .opponent-hand-row .hand-back {
+    flex: 0 0 clamp(48px, 3.3vw, 64px) !important;
+    width: clamp(48px, 3.3vw, 64px) !important;
+    height: calc(clamp(48px, 3.3vw, 64px) * 1.458) !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+}
+
+@keyframes md-clock-urgent {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 0 10px rgba(255, 80, 70, .3); }
+  50% { box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 0 24px rgba(255, 80, 70, .75); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.duel-immersive #duel-board-view #duel-clock .md-duel-clock[data-urgent="true"] { animation: none; }
+}
+
+/* Sua carta virada para baixo (todas as telas): verso por cima, levemente transparente,
+   deixando ver qual é a carta. A frente fica embaixo, no mesmo lugar e tamanho. */
+body.duel-immersive #duel-board-view .duel-playmat .zone > img.zone-own-facedown-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .7;
+  pointer-events: none;
+  z-index: 1;
+}
+body.duel-immersive #duel-board-view .duel-playmat .zone > img.zone-own-facedown {
+  opacity: 1 !important;
+  filter: none !important;
+}

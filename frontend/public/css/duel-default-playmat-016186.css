@@ -1,0 +1,87 @@
+/* MetaDuel 0.16.186 — playmat padrão.
+   Quem não tem playmat equipado recebe este tapete atrás das zonas. É desenhado só em CSS (sem
+   imagem), então acompanha qualquer tamanho e proporção das fileiras: o JS de DuelPlaymatSurfaces
+   posiciona a superfície no retângulo real das zonas de monstro e de magia/armadilha. */
+body.duel-immersive #duel-board-view .duel-playmat .md-playmat-surface.md-playmat-default {
+  --mdp-tint: 150, 132, 236;
+  --mdp-line: 214, 190, 140;
+  opacity: 1;
+  border-radius: 10px;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 62% 70% at 50% 50%, rgba(var(--mdp-tint), .34), transparent 74%),
+    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 58%, rgba(0, 0, 0, .5)),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .03) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, .03) 0 1px, transparent 1px 7px),
+    linear-gradient(180deg, rgba(20, 18, 40, .9), rgba(10, 10, 22, .93));
+  box-shadow:
+    0 0 0 1px rgba(var(--mdp-line), .55),
+    0 0 0 3px rgba(5, 6, 14, .75),
+    0 0 0 4px rgba(var(--mdp-tint), .4),
+    0 0 22px rgba(var(--mdp-tint), .28),
+    0 10px 28px rgba(0, 0, 0, .45),
+    inset 0 0 26px rgba(0, 0, 0, .6);
+}
+
+/* O lado do adversário ganha um tom carmesim para distinguir os campos. */
+body.duel-immersive #duel-board-view .duel-playmat .md-playmat-surface.md-playmat-default[data-side="opponent"] {
+  --mdp-tint: 214, 96, 122;
+}
+
+/* Moldura interna fina, com a linha que separa as duas fileiras. */
+body.duel-immersive #duel-board-view .duel-playmat .md-playmat-default .md-playmat-default-frame {
+  position: absolute;
+  inset: clamp(4px, 1.2%, 9px);
+  border: 1px solid rgba(var(--mdp-line), .3);
+  border-radius: 6px;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 4%, rgba(var(--mdp-line), .35) 30%, rgba(var(--mdp-tint), .85) 50%, rgba(var(--mdp-line), .35) 70%, transparent 96%)
+      center / 100% 1px no-repeat;
+}
+
+/* Cantoneiras em L nos quatro cantos. */
+body.duel-immersive #duel-board-view .duel-playmat .md-playmat-default .md-playmat-default-frame::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  --c: rgba(var(--mdp-line), .95);
+  --l: clamp(10px, 4%, 22px);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / 2px var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--l) 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 2px var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 2px var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 2px var(--l) no-repeat;
+}
+
+/* Emblema central: dois anéis e um losango, visível nos vãos entre as zonas. */
+body.duel-immersive #duel-board-view .duel-playmat .md-playmat-default .md-playmat-default-emblem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 92%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: .9;
+  background:
+    radial-gradient(circle, transparent 0 calc(50% - 1px), rgba(var(--mdp-line), .4) calc(50% - 1px) 50%, transparent 50%),
+    radial-gradient(circle, transparent 0 calc(38% - 1px), rgba(var(--mdp-tint), .5) calc(38% - 1px) 38%, transparent 38%),
+    radial-gradient(circle, rgba(var(--mdp-tint), .22), transparent 62%);
+}
+
+body.duel-immersive #duel-board-view .duel-playmat .md-playmat-default .md-playmat-default-emblem::before {
+  content: '';
+  position: absolute;
+  inset: 31%;
+  rotate: 45deg;
+  border: 1px solid rgba(var(--mdp-line), .5);
+  box-shadow: 0 0 16px rgba(var(--mdp-tint), .45), inset 0 0 10px rgba(var(--mdp-tint), .3);
+}

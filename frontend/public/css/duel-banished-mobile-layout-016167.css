@@ -1,0 +1,86 @@
+/* MetaDuel 0.16.167 — layout de banidas e mão em celulares.
+   Os controles seguem os eixos efetivos dos decks e cemitérios.
+   Desktop não sofre alterações; nenhuma regra de banimento é modificada. */
+
+/* Celular vertical: fora da grade; rival acima do deck (região marcada na
+   referência) e jogador logo abaixo do próprio deck, sem cobrir cartas. */
+@media screen and (orientation: portrait) and (max-width: 760px) and (pointer: coarse) {
+  body.duel-immersive #duel-board-view .duel-playmat .arena-banish-zone {
+    width: clamp(34px, 9vw, 44px) !important;
+    height: clamp(37px, 9.8vw, 48px) !important;
+    aspect-ratio: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    border-radius: 6px !important;
+    transform: none !important;
+    z-index: 20 !important;
+    touch-action: manipulation;
+  }
+  body.duel-immersive #duel-board-view .duel-playmat .opponent-pile-banished {
+    left: 9px !important;
+    right: auto !important;
+    top: max(5px, calc(var(--mdm-row1) - clamp(37px, 9.8vw, 48px) - 10px)) !important;
+    bottom: auto !important;
+  }
+  body.duel-immersive #duel-board-view .duel-playmat .own-pile-banished {
+    left: auto !important;
+    right: 9px !important;
+    top: calc(var(--mdm-row4) + var(--mdm-card-h) + 10px) !important;
+    bottom: auto !important;
+  }
+  body.duel-immersive #duel-board-view .duel-playmat .arena-banish-zone:is(:hover,:focus-visible) {
+    transform: none !important;
+  }
+}
+
+/* Celular horizontal: tanto o banimento quanto o cemitério passam a usar
+   --mdl-board-x e --mdl-pile-right-x. Isso elimina a sobreposição ao girar.
+   O campo mantém as sete colunas da arena e a zona de banimento ocupa a
+   faixa livre imediatamente externa, sem empurrar as zonas do duelo. */
+@media screen and (orientation: landscape) and (any-pointer: coarse) and (max-width: 1180px) and (max-height: 650px) {
+  body.duel-immersive #duel-board-view {
+    /* Aproximadamente +20–30% no tamanho da mão, mantendo rolagem horizontal
+       para decks com mais cartas e respeitando o espaço destinado ao tabuleiro. */
+    --mdl-hand-h: clamp(84px, 22dvh, 114px);
+    --mdl-hand-card-h: calc(var(--mdl-hand-h) - 22px);
+    --mdl-hand-card-w: calc(var(--mdl-hand-card-h) * 59 / 86);
+  }
+  body.duel-immersive #duel-board-view .duel-playmat .arena-banish-zone {
+    box-sizing: border-box !important;
+    width: var(--mdl-card-w) !important;
+    height: var(--mdl-card-h) !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 59 / 86 !important;
+    transform: none !important;
+    z-index: 18 !important;
+  }
+  body.duel-immersive #duel-board-view .duel-playmat .opponent-pile-banished {
+    left: calc(var(--mdl-board-x) - var(--mdl-card-w) - 8px) !important;
+    right: auto !important;
+    top: var(--mdl-row2) !important;
+    bottom: auto !important;
+  }
+  body.duel-immersive #duel-board-view .duel-playmat .own-pile-banished {
+    left: calc(var(--mdl-pile-right-x) + var(--mdl-card-w) + 8px) !important;
+    right: auto !important;
+    top: var(--mdl-row3) !important;
+    bottom: auto !important;
+  }
+  body.duel-immersive #duel-board-view .duel-playmat .arena-banish-zone:is(:hover,:focus-visible) {
+    transform: none !important;
+  }
+  /* Cartas maiores sem tocar no HUD, preservando o scroller de mão original. */
+  body.duel-immersive #duel-board-view .duel-playmat #own-hand .hand-card-slot,
+  body.duel-immersive #duel-board-view .duel-playmat #own-hand .hand-card-slot.has-summon-icons,
+  body.duel-immersive #duel-board-view .duel-playmat #own-hand .hand-card-slot.has-tribute-actions {
+    flex: 0 0 var(--mdl-hand-card-w) !important;
+    width: var(--mdl-hand-card-w) !important;
+    min-width: var(--mdl-hand-card-w) !important;
+    max-width: var(--mdl-hand-card-w) !important;
+    height: var(--mdl-hand-card-h) !important;
+    max-height: var(--mdl-hand-card-h) !important;
+  }
+}

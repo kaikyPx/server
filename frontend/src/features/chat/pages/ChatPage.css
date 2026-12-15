@@ -1,0 +1,1664 @@
+/* ============================================================================
+ * MetaDuel — Chat (Tema Obsidiana, Lápis-Lazúli & Ouro)
+ * ============================================================================
+ * Mesmo visual da Loja e dos Decks: superfícies translúcidas, bordas douradas
+ * finas e abas no topo. O chat ocupa a altura da tela nos três modos (desktop,
+ * celular deitado e em pé): o feed rola por dentro e o campo de mensagem fica
+ * sempre visível. Abaixo de 1024px a lista de jogadores vira gaveta.
+ * ============================================================================ */
+
+#view-chat.mdc-page {
+  --mdc-surface: rgba(18, 15, 36, 0.72);
+  --mdc-surface-strong: rgba(12, 10, 26, 0.9);
+  --mdc-surface-raised: rgba(31, 25, 62, 0.92);
+  --mdc-border: rgba(177, 160, 247, 0.18);
+  --mdc-border-strong: rgba(177, 160, 247, 0.32);
+  --mdc-border-gold: rgba(240, 199, 123, 0.34);
+  --mdc-gold: #f0c77b;
+  --mdc-gold-bright: #ffdb96;
+  --mdc-lapis: #a896ff;
+  --mdc-text: #f5f2ff;
+  --mdc-muted: #a9a2be;
+  --mdc-online: #5ee08f;
+  --mdc-radius: 18px;
+  /* Espaço ocupado fora do chat (barra superior do app + respiros); ajustado por modo. */
+  --mdc-offset: 152px;
+
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-top: clamp(12px, 1.6vw, 22px);
+  padding-bottom: 16px;
+  box-sizing: border-box;
+  color: var(--mdc-text);
+}
+
+#view-chat .mdc-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: var(--mdc-fit-h, calc(100dvh - var(--mdc-offset)));
+  min-height: 460px;
+  border-radius: var(--mdc-radius);
+  border: 1px solid rgba(240, 199, 123, 0.22);
+  background:
+    radial-gradient(
+      ellipse 60% 80% at 50% 0%,
+      rgba(158, 138, 255, 0.12),
+      transparent 70%
+    ),
+    linear-gradient(
+      168deg,
+      rgba(20, 16, 44, 0.62) 0%,
+      rgba(10, 8, 24, 0.78) 100%
+    );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 14px 36px rgba(0, 0, 0, 0.34);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#view-chat svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+/* ----------------------------------------------------------------------------
+ * 1. Barra superior: abas de canal + botão de jogadores online
+ * ------------------------------------------------------------------------- */
+
+#view-chat .mdc-topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--mdc-border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent);
+}
+
+#view-chat .mdc-tabs {
+  display: flex;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+#view-chat .mdc-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+#view-chat .mdc-tab,
+#view-chat .mdc-online-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(177, 160, 247, 0.3);
+  background: linear-gradient(
+    160deg,
+    rgba(31, 25, 62, 0.94),
+    rgba(16, 13, 34, 0.98)
+  );
+  color: #e9e4ff;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 4px 12px rgba(0, 0, 0, 0.3);
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+#view-chat .mdc-tab svg {
+  color: var(--mdc-lapis);
+  transition: color 160ms ease;
+}
+
+#view-chat .mdc-tab:hover:not(:disabled),
+#view-chat .mdc-online-toggle:hover {
+  color: #fff;
+  border-color: rgba(240, 199, 123, 0.56);
+  background: linear-gradient(
+    160deg,
+    rgba(46, 36, 88, 0.98),
+    rgba(22, 18, 46, 0.98)
+  );
+  transform: translateY(-1px);
+}
+
+#view-chat .mdc-tab:hover:not(:disabled) svg {
+  color: var(--mdc-gold-bright);
+}
+
+#view-chat .mdc-tab.is-active {
+  color: #fff7df;
+  border-color: rgba(240, 199, 123, 0.82);
+  background: linear-gradient(
+    135deg,
+    rgba(138, 98, 36, 0.86) 0%,
+    rgba(68, 48, 128, 0.94) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 210, 0.34),
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    0 0 22px rgba(240, 199, 123, 0.2);
+}
+
+#view-chat .mdc-tab.is-active svg {
+  color: var(--mdc-gold-bright);
+}
+
+#view-chat .mdc-tab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#view-chat .mdc-tab:focus-visible,
+#view-chat .mdc-online-toggle:focus-visible,
+#view-chat .mdc-icon-btn:focus-visible,
+#view-chat .mdc-btn:focus-visible,
+#view-chat .mdc-send:focus-visible,
+#view-chat .mdc-conversation:focus-visible,
+#view-chat .mdc-msg-name:focus-visible,
+#view-chat .mdc-player-name:focus-visible {
+  outline: 2px solid var(--mdc-gold-bright);
+  outline-offset: 2px;
+}
+
+/* Botão de jogadores online: só aparece quando a lista vira gaveta. */
+#view-chat .mdc-online-toggle {
+  display: none;
+  flex: 0 0 auto;
+  padding-inline: 12px;
+}
+
+#view-chat .mdc-online-toggle svg {
+  color: var(--mdc-online);
+}
+
+#view-chat .mdc-online-toggle b {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(94, 224, 143, 0.16);
+  border: 1px solid rgba(94, 224, 143, 0.4);
+  color: #c9ffdc;
+  font-size: 0.76rem;
+  text-align: center;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2. Sub-barra: conversas privadas recentes e convites de clã
+ * ------------------------------------------------------------------------- */
+
+#view-chat .mdc-subbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--mdc-border);
+  background: rgba(10, 8, 22, 0.35);
+}
+
+#view-chat .mdc-conversations {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(240, 199, 123, 0.4) transparent;
+}
+
+#view-chat .mdc-conversation {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  max-width: 200px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 999px;
+  border: 1px solid var(--mdc-border-strong);
+  background: var(--mdc-surface-raised);
+  color: #e3ddff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+#view-chat .mdc-conversation span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#view-chat .mdc-conversation:hover {
+  border-color: rgba(240, 199, 123, 0.56);
+}
+
+#view-chat .mdc-conversation.is-active {
+  color: #fff7df;
+  border-color: rgba(240, 199, 123, 0.82);
+  background: linear-gradient(
+    135deg,
+    rgba(138, 98, 36, 0.8),
+    rgba(68, 48, 128, 0.9)
+  );
+}
+
+#view-chat .mdc-conversation-avatar {
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+}
+
+#view-chat .mdc-invites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#view-chat .mdc-invite {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 320px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--mdc-border-gold);
+  background: linear-gradient(
+    135deg,
+    rgba(138, 98, 36, 0.22),
+    rgba(31, 25, 62, 0.7)
+  );
+}
+
+#view-chat .mdc-invite > svg {
+  color: var(--mdc-gold);
+}
+
+#view-chat .mdc-invite p {
+  display: grid;
+  gap: 1px;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+#view-chat .mdc-invite strong {
+  color: var(--mdc-gold-bright);
+  font-size: 0.84rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#view-chat .mdc-invite small {
+  color: var(--mdc-muted);
+  font-size: 0.74rem;
+}
+
+/* ----------------------------------------------------------------------------
+ * 3. Corpo: conversa + jogadores online
+ * ------------------------------------------------------------------------- */
+
+#view-chat .mdc-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(250px, 22vw, 300px);
+}
+
+#view-chat .mdc-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+#view-chat .mdc-main-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--mdc-border);
+}
+
+#view-chat .mdc-main-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--mdc-border-gold);
+  background: linear-gradient(
+    145deg,
+    rgba(138, 98, 36, 0.45),
+    rgba(31, 25, 62, 0.9)
+  );
+  color: var(--mdc-gold-bright);
+  box-shadow: 0 0 18px rgba(240, 199, 123, 0.14);
+}
+
+#view-chat .mdc-main-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+#view-chat .mdc-main-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#view-chat .mdc-main-copy h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff3d6;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#view-chat .mdc-main-copy p {
+  margin: 2px 0 0;
+  color: var(--mdc-muted);
+  font-size: 0.8rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Feed de mensagens */
+#view-chat .mdc-feed {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(240, 199, 123, 0.4) transparent;
+}
+
+#view-chat .mdc-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: min(760px, 88%);
+}
+
+#view-chat .mdc-msg.is-grouped {
+  margin-top: -8px;
+}
+
+#view-chat .mdc-msg.is-own {
+  flex-direction: row-reverse;
+  align-self: flex-end;
+}
+
+#view-chat .mdc-msg-avatar,
+#view-chat .mdc-msg-avatar-spacer {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+}
+
+#view-chat .mdc-msg-avatar-spacer {
+  height: 1px;
+}
+
+#view-chat .md-avatar-portrait.mdc-msg-avatar,
+#view-chat .md-avatar-portrait.mdc-player-avatar,
+#view-chat .md-avatar-portrait.mdc-conversation-avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid rgba(240, 199, 123, 0.6);
+  background: linear-gradient(145deg, #2a2150, #141029);
+  color: var(--mdc-gold-bright);
+  font-weight: 800;
+  overflow: visible;
+}
+
+#view-chat .mdc-msg-avatar {
+  font-size: 17px;
+}
+
+#view-chat .md-avatar-portrait .avatar-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+#view-chat .mdc-msg-body {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+#view-chat .mdc-msg.is-own .mdc-msg-body {
+  justify-items: end;
+}
+
+#view-chat .mdc-msg-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+#view-chat .mdc-msg.is-own .mdc-msg-head {
+  flex-direction: row-reverse;
+}
+
+#view-chat .mdc-msg-name {
+  min-width: 0;
+  max-width: 220px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mdc-gold);
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#view-chat .mdc-msg-name:hover {
+  text-decoration: underline;
+}
+
+#view-chat .mdc-msg-head time {
+  flex: 0 0 auto;
+  color: #8c86a3;
+  font-size: 0.7rem;
+}
+
+#view-chat .mdc-bubble {
+  max-width: 100%;
+  padding: 9px 13px;
+  border-radius: 4px 14px 14px 14px;
+  border: 1px solid var(--mdc-border-strong);
+  background: linear-gradient(
+    150deg,
+    rgba(36, 29, 70, 0.92),
+    rgba(22, 18, 46, 0.94)
+  );
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+}
+
+#view-chat .mdc-msg.is-grouped .mdc-bubble {
+  border-radius: 14px;
+}
+
+#view-chat .mdc-msg.is-own .mdc-bubble {
+  border-radius: 14px 4px 14px 14px;
+  border-color: rgba(240, 199, 123, 0.45);
+  background: linear-gradient(
+    150deg,
+    rgba(110, 78, 30, 0.78),
+    rgba(56, 40, 104, 0.9)
+  );
+}
+
+#view-chat .mdc-msg.is-own.is-grouped .mdc-bubble {
+  border-radius: 14px;
+}
+
+#view-chat .mdc-msg.is-announcement {
+  max-width: min(820px, 100%);
+}
+
+#view-chat .mdc-msg.is-announcement .mdc-bubble {
+  border-color: rgba(240, 199, 123, 0.6);
+  background: linear-gradient(
+    150deg,
+    rgba(110, 78, 30, 0.5),
+    rgba(22, 18, 46, 0.94)
+  );
+}
+
+#view-chat .mdc-bubble-title {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--mdc-gold-bright);
+  font-size: 0.88rem;
+}
+
+#view-chat .mdc-bubble p {
+  margin: 0;
+  color: #f2eefe;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* Estados vazios */
+#view-chat .mdc-empty {
+  margin: auto;
+  max-width: 340px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  color: var(--mdc-muted);
+  font-size: 0.88rem;
+}
+
+#view-chat .mdc-empty > svg {
+  width: 34px;
+  height: 34px;
+  color: rgba(240, 199, 123, 0.55);
+}
+
+#view-chat .mdc-empty p {
+  margin: 0;
+}
+
+#view-chat .mdc-empty-small {
+  padding: 18px 8px;
+  font-size: 0.8rem;
+}
+
+/* A gaveta só existe abaixo de 1024px; no desktop a lista já está ao lado. */
+#view-chat .mdc-empty-cta {
+  display: none;
+}
+
+/* Campo de mensagem */
+#view-chat .mdc-composer {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px 10px;
+  border-top: 1px solid var(--mdc-border);
+  background: rgba(10, 8, 22, 0.45);
+}
+
+#view-chat .mdc-composer-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+#view-chat#view-chat#view-chat .mdc-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 46px !important;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--mdc-border-strong) !important;
+  background: rgba(8, 6, 20, 0.75) !important;
+  color: var(--mdc-text) !important;
+  font-family: var(--font-sans);
+  font-size: 0.92rem !important;
+  outline: none;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+#view-chat#view-chat#view-chat .mdc-input::placeholder {
+  color: #7d7796;
+}
+
+#view-chat#view-chat#view-chat .mdc-input:focus {
+  border-color: rgba(240, 199, 123, 0.7) !important;
+  box-shadow: 0 0 0 3px rgba(240, 199, 123, 0.14);
+}
+
+#view-chat#view-chat#view-chat .mdc-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+#view-chat .mdc-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  min-width: 46px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 219, 150, 0.85);
+  background: linear-gradient(180deg, #f5c86e, #b07a26);
+  color: #1d1406;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 230, 0.55),
+    0 6px 16px rgba(176, 122, 38, 0.3);
+  transition:
+    transform 160ms ease,
+    filter 160ms ease,
+    opacity 160ms ease;
+}
+
+#view-chat .mdc-send:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+#view-chat .mdc-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+#view-chat .mdc-guidance {
+  text-align: center;
+  color: #7d7796;
+  font-size: 0.7rem;
+}
+
+#view-chat .mdc-readonly {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 14px;
+  border-top: 1px solid var(--mdc-border);
+  color: var(--mdc-muted);
+  font-size: 0.82rem;
+}
+
+#view-chat .mdc-readonly svg {
+  color: var(--mdc-gold);
+}
+
+/* Botões genéricos */
+#view-chat .mdc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#view-chat .mdc-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#view-chat .mdc-btn-gold {
+  border: 1px solid rgba(255, 219, 150, 0.85);
+  background: linear-gradient(180deg, #f5c86e, #b07a26);
+  color: #1d1406;
+}
+
+#view-chat .mdc-btn-ghost {
+  border: 1px solid var(--mdc-border-strong);
+  background: rgba(31, 25, 62, 0.8);
+  color: #e3ddff;
+}
+
+#view-chat .mdc-btn-ghost:hover:not(:disabled) {
+  border-color: rgba(240, 199, 123, 0.56);
+}
+
+#view-chat .mdc-icon-btn {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid var(--mdc-border-strong);
+  background: linear-gradient(
+    160deg,
+    rgba(31, 25, 62, 0.94),
+    rgba(16, 13, 34, 0.98)
+  );
+  color: #d9d1ff;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+#view-chat .mdc-icon-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+#view-chat .mdc-icon-btn:hover {
+  color: #fff;
+  border-color: rgba(240, 199, 123, 0.6);
+  transform: translateY(-1px);
+}
+
+#view-chat .mdc-icon-btn-gold {
+  color: var(--mdc-gold-bright);
+  border-color: rgba(240, 199, 123, 0.45);
+  background: linear-gradient(
+    160deg,
+    rgba(110, 78, 30, 0.6),
+    rgba(31, 25, 62, 0.95)
+  );
+}
+
+/* ----------------------------------------------------------------------------
+ * 4. Jogadores online
+ * ------------------------------------------------------------------------- */
+
+#view-chat .mdc-players {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 12px 12px 10px;
+  border-left: 1px solid var(--mdc-border);
+  background: rgba(10, 8, 22, 0.42);
+}
+
+#view-chat .mdc-players-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+}
+
+#view-chat .mdc-players-head strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  color: #fff3d6;
+}
+
+#view-chat .mdc-count {
+  min-width: 26px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(94, 224, 143, 0.14);
+  border: 1px solid rgba(94, 224, 143, 0.38);
+  color: #c9ffdc;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+#view-chat .mdc-players-close {
+  display: none;
+}
+
+#view-chat .mdc-presence-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mdc-online);
+  box-shadow: 0 0 8px rgba(94, 224, 143, 0.8);
+}
+
+#view-chat .mdc-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--mdc-border-strong);
+  background: rgba(8, 6, 20, 0.7);
+  color: var(--mdc-gold);
+}
+
+#view-chat .mdc-search:focus-within {
+  border-color: rgba(240, 199, 123, 0.7);
+}
+
+#view-chat .mdc-search svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* O CSS base força fundo escuro e 42px de altura em todo input das páginas
+ * (com !important); aqui o campo some dentro da caixa da busca. */
+#view-chat#view-chat#view-chat .mdc-search input {
+  flex: 1 1 auto;
+  align-self: stretch;
+  min-width: 0;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0;
+  outline: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--mdc-text) !important;
+  font-size: 0.84rem !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#view-chat#view-chat#view-chat .mdc-search input::placeholder {
+  color: #8f88a8;
+}
+
+#view-chat#view-chat#view-chat .mdc-search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#view-chat .mdc-player-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-inline: -4px;
+  padding-inline: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(240, 199, 123, 0.4) transparent;
+}
+
+#view-chat .mdc-player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: rgba(31, 25, 62, 0.45);
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+#view-chat .mdc-player:hover {
+  border-color: var(--mdc-border-strong);
+  background: rgba(31, 25, 62, 0.75);
+}
+
+#view-chat .mdc-player.is-self {
+  border-color: rgba(240, 199, 123, 0.24);
+}
+
+#view-chat .mdc-player-avatar-wrap {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+#view-chat .mdc-player-avatar {
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+}
+
+#view-chat .mdc-presence-dot.is-on-avatar {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #120f24;
+  box-shadow: none;
+}
+
+#view-chat .mdc-player-meta {
+  display: grid;
+  gap: 1px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#view-chat .mdc-player-name {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fbeccb;
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#view-chat .mdc-player-name:hover {
+  text-decoration: underline;
+}
+
+#view-chat .mdc-player-meta small {
+  color: #8fd9a8;
+  font-size: 0.72rem;
+}
+
+#view-chat .mdc-player-actions {
+  display: flex;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+#view-chat .mdc-backdrop {
+  display: none;
+}
+
+/* ----------------------------------------------------------------------------
+ * 5. Telas sem espaço para a lista ao lado (< 1024px): lista vira gaveta
+ * ------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  #view-chat .mdc-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #view-chat .mdc-online-toggle,
+  #view-chat .mdc-players-close {
+    display: inline-flex;
+  }
+
+  #view-chat .mdc-empty-cta {
+    display: inline-flex;
+  }
+
+  #view-chat .mdc-players {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(320px, 86%);
+    border-left: 1px solid var(--mdc-border-gold);
+    background: linear-gradient(
+      168deg,
+      rgba(24, 19, 50, 0.98),
+      rgba(10, 8, 24, 0.98)
+    );
+    box-shadow: -18px 0 40px rgba(0, 0, 0, 0.5);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition:
+      transform 220ms ease,
+      visibility 0s linear 220ms;
+  }
+
+  #view-chat .mdc-shell.is-players-open .mdc-players {
+    transform: none;
+    visibility: visible;
+    transition: transform 220ms ease;
+  }
+
+  #view-chat .mdc-backdrop {
+    display: block;
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(4, 3, 12, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease;
+  }
+
+  #view-chat .mdc-shell.is-players-open .mdc-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * 6. Celular deitado: pouca altura, tudo mais compacto
+ * ------------------------------------------------------------------------- */
+
+/* Sem o título do canal e com uma coluna fina à direita (Online + abas empilhadas),
+ * a conversa ganha a altura e quase toda a largura da tela. Os jogadores abrem em
+ * gaveta pelo botão Online. */
+.app-shell.md-shell-landscape #view-chat.mdc-page {
+  padding-top: 6px;
+  padding-bottom: 6px;
+  padding-inline: 8px;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 124px;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  border-radius: 14px;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-body {
+  display: contents;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-main {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-shell.has-subbar .mdc-subbar {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-shell.has-subbar .mdc-main {
+  grid-row: 2;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-main-head,
+.app-shell.md-shell-landscape #view-chat .mdc-guidance {
+  display: none;
+}
+
+/* Coluna da direita: Online no topo, abas uma abaixo da outra. */
+.app-shell.md-shell-landscape #view-chat .mdc-topbar {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 7px 6px;
+  border-bottom: 0;
+  border-left: 1px solid var(--mdc-border);
+  background: rgba(10, 8, 22, 0.42);
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-online-toggle {
+  order: -1;
+  justify-content: space-between;
+  min-height: 34px;
+  padding: 4px 8px;
+  gap: 5px;
+  border-radius: 9px;
+  border-color: rgba(94, 224, 143, 0.45);
+  font-size: 0.72rem;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-online-toggle b {
+  min-width: 20px;
+  padding: 0 6px;
+  font-size: 0.68rem;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-online-toggle:hover,
+.app-shell.md-shell-landscape #view-chat .mdc-tab:hover:not(:disabled) {
+  transform: none;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-tabs {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: visible;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-tab {
+  justify-content: flex-start;
+  min-height: 32px;
+  padding: 4px 8px;
+  gap: 6px;
+  border-radius: 9px;
+  font-size: 0.72rem;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-tab span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-shell.md-shell-landscape #view-chat svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Gaveta de jogadores: cobre a conversa pela direita, acima da coluna fina. */
+.app-shell.md-shell-landscape #view-chat .mdc-online-toggle,
+.app-shell.md-shell-landscape #view-chat .mdc-players-close,
+.app-shell.md-shell-landscape #view-chat .mdc-empty-cta {
+  display: inline-flex;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-backdrop {
+  display: block;
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-players {
+  position: absolute;
+  z-index: 7;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(300px, 62%);
+  gap: 6px;
+  padding: 7px;
+  border-radius: 14px 0 0 14px;
+  transform: translateX(105%);
+  visibility: hidden;
+}
+
+.app-shell.md-shell-landscape
+  #view-chat
+  .mdc-shell.is-players-open
+  .mdc-players {
+  transform: none;
+  visibility: visible;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-backdrop {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-shell.md-shell-landscape
+  #view-chat
+  .mdc-shell.is-players-open
+  .mdc-backdrop {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-players-head {
+  min-height: 22px;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-players-head strong {
+  font-size: 0.76rem;
+  gap: 6px;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-count {
+  padding: 1px 6px;
+  font-size: 0.66rem;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-search {
+  min-height: 30px;
+  padding: 0 9px;
+  border-radius: 9px;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-search svg {
+  width: 13px;
+  height: 13px;
+}
+
+.app-shell.md-shell-landscape #view-chat#view-chat#view-chat .mdc-search input {
+  font-size: 16px !important;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-player-list {
+  gap: 4px;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-player {
+  gap: 7px;
+  padding: 4px 5px;
+  border-radius: 9px;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-player-avatar {
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-presence-dot.is-on-avatar {
+  width: 9px;
+  height: 9px;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-player-name {
+  font-size: 0.76rem;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-player-meta small {
+  font-size: 0.64rem;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-player-actions {
+  gap: 4px;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-icon-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Conversa ocupando a coluna da esquerda inteira. */
+.app-shell.md-shell-landscape #view-chat .mdc-subbar {
+  padding: 5px 8px;
+  gap: 5px;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-conversation-avatar {
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-feed {
+  padding: 8px 12px;
+  gap: 8px;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-msg.is-grouped {
+  margin-top: -5px;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-msg-avatar,
+.app-shell.md-shell-landscape #view-chat .mdc-msg-avatar-spacer {
+  flex-basis: 30px;
+  width: 30px;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-msg-avatar {
+  height: 30px;
+  font-size: 13px;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-msg-head time {
+  font-size: 0.64rem;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-msg-name {
+  font-size: 0.78rem;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-bubble {
+  padding: 5px 10px;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-bubble p {
+  font-size: 0.82rem;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-composer {
+  padding: 6px 8px;
+}
+
+.app-shell.md-shell-landscape #view-chat#view-chat#view-chat .mdc-input {
+  min-height: 36px !important;
+  font-size: 16px !important;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-send {
+  padding: 0 12px;
+}
+
+.app-shell.md-shell-landscape #view-chat .mdc-send span {
+  display: none;
+}
+
+/* ----------------------------------------------------------------------------
+ * 7. Celular em pé: abas iguais, sem rótulo longo, barra inferior do app livre
+ * ------------------------------------------------------------------------- */
+
+.app-shell.md-shell-portrait #view-chat.mdc-page {
+  --mdc-offset: calc(
+    var(--md-bottom-bar-h, 64px) + var(--md-safe-bottom, 0px) +
+      var(--md-safe-top, 0px) + 20px
+  );
+  padding: 8px 8px 8px;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-shell {
+  min-height: 0;
+  border-radius: 16px;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-topbar {
+  gap: 5px;
+  padding: 8px;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-tab,
+.app-shell.md-shell-portrait #view-chat .mdc-online-toggle {
+  flex-direction: column;
+  gap: 2px;
+  min-height: 50px;
+  padding: 5px 4px;
+  border-radius: 11px;
+  font-size: 0.7rem;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-tab span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-online-toggle {
+  flex: 0 0 58px;
+  border-color: rgba(94, 224, 143, 0.4);
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-online-toggle-label {
+  display: none;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-online-toggle b {
+  padding: 0 6px;
+  font-size: 0.7rem;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-subbar {
+  padding: 6px 8px;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-invite {
+  flex-wrap: wrap;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-invite p {
+  flex-basis: calc(100% - 34px);
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-invite .mdc-btn {
+  flex: 1 1 0;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-main-head {
+  padding: 8px 10px;
+  gap: 9px;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-main-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-main-copy h2 {
+  font-size: 0.98rem;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-main-copy p {
+  font-size: 0.72rem;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-feed {
+  padding: 10px;
+  gap: 9px;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-msg {
+  max-width: 94%;
+  gap: 7px;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-msg.is-grouped {
+  margin-top: -6px;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-msg-avatar,
+.app-shell.md-shell-portrait #view-chat .mdc-msg-avatar-spacer {
+  flex-basis: 32px;
+  width: 32px;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-msg-avatar {
+  height: 32px;
+  font-size: 14px;
+}
+
+/* Na própria mensagem o avatar ocupa espaço à toa no celular em pé. */
+.app-shell.md-shell-portrait #view-chat .mdc-msg.is-own .mdc-msg-avatar,
+.app-shell.md-shell-portrait #view-chat .mdc-msg.is-own .mdc-msg-avatar-spacer {
+  display: none;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-bubble {
+  padding: 7px 11px;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-bubble p {
+  font-size: 0.86rem;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-composer {
+  padding: 8px;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-guidance {
+  display: none;
+}
+
+.app-shell.md-shell-portrait #view-chat#view-chat#view-chat .mdc-input {
+  min-height: 42px !important;
+  /* 16px evita o zoom automático do iOS ao focar o campo. */
+  font-size: 16px !important;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-send {
+  padding: 0 13px;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-send span {
+  display: none;
+}
+
+/* Retrato: a gaveta sobe de baixo, ocupando a largura toda. */
+.app-shell.md-shell-portrait #view-chat .mdc-players {
+  top: auto;
+  left: 0;
+  width: auto;
+  height: min(78%, 520px);
+  border-left: 0;
+  border-top: 1px solid var(--mdc-border-gold);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -18px 40px rgba(0, 0, 0, 0.5);
+  transform: translateY(105%);
+}
+
+.app-shell.md-shell-portrait
+  #view-chat
+  .mdc-shell.is-players-open
+  .mdc-players {
+  transform: none;
+}
+
+.app-shell.md-shell-portrait #view-chat#view-chat#view-chat .mdc-search input {
+  font-size: 16px !important;
+}
+
+.app-shell.md-shell-portrait #view-chat .mdc-icon-btn {
+  width: 40px;
+  height: 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #view-chat .mdc-tab,
+  #view-chat .mdc-online-toggle,
+  #view-chat .mdc-icon-btn,
+  #view-chat .mdc-send,
+  #view-chat .mdc-players,
+  #view-chat .mdc-backdrop {
+    transition: none !important;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * 8. Teclado virtual aberto (classe posta pelo ChatPage ao medir a área visível)
+ * ------------------------------------------------------------------------- */
+
+/* A barra inferior do app ficaria entre a conversa e o teclado. */
+body.mdc-keyboard-open .md-mobile-bottom-nav {
+  display: none !important;
+}
+
+body.mdc-keyboard-open #view-chat .mdc-guidance {
+  display: none;
+}
+
+/* Deitado com teclado: o chat ocupa a área visível inteira, por cima das barras do app. */
+body.mdc-keyboard-fullscreen #view-chat .mdc-shell {
+  position: fixed;
+  z-index: 1250; /* acima do menu lateral deitado (1240) */
+  top: var(--mdc-visible-top, 0px);
+  left: 0;
+  right: 0;
+  border-radius: 0;
+  border-inline: 0;
+}
+
+/* A animação de entrada das páginas deixa um transform na .view, que prenderia o
+ * position: fixed dentro dela. */
+body.mdc-keyboard-fullscreen #view-chat.mdc-page {
+  transform: none !important;
+}
+
+/* A animação de entrada da .view usa fill-mode both e deixa um transform aplicado depois
+ * de terminar; o Chrome então prende o position: fixed acima dentro da página. Com
+ * backwards ela só vale enquanto roda. */
+#view-chat.mdc-page {
+  animation-fill-mode: backwards !important;
+}
+
+/* Programa de indicações — painel sem compositor de mensagens. */
+.mdc-social-content{min-height:0;overflow:auto;padding:clamp(10px,2vw,24px);display:flex;flex-direction:column;gap:16px;flex:1;color:#e7e4f4}
+.mdc-social-panel{padding:clamp(12px,2vw,20px);border:1px solid #6f547d;background:linear-gradient(135deg,#241a37,#131622);border-radius:10px;display:grid;gap:12px}
+.mdc-social-panel h3{display:flex;align-items:center;gap:8px;margin:0;color:#eed19a;font-size:1.1rem}.mdc-social-panel h4,.mdc-social-panel p{margin:0}.mdc-social-panel small{color:#bbb3d0;font-size:.78rem}.mdc-social-link{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid #8872a6;border-radius:8px;text-decoration:none;color:#fff;background:#241b37}.mdc-social-link span{flex:1;display:grid;gap:3px}.mdc-instagram{border-color:#d478ad;background:linear-gradient(135deg,#4b1c4d,#301d37)}.mdc-whatsapp{border-color:#4eab85;background:linear-gradient(135deg,#124439,#16252d)}.mdc-social-link:hover,.mdc-social-link:focus-visible{filter:brightness(1.2)}
+.mdc-referral-copy{display:flex;gap:8px;flex-wrap:wrap}.mdc-referral-copy input{flex:1;min-width:min(180px,100%)}.mdc-referral-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:8px}.mdc-referral-stats div{display:grid;gap:4px;padding:10px;border:1px solid #54466a;border-radius:7px;background:#14121f}.mdc-referral-stats strong{font-size:1.2rem;color:#f4d18c}.mdc-referral-history{list-style:none;padding:0;margin:0;display:grid;gap:6px}.mdc-referral-history li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px;border-bottom:1px solid #4d405a}.mdc-referral-history li span{display:grid;gap:3px}.mdc-referral-history strong{color:#7be2a5;text-align:right}
+
+/* Links oficiais na barra superior, fora do conteúdo dos canais. */
+#view-chat .mdc-topbar {
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+}
+#view-chat .mdc-tabs {
+  flex: 1 1 570px;
+}
+#view-chat .mdc-social-top {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+#view-chat .mdc-social-top .mdc-social-link {
+  min-width: 0;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 6px 12px;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: .86rem;
+  border-radius: 12px;
+}
+#view-chat .mdc-social-top .mdc-social-link span { min-width: 0; gap: 1px; }
+#view-chat .mdc-social-top small { color: #ddd0e5; font-size: .67rem; }
+#view-chat .mdc-social-top .mdc-social-link:focus-visible {
+  outline: 2px solid var(--mdc-gold-bright);
+  outline-offset: 2px;
+}
+/* Em pé: duas linhas de canais e links lado a lado abaixo, sem rolagem lateral. */
+.app-shell.md-shell-portrait #view-chat .mdc-topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 58px;
+}
+.app-shell.md-shell-portrait #view-chat .mdc-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.app-shell.md-shell-portrait #view-chat .mdc-online-toggle {
+  grid-column: 2;
+  grid-row: 1;
+}
+.app-shell.md-shell-portrait #view-chat .mdc-social-top {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.app-shell.md-shell-portrait #view-chat .mdc-social-top .mdc-social-link {
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 8px;
+  font-size: .75rem;
+  border-radius: 9px;
+}
+.app-shell.md-shell-portrait #view-chat .mdc-social-top small { display: none; }
+.app-shell.md-shell-portrait #view-chat .mdc-social-top .mdc-social-link span { flex: 0 1 auto; }
+/* Deitado: preserva a coluna de canais e permite rolar em telas muito baixas. */
+.app-shell.md-shell-landscape #view-chat .mdc-topbar {
+  flex-wrap: nowrap;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.app-shell.md-shell-landscape #view-chat .mdc-tabs { flex: 0 0 auto; }
+.app-shell.md-shell-landscape #view-chat .mdc-social-top {
+  flex-direction: column;
+  gap: 5px;
+}
+.app-shell.md-shell-landscape #view-chat .mdc-social-top .mdc-social-link {
+  min-height: 32px;
+  padding: 4px 8px;
+  font-size: .72rem;
+  gap: 5px;
+  border-radius: 9px;
+}
+.app-shell.md-shell-landscape #view-chat .mdc-social-top small,
+.app-shell.md-shell-landscape #view-chat .mdc-social-top .mdc-social-link > svg:last-child { display: none; }
+
+/* Com o teclado virtual aberto, devolve a altura dos links à conversa. */
+body.mdc-keyboard-open .app-shell.md-shell-portrait #view-chat .mdc-social-top { display: none; }

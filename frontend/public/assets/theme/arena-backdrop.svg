@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="25%" r="82%"><stop stop-color="#123d68"/><stop offset=".35" stop-color="#091b37"/><stop offset="1" stop-color="#020711"/></radialGradient>
+    <radialGradient id="portal"><stop stop-color="#3cb9ed" stop-opacity=".25"/><stop offset=".45" stop-color="#154171" stop-opacity=".13"/><stop offset="1" stop-color="#061328" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#153453"/><stop offset=".5" stop-color="#0a1b35"/><stop offset="1" stop-color="#040a16"/></linearGradient>
+    <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#5ec6dd" stop-opacity=".7"/><stop offset="1" stop-color="#193e60" stop-opacity=".14"/></linearGradient>
+    <pattern id="stars" width="133" height="93" patternUnits="userSpaceOnUse"><circle cx="14" cy="18" r="1.1" fill="#e7f5ff" opacity=".8"/><circle cx="82" cy="68" r=".7" fill="#8fd1ff" opacity=".7"/><circle cx="116" cy="7" r=".85" fill="#c0d5fe" opacity=".8"/><circle cx="48" cy="44" r=".55" fill="#fff7d5" opacity=".65"/><circle cx="3" cy="83" r=".65" fill="#fff" opacity=".6"/></pattern>
+    <pattern id="brick" width="104" height="46" patternUnits="userSpaceOnUse"><path d="M0 0H104M0 46H104M52 0V23M0 23H104M0 23V46M104 23V46" fill="none" stroke="#4aa2c7" stroke-opacity=".065" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#stars)"/>
+  <ellipse cx="800" cy="360" rx="740" ry="460" fill="url(#portal)"/>
+  <g stroke="#52c5f3" stroke-opacity=".08" fill="none"><circle cx="800" cy="420" r="300"/><circle cx="800" cy="420" r="370"/><circle cx="800" cy="420" r="490"/><path d="M110 620Q800 180 1490 620M80 665Q800 95 1520 665"/></g>
+  <!-- Original abstract colosseum built from vector architecture -->
+  <g fill="url(#wall)" stroke="#326a94" stroke-opacity=".38" stroke-width="2">
+    <path d="M0 350C320 480 450 520 470 900H0Z"/><path d="M1600 350C1280 480 1150 520 1130 900H1600Z"/>
+    <path d="M0 455L408 575V900H0ZM1600 455L1192 575V900H1600Z"/>
+  </g>
+  <g fill="url(#brick)" opacity=".9"><path d="M0 350C320 480 450 520 470 900H0Z"/><path d="M1600 350C1280 480 1150 520 1130 900H1600Z"/></g>
+  <g fill="#020816" stroke="url(#rim)" stroke-width="5" opacity=".8">
+    <path d="M54 586V415Q100 355 154 420V620Z"/><path d="M184 650V484Q240 424 294 510V694Z"/><path d="M322 742V566Q372 528 412 602V775Z"/>
+    <path d="M1546 586V415Q1500 355 1446 420V620Z"/><path d="M1416 650V484Q1360 424 1306 510V694Z"/><path d="M1278 742V566Q1228 528 1188 602V775Z"/>
+  </g>
+  <g fill="none" stroke="#30bfe7" stroke-opacity=".26" stroke-width="3"><path d="M0 388L440 557M1600 388L1160 557"/><path d="M0 498L430 615M1600 498L1170 615"/><path d="M0 585L425 685M1600 585L1175 685"/></g>
+  <path d="M0 788Q800 580 1600 788V900H0Z" fill="#020711" opacity=".9"/>
+  <ellipse cx="800" cy="865" rx="890" ry="160" fill="#146791" opacity=".11"/>
+  <g stroke="#5bd2ee" stroke-opacity=".11" fill="none"><path d="M80 890L700 680M1520 890L900 680M0 815L640 680M1600 815L960 680"/><path d="M0 800H1600M0 860H1600"/></g>
+</svg>

@@ -1,0 +1,80 @@
+/* MetaDuel 0.16.170 — retratos quadrados e molduras completas no painel de vitória/derrota.
+   Mesma estrutura de avatar do Jokenpô, sem recortar os adornos dos cosméticos. */
+#duel-result-modal .duel-result-duelist,
+#duel-result-modal .duel-result-duelist-visual,
+#duel-result-modal .duel-result-duelist-avatar {
+  overflow:visible !important;
+}
+#duel-result-modal .duel-result-duelist-visual {
+  height:auto;
+  min-height:124px;
+  gap:clamp(8px,1.5vw,16px);
+  padding:11px 7px 5px;
+}
+#duel-result-modal .duel-result-duelist-avatar {
+  flex:0 0 auto;
+  width:88px;
+  height:88px;
+  aspect-ratio:1;
+  border:1px solid rgba(232,203,136,.78);
+  border-radius:13px;
+  background:radial-gradient(circle at 35% 22%,rgba(255,255,255,.13),transparent 42%),linear-gradient(145deg,#263953,#0d192b);
+  box-shadow:0 0 0 4px rgba(227,197,128,.055),0 0 22px rgba(95,224,235,.1);
+  font-size:28px;
+}
+/* A foto é recortada em QUADRADO; a moldura permanece fora do recorte. */
+#duel-result-modal .duel-result-duelist-avatar > .md-avatar-portrait {
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:100%;
+  aspect-ratio:1;
+  overflow:visible !important;
+  border-radius:11px !important;
+  isolation:isolate;
+}
+#duel-result-modal .duel-result-duelist-avatar .avatar-image {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:10px !important;
+}
+#duel-result-modal .duel-result-duelist-avatar > .md-avatar-portrait[data-md-frame]:not([data-md-frame=""])::before,
+#duel-result-modal .duel-result-duelist-avatar > .md-avatar-portrait[data-md-frame]:not([data-md-frame=""])::after {
+  pointer-events:none;
+}
+/* Fallback direto para molduras padrão, sem depender de estilos da vitrine.
+   Molduras personalizadas enviadas pelo Pegasus continuam priorizadas pela variável segura. */
+#duel-result-modal .duel-result-duelist-avatar .md-avatar-portrait[data-md-frame="frame_silver"]::after {
+  background-image:var(--md-frame-custom-art,url('/assets/cosmetics/frame_silver.svg')) !important;
+}
+#duel-result-modal .duel-result-duelist-avatar .md-avatar-portrait[data-md-frame="frame_violet"]::after {
+  background-image:var(--md-frame-custom-art,url('/assets/cosmetics/frame_violet.svg')) !important;
+}
+#duel-result-modal .duel-result-duelist-avatar .md-avatar-portrait[data-md-frame="frame_founder_mtd"]::after {
+  background-image:var(--md-frame-custom-art,url('/assets/cosmetics/frame_founder_mtd.png')) !important;
+}
+#duel-result-modal .duel-result-duelist-deckbox {
+  flex:0 0 auto;
+}
+@media (max-width:620px) {
+  #duel-result-modal .duel-result-duelist-visual {min-height:82px;gap:9px;padding:9px 4px 5px}
+  #duel-result-modal .duel-result-duelist-avatar {width:59px;height:59px;font-size:22px;border-radius:11px}
+  #duel-result-modal .duel-result-duelist-avatar > .md-avatar-portrait {border-radius:9px !important}
+  #duel-result-modal .duel-result-duelist-avatar .avatar-image {border-radius:8px !important}
+  #duel-result-modal .duel-result-duelist-deckbox {width:37px;height:58px}
+}
+@media (max-width:355px) {
+  #duel-result-modal .duel-result-duelist-visual {gap:5px;padding-inline:1px}
+  #duel-result-modal .duel-result-duelist-avatar {width:51px;height:51px}
+  #duel-result-modal .duel-result-duelist-deckbox {width:33px;height:51px}
+}
+@media (orientation:landscape) and (max-height:500px) {
+  #duel-result-modal .duel-result-duelist-visual {min-height:65px;gap:8px;padding:6px 4px 3px}
+  #duel-result-modal .duel-result-duelist-avatar {width:50px;height:50px;font-size:19px;border-radius:9px}
+  #duel-result-modal .duel-result-duelist-avatar > .md-avatar-portrait {border-radius:8px !important}
+  #duel-result-modal .duel-result-duelist-avatar .avatar-image {border-radius:7px !important}
+  #duel-result-modal .duel-result-duelist-deckbox {width:36px;height:53px}
+}

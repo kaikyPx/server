@@ -1,0 +1,79 @@
+/* MetaDuel 0.16.162 — catálogo de cosméticos sem menu lateral duplicado. */
+#view-loja.md-shop-cosmetics-mode .market-title-row{display:none}
+#shop-page-cosmetics{width:100%;min-width:0}
+#shop-page-cosmetics .md-cosmetics-hub{display:block;width:100%;min-width:0;padding:0;margin:0}
+#shop-page-cosmetics .md-cosmetics-main{min-width:0;display:grid;gap:14px}
+#shop-page-cosmetics .md-cosmetics-hero{min-height:118px;border:1px solid #b4894b;border-radius:10px;box-shadow:inset 0 0 35px #111939,0 9px 26px #0009;background:radial-gradient(ellipse at 80% 20%,#203d75 0,transparent 48%),linear-gradient(105deg,#101630,#090d19 75%);padding:17px 24px;display:flex;gap:19px;align-items:center;overflow:hidden}
+#shop-page-cosmetics .md-cosmetics-hero-mark{flex:none;font-size:55px;color:#f6c769;text-shadow:0 0 23px #f7b64b}
+#shop-page-cosmetics .md-cosmetics-hero span{font-size:10px;font-weight:900;letter-spacing:.15em;color:#edc46f}
+#shop-page-cosmetics .md-cosmetics-hero h2{font-family:Cinzel,Georgia,serif;color:#ffe5a6;margin:2px 0;font-size:clamp(20px,2.5vw,33px);line-height:1.1}
+#shop-page-cosmetics .md-cosmetics-hero p{font-size:13px;margin:6px 0 0;color:#d7dcec}
+#shop-page-cosmetics .md-cosmetics-wallet{padding:10px 14px;border:1px solid #455b83;background:#101b31;border-radius:8px;font-size:13px;color:#f2d9a0;font-weight:700}
+#shop-page-cosmetics .md-cosmetics-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+#shop-page-cosmetics .md-cosmetics-tabs button{appearance:none;cursor:pointer;border:1px solid #536688;background:linear-gradient(160deg,#1a2c4b,#0a1226);border-radius:8px;min-height:58px;padding:10px 7px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;color:#e5cc84;font-size:clamp(12px,1.35vw,16px);font-weight:900;line-height:1.2}
+#shop-page-cosmetics .md-cosmetics-tabs button.is-active,#shop-page-cosmetics .md-cosmetics-tabs button:hover,#shop-page-cosmetics .md-cosmetics-tabs button:focus-visible{color:#fff3cb;border-color:#ffcd6b;background:linear-gradient(155deg,#9b6114,#432509);box-shadow:inset 0 1px 5px #ffd88b55,0 0 14px #f6a82d65}
+#shop-page-cosmetics .md-cosmetics-catalog{min-width:0;border:1px solid #6f5636;background:linear-gradient(165deg,#101c32,#060c1b);border-radius:12px;padding:clamp(11px,1.5vw,19px);box-shadow:0 8px 28px #0008}
+#shop-page-cosmetics .md-cosmetics-catalog-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #6c512d;padding-bottom:12px}
+#shop-page-cosmetics .md-cosmetics-eyebrow{font-size:10px;letter-spacing:.11em;color:#c49c53;font-weight:900}
+#shop-page-cosmetics .md-cosmetics-catalog-heading h3{font-family:Cinzel,Georgia,serif;font-size:clamp(18px,2.1vw,25px);margin:2px 0;color:#ffe4a0}
+#shop-page-cosmetics #md-cosmetics-count{margin:4px 0 0;color:#bdc7dc;font-size:12px}
+#shop-page-cosmetics .md-cosmetics-controls{display:grid;grid-template-columns:minmax(145px,1.8fr) repeat(3,minmax(110px,1fr));gap:9px;margin:15px 0}
+#shop-page-cosmetics .md-cosmetics-controls label{display:grid;gap:5px;min-width:0;font-size:11px;font-weight:750;color:#dfc482}
+#shop-page-cosmetics .md-cosmetics-controls input,#shop-page-cosmetics .md-cosmetics-controls select{min-width:0;width:100%;height:39px;padding:6px 9px;color:#e8eef9;border:1px solid #455979;background:#070f20;border-radius:7px;box-shadow:none;font-size:12px}
+#shop-page-cosmetics .md-cosmetics-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin:0;align-items:stretch}
+#shop-page-cosmetics .md-cosmetic-card{min-width:0;min-height:290px;text-align:center;align-content:start;display:grid;grid-template-rows:clamp(108px,15vw,180px) minmax(20px,auto) minmax(40px,auto) auto 1fr;padding:9px 8px 10px;gap:8px;border:1px solid #91703f;border-radius:10px;background:linear-gradient(168deg,#1b2740,#0c1121 68%);box-shadow:inset 0 1px 0 #ffffff12,0 5px 18px #0007;color:#fff;justify-items:stretch}
+#shop-page-cosmetics .md-cosmetics-item-art{position:relative;width:100%;height:100%;min-width:0;min-height:0;box-sizing:border-box;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at center,#35456b,#0d1628 80%);padding:8px;border:1px solid #4b5d82}
+#shop-page-cosmetics .md-cosmetics-item-art img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;filter:drop-shadow(0 6px 6px #000c)}
+#shop-page-cosmetics .md-cosmetics-symbol{font-size:clamp(35px,5vw,72px);color:#d6b16f;text-shadow:0 0 16px #d3af7d77}
+#shop-page-cosmetics .md-cosmetics-pills{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px}
+#shop-page-cosmetics .md-cosmetics-pill{font-size:9px;font-weight:800;background:#1e324e;border:1px solid #59739b;border-radius:99px;padding:3px 6px;color:#cbd9f3}
+#shop-page-cosmetics .md-cosmetics-pill.is-exclusive{color:#ffd17f;border-color:#bd823d;background:#593817}
+#shop-page-cosmetics .md-cosmetics-pill.is-owned{color:#a8e7c1;border-color:#408b62}
+#shop-page-cosmetics .md-cosmetics-pill.is-equipped{color:#fbe99f;border-color:#b7a255}
+#shop-page-cosmetics .md-cosmetic-card h4{font-family:Outfit,system-ui,sans-serif;font-size:clamp(12px,1.3vw,16px);font-weight:850;line-height:1.3;margin:0;overflow-wrap:anywhere;color:#f5e7ca}
+#shop-page-cosmetics .md-cosmetics-price{display:flex;justify-content:center;gap:3px 8px;flex-wrap:wrap;align-items:center;font-size:11px;font-weight:800;color:#f2cb75}
+#shop-page-cosmetics .md-cosmetics-actions{align-self:end;display:grid;gap:5px;width:100%}
+#shop-page-cosmetics .md-cosmetics-look,#shop-page-cosmetics .md-cosmetics-buy{appearance:none;cursor:pointer;border:1px solid #967a4c;background:linear-gradient(130deg,#142746,#071322);padding:7px 4px;color:#ebd7ae;border-radius:7px;font-size:11px;font-weight:800;min-height:32px}
+#shop-page-cosmetics .md-cosmetics-buy{color:#170e06;background:linear-gradient(130deg,#ffda89,#c58b23);border-color:#ffdb80}
+#shop-page-cosmetics .md-cosmetics-look:hover,#shop-page-cosmetics .md-cosmetics-look:focus-visible{background:#233e66}
+#shop-page-cosmetics .md-cosmetics-buy:hover,#shop-page-cosmetics .md-cosmetics-buy:focus-visible{filter:brightness(1.1)}
+#shop-page-cosmetics .md-cosmetics-unavailable{font-size:10px;color:#a7b2c6}
+#shop-page-cosmetics .md-cosmetics-empty{grid-column:1/-1;min-height:155px;display:grid;place-items:center;text-align:center;color:#d7c496;border:1px dashed #766542;border-radius:8px;padding:25px}
+#shop-page-cosmetics .md-cosmetics-pagination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:16px;font-size:12px;color:#f2d18f}
+#shop-page-cosmetics .md-cosmetics-pagination button:disabled{opacity:.35;cursor:not-allowed}
+#shop-page-cosmetics .md-rename-form{border:1px solid #514b4b;background:#0c1424}
+#shop-page-cosmetics .md-rename-form h3{color:#f8d38a}
+#shop-page-cosmetics .md-cosmetics-preview-dialog{position:fixed;inset:0;margin:auto;width:min(710px,calc(100vw - 26px));max-height:min(88vh,790px);overflow-y:auto;padding:26px;background:linear-gradient(145deg,#172840,#080d1b);border:2px solid #c49446;border-radius:15px;color:#f5f0e6;box-shadow:0 15px 70px #000e}
+#shop-page-cosmetics .md-cosmetics-preview-dialog::backdrop{background:#03060deb;backdrop-filter:blur(5px)}
+#shop-page-cosmetics .md-cosmetics-dialog-close{position:absolute;right:8px;top:8px;border:1px solid #ae8e53;background:#101728;color:#fff;cursor:pointer;border-radius:50%;width:35px;height:35px;font-size:22px;line-height:1}
+#shop-page-cosmetics #md-cosmetics-preview-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+#shop-page-cosmetics .md-cosmetics-preview-art{display:flex;align-items:center;justify-content:center;min-height:240px;max-height:490px;background:radial-gradient(circle,#2d486b,#0a1020 75%);border:1px solid #8e6835;border-radius:10px;padding:15px;overflow:hidden;box-sizing:border-box}
+#shop-page-cosmetics .md-cosmetics-preview-art img{display:block;width:100%;height:100%;max-width:100%;max-height:380px;object-fit:contain;object-position:center;filter:drop-shadow(0 5px 18px #000)}
+#shop-page-cosmetics .md-cosmetics-color-sample{font-size:105px;color:#f0cf8c;font-weight:900;text-shadow:0 0 22px #c5a47d}
+#shop-page-cosmetics .md-cosmetics-preview-meta small{font-size:11px;letter-spacing:.13em;color:#e1b55c}
+#shop-page-cosmetics .md-cosmetics-preview-meta h3{font-family:Cinzel,Georgia,serif;color:#ffdf9e;font-size:23px;margin:12px 0}
+#shop-page-cosmetics .md-cosmetics-preview-meta p{color:#c3d0e0;line-height:1.5;font-size:13px}
+#shop-page-cosmetics .md-cosmetics-preview-status{font-weight:850;color:#eec575!important}
+#shop-page-cosmetics .md-cosmetics-preview-actions{display:grid;gap:8px}
+#shop-page-cosmetics .md-cosmetics-preview-actions button{min-height:43px}
+#shop-page-cosmetics [hidden]{display:none!important}
+@media(max-width:1100px){#shop-page-cosmetics .md-cosmetics-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}#shop-page-cosmetics .md-cosmetics-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#shop-page-cosmetics .md-cosmetics-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#shop-page-cosmetics .md-cosmetics-hero{min-height:92px;padding:12px;gap:9px}#shop-page-cosmetics .md-cosmetics-hero-mark{font-size:37px}#shop-page-cosmetics .md-cosmetics-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#shop-page-cosmetics .md-cosmetics-tabs button{padding:6px 3px;min-height:50px;font-size:11px}#shop-page-cosmetics .md-cosmetics-tabs button span{font-size:11px}#shop-page-cosmetics .md-cosmetics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#shop-page-cosmetics .md-cosmetic-card{grid-template-rows:150px minmax(18px,auto) minmax(38px,auto) auto 1fr}}
+@media(max-width:480px){#shop-page-cosmetics .md-cosmetics-controls{grid-template-columns:repeat(2,minmax(0,1fr))}#shop-page-cosmetics .md-cosmetics-controls label{font-size:10px}#shop-page-cosmetics .md-cosmetic-card{min-height:255px;grid-template-rows:123px minmax(16px,auto) minmax(38px,auto) auto 1fr}#shop-page-cosmetics .md-cosmetics-tabs button{font-size:10px}#shop-page-cosmetics .md-cosmetics-tabs button span{font-size:10px}#shop-page-cosmetics .md-cosmetics-hero h2{font-size:19px}#shop-page-cosmetics .md-cosmetics-hero p{font-size:11px}#shop-page-cosmetics #md-cosmetics-preview-content{grid-template-columns:1fr;gap:12px}#shop-page-cosmetics .md-cosmetics-preview-art{min-height:170px;max-height:240px}#shop-page-cosmetics .md-cosmetics-preview-art img{max-height:215px}#shop-page-cosmetics .md-cosmetics-preview-dialog{padding:16px}#shop-page-cosmetics .md-cosmetics-preview-meta h3{font-size:19px}#shop-page-cosmetics .md-cosmetics-catalog-heading .btn{padding:8px}}
+@media(prefers-reduced-motion:reduce){#shop-page-cosmetics *{transition:none!important}}
+/* Correção de largura intrínseca: títulos longos e selects não expandem a grade no celular. */
+#shop-page-cosmetics .md-cosmetics-hub,#shop-page-cosmetics .md-cosmetics-main{min-width:0;max-width:100%;box-sizing:border-box}
+#shop-page-cosmetics .md-cosmetics-main{grid-template-columns:minmax(0,1fr)}
+#shop-page-cosmetics .md-cosmetics-hero,#shop-page-cosmetics .md-cosmetics-wallet,#shop-page-cosmetics .md-cosmetics-tabs,#shop-page-cosmetics .md-cosmetics-catalog{min-width:0;max-width:100%;box-sizing:border-box}
+#shop-page-cosmetics .md-cosmetics-wallet{overflow-wrap:anywhere}
+#shop-page-cosmetics .md-cosmetics-tabs button,#shop-page-cosmetics .md-cosmetics-tabs button span{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+#shop-page-cosmetics .md-cosmetics-controls input,#shop-page-cosmetics .md-cosmetics-controls select{box-sizing:border-box}
+@media(max-width:760px){#shop-page-cosmetics .md-rename-form{display:grid;grid-template-columns:minmax(0,1fr)}#shop-page-cosmetics .md-rename-form>*{min-width:0;max-width:100%;box-sizing:border-box}#shop-page-cosmetics .md-rename-form input,#shop-page-cosmetics .md-rename-form button{max-width:100%;box-sizing:border-box}}
+
+#shop-page-cosmetics .md-cosmetics-rename-section{min-width:0;border:1px solid #6f5636;background:linear-gradient(165deg,#101c32,#060c1b);border-radius:12px;padding:clamp(12px,2vw,22px);display:grid;gap:16px}
+#shop-page-cosmetics .md-cosmetics-rename-section .md-rename-form{margin:0;display:grid;gap:14px;max-width:680px;padding:clamp(14px,2vw,22px);border-color:#78613c}
+#shop-page-cosmetics .md-cosmetics-rename-section .md-rename-form label{display:grid;gap:7px;color:#efce8f;font-weight:750}
+#shop-page-cosmetics .md-cosmetics-rename-section .md-rename-form input{width:100%;max-width:100%;box-sizing:border-box}
+#shop-page-cosmetics .md-cosmetics-rename-section .md-rename-form button{justify-self:start;min-height:43px}
+#shop-page-cosmetics .md-cosmetics-rename-section .md-cosmetics-catalog-heading p{color:#bdc7dc;font-size:13px;margin:0}
+@media(max-width:480px){#shop-page-cosmetics .md-cosmetics-rename-section .md-rename-form button{width:100%}}

@@ -1,0 +1,148 @@
+/* Tailwind theme + utilities ONLY (sem Preflight para preservar 100% dos estilos legados) */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./responsive.css";
+
+:root {
+  color-scheme: dark;
+  --background: #090712;
+  --foreground: #f5f2ff;
+  --card: #151228;
+  --card-foreground: #f5f2ff;
+  --popover: #191532;
+  --popover-foreground: #f5f2ff;
+  --primary: #9e8aff;
+  --primary-foreground: #ffffff;
+  --secondary: #1e1938;
+  --secondary-foreground: #ebe7ff;
+  --muted: #18142e;
+  --muted-foreground: #a9a2be;
+  --accent: #2c2356;
+  --accent-foreground: #f5f2ff;
+  --destructive: #c43c47;
+  --destructive-foreground: #fff5f5;
+  --border: rgba(177, 160, 247, 0.23);
+  --input: rgba(174, 148, 251, 0.29);
+  --ring: #c9baff;
+  --radius: 0.9rem;
+  --md-void: #090712;
+  --md-night: #120f24;
+  --md-lapis: #1b1736;
+  --md-lapis-bright: #2a2252;
+  --md-gold: #f0c77b;
+  --md-gold-bright: #ffdb96;
+  --md-bronze: #98682b;
+  --md-cyan: #7ecbff;
+  --md-sand: #c7c0dc;
+  --md-ivory: #f5f2ff;
+  --md-crimson: #e35d6a;
+  --md-emerald: #4ade9a;
+}
+
+@theme inline {
+  --font-sans: "Outfit", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cinzel", Georgia, "Times New Roman", serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-obsidian: var(--md-void);
+  --color-night: var(--md-night);
+  --color-lapis: var(--md-lapis);
+  --color-lapis-bright: var(--md-lapis-bright);
+  --color-gold: var(--md-gold);
+  --color-gold-bright: var(--md-gold-bright);
+  --color-bronze: var(--md-bronze);
+  --color-cyan-egypt: var(--md-cyan);
+  --color-sand: var(--md-sand);
+  --color-ivory: var(--md-ivory);
+  --color-emerald-egypt: var(--md-emerald);
+  --color-crimson-egypt: var(--md-crimson);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+#root {
+  display: contents;
+}
+
+@layer components {
+  .md-panel {
+    background: linear-gradient(155deg, rgba(24, 29, 37, 0.94), rgba(11, 14, 19, 0.97));
+    border: 1px solid rgba(201, 218, 234, 0.22);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
+  }
+
+  .md-eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #b9c9da;
+  }
+
+  .md-title-gradient {
+    background: linear-gradient(113deg, #fafcfd 0%, #cbd4df 45%, #9aa8b7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Base reset isolado para o Pegasus (100% Tailwind, sem CSS legado nem Preflight global) */
+body.pegasus-active {
+  margin: 0;
+  padding: 0;
+  background-color: var(--md-void);
+  color: var(--md-ivory);
+  font-family: var(--font-sans);
+}
+
+.pegasus-root,
+.pegasus-root *,
+.pegasus-root *::before,
+.pegasus-root *::after {
+  box-sizing: border-box;
+}
+
+.pegasus-root h1,
+.pegasus-root h2,
+.pegasus-root h3,
+.pegasus-root h4,
+.pegasus-root p {
+  margin: 0;
+}
+
+.pegasus-root table {
+  border-collapse: collapse;
+}
+
+.pegasus-root input,
+.pegasus-root select,
+.pegasus-root textarea,
+.pegasus-root button {
+  font-family: inherit;
+}
+
+.pegasus-root select option {
+  background-color: #120f24;
+  color: #f5f2ff;
+}
+

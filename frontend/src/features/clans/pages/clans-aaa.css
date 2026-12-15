@@ -1,0 +1,3359 @@
+/* ============================================================================
+ * MetaDuel — Central de Clãs (Tema Obsidiana, Lápis-Lazúli & Ouro)
+ * ============================================================================
+ * Harmonizado com a identidade visual da Loja (ShopPage) e da página Início,
+ * preservando a tipografia padrão do site (Cinzel + Outfit) e o escopo isolado
+ * à rota #view-clans (sem interferir no shell, chat ou arena de duelos).
+ * ============================================================================ */
+
+/* Expande a largura útil e remove fundos sólidos legados para integrar com o fundo obsidiana */
+body:not(.duel-immersive):not(.janken-active):not(.deckbuilder-immersive)
+  .app-shell
+  .main-area
+  > #view-clans.clan-aaa {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-top: clamp(16px, 2vw, 28px) !important;
+  padding-inline: clamp(16px, 2.6vw, 40px) !important;
+  padding-bottom: 64px !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+}
+
+body:not(.duel-immersive):not(.janken-active):not(.deckbuilder-immersive)
+  .app-shell.md-shell-portrait
+  .main-area
+  > #view-clans.clan-aaa {
+  padding-inline: 8px !important;
+  padding-top: 12px !important;
+  padding-bottom: calc(var(--md-bottom-bar-h, 64px) + 24px) !important;
+}
+
+body:not(.duel-immersive):not(.janken-active):not(.deckbuilder-immersive)
+  .app-shell.md-shell-landscape
+  .main-area
+  > #view-clans.clan-aaa {
+  padding-inline: 12px !important;
+  padding-top: 10px !important;
+  padding-bottom: 24px !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive) #view-clans.clan-aaa {
+  --ca-surface: rgba(18, 15, 36, 0.7);
+  --ca-surface-strong: rgba(12, 10, 28, 0.86);
+  --ca-surface-hover: rgba(28, 22, 54, 0.86);
+  --ca-border: rgba(177, 160, 247, 0.2);
+  --ca-border-gold: rgba(240, 199, 123, 0.3);
+  --ca-border-gold-strong: rgba(240, 199, 123, 0.76);
+  --ca-gold: #f0c77b;
+  --ca-gold-bright: #ffdb96;
+  --ca-lapis: #a896ff;
+  --ca-cyan: #7ecbff;
+  --ca-emerald: #4ade9a;
+  --ca-text: #f5f2ff;
+  --ca-sand: #c7c0dc;
+  --ca-muted: #a9a2be;
+  --ca-radius: 16px;
+  --cc-gold: #f0c77b;
+  --cc-gold-line: rgba(240, 199, 123, 0.24);
+  --cc-sheen: linear-gradient(172deg, rgba(16, 13, 36, 0.66) 0%, rgba(9, 7, 22, 0.8) 100%);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.6vw, 20px);
+  color: var(--ca-text);
+  font-family: var(--font-sans);
+  min-width: 0;
+  background: transparent !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive) #view-clans.clan-aaa * {
+  box-sizing: border-box;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  #view-clans.clan-aaa
+  :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--ca-gold) !important;
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+ * 1. Container Translúcido do Cabeçalho + Menu Principal (Referência Loja)
+ * ============================================================================ */
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-hero-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(16px, 2vw, 24px) clamp(16px, 2.2vw, 28px);
+  border-radius: 18px;
+  border: 1px solid rgba(240, 199, 123, 0.22);
+  background:
+    radial-gradient(ellipse 68% 90% at 50% 0%, rgba(158, 138, 255, 0.14), transparent 72%),
+    linear-gradient(168deg, rgba(20, 16, 44, 0.58) 0%, rgba(10, 8, 24, 0.68) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 14px 36px rgba(0, 0, 0, 0.34);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-title-row {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 0;
+  margin: 0 !important;
+  padding: 2px 4px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-title-row.has-cover {
+  min-height: clamp(150px, 15vw, 210px);
+  padding: clamp(20px, 2.4vw, 32px) clamp(20px, 2.6vw, 36px) !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--ca-border-gold) !important;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42) !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-title-row.has-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    95deg,
+    rgba(9, 7, 18, 0.88) 0%,
+    rgba(14, 11, 28, 0.68) 52%,
+    rgba(9, 7, 18, 0.72) 100%
+  ) !important;
+  pointer-events: none;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-title-row
+  .md-section-cover-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.9;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-title-row
+  .md-section-cover-media[data-focus='left'] {
+  object-position: left center;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-title-row
+  .md-section-cover-media[data-focus='right'] {
+  object-position: right center;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-title-row
+  > *:not(.md-section-cover-media) {
+  position: relative;
+  z-index: 2;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-title-row
+  .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 11px !important;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ca-gold) !important;
+  margin: 0;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-title-row
+  .eyebrow-line {
+  width: 24px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ca-gold-bright), rgba(240, 199, 123, 0.2));
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-title-row
+  h1 {
+  margin: 0 !important;
+  font-family: var(--font-serif) !important;
+  font-size: clamp(1.75rem, 2.6vw, 2.55rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none;
+  color: var(--ca-text) !important;
+  text-shadow: none !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-title-row
+  h1::before,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-title-row
+  h1::after {
+  content: none !important;
+  display: none !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-title-row
+  h1
+  span {
+  background: linear-gradient(120deg, #fff1c9 0%, #f0c77b 55%, #d69c42 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  text-shadow: none !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-title-row
+  .hero-subtitle {
+  margin: 0 !important;
+  max-width: 720px;
+  font-size: clamp(0.85rem, 0.82rem + 0.16vw, 0.96rem) !important;
+  line-height: 1.55;
+  color: var(--ca-muted) !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-title-row.has-cover
+  .hero-subtitle {
+  color: #e9e4f8 !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-title-row
+  .title-glyph {
+  display: none !important;
+}
+
+/* Barra principal de abas (Meu Clã · Ranking de Clãs · Buscar Clãs · ...) — estilo ShopPage */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-sidebar {
+  position: static !important;
+  min-height: 0 !important;
+  padding: 14px 0 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(240, 199, 123, 0.14) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-sidebar
+  h2,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-sidebar-mark {
+  display: none !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-sidebar
+  nav {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-sidebar
+  nav
+  button {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto !important;
+  min-width: 150px;
+  min-height: 44px !important;
+  padding: 10px 20px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(177, 160, 247, 0.28) !important;
+  background: linear-gradient(160deg, rgba(31, 25, 62, 0.92), rgba(16, 13, 34, 0.96)) !important;
+  color: #e9e4ff !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.86rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 4px 12px rgba(0, 0, 0, 0.32) !important;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-sidebar
+  nav
+  button
+  .ca-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto !important;
+  font-size: inherit !important;
+  color: var(--ca-gold);
+  filter: none !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-sidebar
+  nav
+  button:hover {
+  color: #ffffff !important;
+  border-color: rgba(240, 199, 123, 0.56) !important;
+  background: linear-gradient(160deg, rgba(46, 36, 88, 0.96), rgba(22, 18, 46, 0.98)) !important;
+  transform: translateY(-1px);
+  filter: none !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 220, 0.12),
+    0 8px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-sidebar
+  nav
+  button.is-selected {
+  color: #fff7df !important;
+  border-color: rgba(240, 199, 123, 0.82) !important;
+  background: linear-gradient(
+    135deg,
+    rgba(138, 98, 36, 0.86) 0%,
+    rgba(68, 48, 128, 0.94) 100%
+  ) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 210, 0.34),
+    0 8px 24px rgba(0, 0, 0, 0.44),
+    0 0 22px rgba(240, 199, 123, 0.22) !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-sidebar
+  nav
+  button.is-selected
+  .ca-nav-icon {
+  color: #ffeaaf;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-sidebar
+  nav
+  button
+  > b {
+  margin-left: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #c43c47;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* ============================================================================
+ * 2. Layout Principal e Sub-abas de Meu Clã
+ * ============================================================================ */
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-layout {
+  display: block !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  min-height: 0 !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-content,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-hub {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.5vw, 18px);
+  min-width: 0;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-my-panel {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Sub-abas internas (Visão Geral · Membros · Guerra · Missões · Recompensas · Config) */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-tabs {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 !important;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(177, 160, 247, 0.18);
+  background: linear-gradient(168deg, rgba(18, 15, 38, 0.62) 0%, rgba(10, 8, 24, 0.72) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 26px rgba(0, 0, 0, 0.26);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-tabs
+  button {
+  flex: 1 1 120px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px !important;
+  padding: 8px 14px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(177, 160, 247, 0.2) !important;
+  background: rgba(24, 20, 48, 0.72) !important;
+  color: #dcd5f5 !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.83rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-tabs
+  button
+  .ca-subtab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 !important;
+  font-size: inherit !important;
+  color: var(--ca-gold);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-tabs
+  button:hover {
+  color: #ffffff !important;
+  border-color: rgba(240, 199, 123, 0.5) !important;
+  background: rgba(42, 33, 82, 0.85) !important;
+  transform: translateY(-1px);
+  filter: none !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-tabs
+  button.is-active {
+  color: #fff7df !important;
+  border-color: rgba(240, 199, 123, 0.78) !important;
+  background: linear-gradient(
+    135deg,
+    rgba(138, 98, 36, 0.84) 0%,
+    rgba(68, 48, 128, 0.92) 100%
+  ) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 210, 0.28),
+    0 6px 18px rgba(0, 0, 0, 0.36),
+    0 0 16px rgba(240, 199, 123, 0.2) !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-tabs
+  button.is-active
+  .ca-subtab-icon {
+  color: #ffeaaf;
+}
+
+/* ============================================================================
+ * 3. Seção de Resumo do Clã (Hero com Bandeira/Emblema Quadrado)
+ * ============================================================================ */
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 164px !important;
+  display: flex;
+  align-items: center;
+  border-radius: 18px !important;
+  border: 1px solid rgba(240, 199, 123, 0.34) !important;
+  background:
+    radial-gradient(ellipse 64% 92% at 84% 24%, rgba(124, 96, 224, 0.28), transparent 64%),
+    radial-gradient(ellipse 48% 72% at 14% 88%, rgba(240, 199, 123, 0.1), transparent 60%),
+    linear-gradient(158deg, rgba(22, 18, 48, 0.82) 0%, rgba(10, 8, 24, 0.9) 100%) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.1),
+    0 18px 42px rgba(0, 0, 0, 0.4) !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-hero::before {
+  content: none !important;
+  display: none !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-background {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-hero-shade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    rgba(10, 8, 24, 0.9) 0%,
+    rgba(16, 13, 38, 0.72) 55%,
+    rgba(10, 8, 24, 0.52) 100%
+  ) !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-hero-content {
+  display: grid !important;
+  grid-template-columns: 108px minmax(0, 1fr) minmax(220px, 310px) !important;
+  align-items: center;
+  gap: clamp(16px, 2vw, 24px) !important;
+  padding: clamp(18px, 2.2vw, 26px) !important;
+  width: 100%;
+}
+
+/* Bandeira/Emblema do Clã QUADRADO (sem clip-path de bandeira) */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-standard {
+  width: 108px !important;
+  height: 108px !important;
+  aspect-ratio: 1 / 1;
+  padding: 4px !important;
+  clip-path: none !important;
+  border-radius: 16px !important;
+  border: 2px solid rgba(240, 199, 123, 0.68) !important;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 224, 152, 0.28) 0%,
+    rgba(42, 32, 82, 0.9) 48%,
+    rgba(16, 13, 34, 0.96) 100%
+  ) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 222, 0.32),
+    0 12px 28px rgba(0, 0, 0, 0.48),
+    0 0 22px rgba(240, 199, 123, 0.16) !important;
+  filter: none !important;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-standard
+  > span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  clip-path: none !important;
+  border-radius: 11px !important;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 35% 25%,
+    rgba(72, 54, 138, 0.85),
+    rgba(16, 13, 34, 0.96) 76%
+  ) !important;
+  border: 1px solid rgba(177, 160, 247, 0.22);
+  font-size: 44px;
+  color: var(--ca-gold-bright);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-standard
+  img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+  border-radius: 10px;
+  display: block;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-identity {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-tag {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-sans) !important;
+  font-size: 0.92rem !important;
+  font-weight: 800 !important;
+  color: var(--ca-gold-bright) !important;
+  letter-spacing: 0.06em !important;
+  line-height: 1.2 !important;
+  text-shadow: none !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-tag
+  span {
+  display: inline-flex !important;
+  align-items: center;
+  padding: 3px 9px;
+  margin: 0 !important;
+  border-radius: 999px;
+  border: 1px solid rgba(177, 160, 247, 0.28);
+  background: rgba(158, 138, 255, 0.14);
+  font-size: 0.66rem !important;
+  font-weight: 800;
+  letter-spacing: 0.14em !important;
+  color: #dcd3ff !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-identity
+  h2 {
+  margin: 0 !important;
+  font-family: var(--font-serif) !important;
+  font-size: clamp(1.4rem, 2.5vw, 2.15rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.12 !important;
+  background: linear-gradient(120deg, #ffffff 0%, #fff1c9 62%, #f0c77b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  overflow-wrap: anywhere;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-identity
+  > p {
+  margin: 0 !important;
+  max-width: 620px;
+  font-size: 0.88rem !important;
+  line-height: 1.5 !important;
+  color: var(--ca-sand) !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 10px !important;
+  margin-top: 4px;
+  font-size: 0.78rem !important;
+  color: #ddd6f3 !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-hero-facts
+  > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(177, 160, 247, 0.2);
+  background: rgba(12, 10, 28, 0.64);
+  white-space: nowrap;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-hero-facts
+  b {
+  color: var(--ca-gold-bright) !important;
+  font-weight: 700;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-hero-facts
+  svg {
+  color: var(--ca-gold);
+  flex: none;
+}
+
+/* Cartão de Nível e EXP dentro do Resumo */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-xp {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(240, 199, 123, 0.26);
+  background: rgba(11, 9, 26, 0.74);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  min-width: 0;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ca-gold-bright);
+  margin: 0;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-xp-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--ca-sand);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-xp-label
+  b {
+  color: #fff6dc;
+  font-variant-numeric: tabular-nums;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-xp
+  small {
+  display: block;
+  text-align: right;
+  font-size: 0.74rem;
+  color: var(--ca-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+ * 4. Workspace, Vitrine de Troféus e Painéis da Visão Geral
+ * ============================================================================ */
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-workspace {
+  display: block !important;
+  margin-top: 0 !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-tab-content,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-overview,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-members-page,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-wars-page {
+  display: flex !important;
+  flex-direction: column;
+  gap: clamp(14px, 1.5vw, 18px) !important;
+  min-width: 0;
+}
+
+/* Superfície translúcida padrão (Identidade Loja + Início) */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  :is(.clan-hub-surface, .clan-command-card, .ca-panel, .ca-trophy-showcase) {
+  position: relative;
+  min-width: 0;
+  border-radius: 18px !important;
+  border: 1px solid rgba(240, 199, 123, 0.18) !important;
+  background:
+    radial-gradient(ellipse 72% 38% at 50% 0%, rgba(158, 138, 255, 0.11), transparent 68%),
+    radial-gradient(ellipse 55% 40% at 88% 100%, rgba(240, 199, 123, 0.05), transparent 65%),
+    linear-gradient(172deg, rgba(16, 13, 36, 0.66) 0%, rgba(9, 7, 22, 0.8) 100%) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.06),
+    0 16px 38px rgba(0, 0, 0, 0.34) !important;
+  color: var(--ca-text);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  :is(.clan-hub-surface, .clan-command-card) {
+  padding: clamp(16px, 2vw, 24px) !important;
+}
+
+/* Vitrine de Troféus / Recompensas (agora em destaque logo abaixo do Resumo) */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-showcase {
+  margin: 0 !important;
+  padding: clamp(16px, 2vw, 22px) !important;
+  border-color: rgba(240, 199, 123, 0.26) !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(240, 199, 123, 0.16);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-kicker {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ca-gold);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-showcase
+  h3 {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  font-weight: 800;
+  color: var(--ca-text);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-showcase
+  h3
+  svg {
+  color: var(--ca-gold);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-count,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 199, 123, 0.28);
+  background: rgba(240, 199, 123, 0.1);
+  color: var(--ca-gold-bright) !important;
+  font-size: 0.76rem !important;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-subtitle {
+  margin: 10px 0 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ca-muted);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-filters,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 12px 0;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-filters
+  button,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-pages
+  button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(177, 160, 247, 0.24);
+  background: rgba(22, 18, 46, 0.78);
+  color: #dcd5f5;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-filters
+  button:hover,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-pages
+  button:hover:not(:disabled) {
+  border-color: rgba(240, 199, 123, 0.54);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-filters
+  button[aria-pressed='true'] {
+  border-color: rgba(240, 199, 123, 0.8);
+  background: linear-gradient(
+    135deg,
+    rgba(138, 98, 36, 0.82) 0%,
+    rgba(68, 48, 128, 0.9) 100%
+  );
+  color: #fff7df;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-pages
+  button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 158px), 1fr));
+  gap: 10px;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  padding: 14px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(177, 160, 247, 0.22);
+  background: linear-gradient(165deg, rgba(27, 21, 52, 0.62), rgba(11, 9, 23, 0.78));
+  overflow-wrap: anywhere;
+  min-width: 0;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.36);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-gold {
+  border-color: rgba(240, 199, 123, 0.52);
+  background: linear-gradient(165deg, rgba(78, 56, 22, 0.34), rgba(13, 10, 28, 0.84));
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-silver {
+  border-color: rgba(186, 206, 238, 0.46);
+  background: linear-gradient(165deg, rgba(50, 62, 92, 0.34), rgba(13, 10, 28, 0.84));
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-bronze {
+  border-color: rgba(208, 140, 92, 0.48);
+  background: linear-gradient(165deg, rgba(78, 44, 28, 0.34), rgba(13, 10, 28, 0.84));
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-art {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  color: var(--ca-gold);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-art
+  img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-item
+  b {
+  color: var(--ca-gold-bright);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-item
+  strong {
+  font-size: 0.85rem;
+  color: var(--ca-text);
+  line-height: 1.25;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-item
+  small {
+  font-size: 0.73rem;
+  color: var(--ca-muted);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px dashed rgba(177, 160, 247, 0.22);
+  background: rgba(12, 10, 28, 0.46);
+  color: var(--ca-muted);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-empty
+  svg {
+  color: rgba(240, 199, 123, 0.65);
+  flex: none;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-trophy-empty
+  .ca-empty {
+  padding: 0;
+}
+
+/* Dashboard Grid da Visão Geral (5 painéis: 3 em cima + Guerra [1] & Chat [2] embaixo) */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 16px);
+  align-items: stretch;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px !important;
+  border-radius: 16px !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-panel::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: 0 20px auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(240, 199, 123, 0.45), transparent);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-panel
+  > header,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-card
+  > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 0 11px !important;
+  margin: 0 !important;
+  border-bottom: 1px solid rgba(177, 160, 247, 0.16) !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-panel
+  h3,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-card
+  > header
+  h3 {
+  margin: 0;
+  font-family: var(--font-serif) !important;
+  font-size: clamp(0.92rem, 1.1vw, 1.08rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ca-text) !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.25;
+  min-width: 0;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-card-title-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-panel
+  h3
+  svg,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-card-title-inline
+  svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--ca-gold);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-panel
+  h3
+  small {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(177, 160, 247, 0.24);
+  background: rgba(158, 138, 255, 0.12);
+  color: #dcd3ff;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-more {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--ca-gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 4px 2px;
+  cursor: pointer;
+  transition: color 150ms ease, transform 150ms ease;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-more:hover {
+  color: #fff6dc;
+  transform: translateX(2px);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-empty {
+  font-size: 0.83rem;
+  color: var(--ca-muted);
+  padding: 6px 2px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Membros (Visão Geral) */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-member-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-member {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  min-width: 0;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(177, 160, 247, 0.16);
+  background: rgba(20, 16, 42, 0.68);
+  color: var(--ca-text);
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-member:hover {
+  border-color: rgba(240, 199, 123, 0.5);
+  background: rgba(30, 24, 60, 0.85);
+  transform: translateY(-1px);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  border: 1px solid rgba(240, 199, 123, 0.44);
+  background: linear-gradient(145deg, rgba(56, 44, 108, 0.8), rgba(18, 14, 38, 0.94));
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-avatar
+  .md-avatar-portrait {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: visible;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ca-gold-bright);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-avatar
+  img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-member-id {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-member-id
+  b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ca-text);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-member-id
+  small {
+  color: var(--ca-gold);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-member-presence {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-member-presence
+  b {
+  color: #fff3d2;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-online {
+  color: var(--ca-emerald);
+  font-weight: 700;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-offline {
+  color: var(--ca-muted);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-online::before,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-offline::before {
+  content: '● ';
+  font-size: 0.65rem;
+}
+
+/* Cofre do Clã (Visão Geral) */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-vault-balances {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-vault-balances
+  > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-vault-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 72px;
+  align-self: stretch;
+  border-radius: 12px;
+  border: 1px solid rgba(240, 199, 123, 0.24);
+  background: radial-gradient(circle at 50% 30%, rgba(240, 199, 123, 0.14), rgba(12, 10, 28, 0.8));
+  color: var(--ca-gold);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  flex: none;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-money {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ca-gold-bright);
+  white-space: nowrap;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-money
+  img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex: none;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-vault-balances
+  .ca-money {
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(177, 160, 247, 0.16);
+  background: rgba(12, 10, 28, 0.72);
+  font-size: 0.96rem;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-money-diamonds {
+  color: var(--ca-cyan);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-money-chips {
+  color: #cbbdff;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-panel
+  h4 {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ca-gold);
+  margin: 4px 0 0;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-activity {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #e4dff4;
+  border-top: 1px solid rgba(177, 160, 247, 0.12);
+  padding-top: 7px;
+  overflow-wrap: anywhere;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-activity
+  time,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-chat-meta
+  time {
+  font-size: 0.72rem;
+  color: var(--ca-muted);
+  white-space: nowrap;
+}
+
+/* Missões do Clã (Visão Geral) */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-mission {
+  display: grid;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(177, 160, 247, 0.16);
+  background: rgba(18, 15, 38, 0.68);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-mission.is-ready {
+  border-color: rgba(240, 199, 123, 0.56);
+  background: linear-gradient(135deg, rgba(84, 58, 22, 0.36), rgba(20, 16, 42, 0.8));
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-mission-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-mission-top
+  > b {
+  min-width: 0;
+  color: var(--ca-text);
+  overflow-wrap: anywhere;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-mission-top
+  .ca-money
+  img {
+  width: 18px;
+  height: 18px;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-progress-line {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.74rem;
+  color: var(--ca-sand);
+  font-variant-numeric: tabular-nums;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-progress-line
+  progress {
+  flex: 1 1 0;
+  width: auto;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-progress-line
+  small {
+  white-space: nowrap;
+  flex: none;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  progress {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(177, 160, 247, 0.28);
+  border-radius: 999px;
+  background: rgba(10, 8, 24, 0.88);
+  color: var(--ca-gold);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  progress::-webkit-progress-bar {
+  background: rgba(10, 8, 24, 0.88);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #9e8aff 0%, #f0c77b 62%, #ffe7a8 100%);
+  border-radius: 999px;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  progress::-moz-progress-bar {
+  background: linear-gradient(90deg, #9e8aff 0%, #f0c77b 62%, #ffe7a8 100%);
+  border-radius: 999px;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-claim {
+  justify-self: end;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 222, 148, 0.72);
+  background: linear-gradient(135deg, rgba(196, 142, 48, 0.94), rgba(132, 84, 24, 0.96));
+  color: #fff9e6;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-claim:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-claim:disabled {
+  border-color: rgba(177, 160, 247, 0.18);
+  background: rgba(26, 22, 48, 0.72);
+  color: var(--ca-muted);
+  cursor: default;
+}
+
+/* Guerra de Clãs (Visão Geral) */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-war-status {
+  align-self: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 199, 123, 0.34);
+  background: rgba(240, 199, 123, 0.1);
+  color: var(--ca-gold-bright);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-war-battle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 16px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(177, 160, 247, 0.24);
+  background:
+    radial-gradient(ellipse at center, rgba(158, 138, 255, 0.22), transparent 68%),
+    linear-gradient(120deg, rgba(64, 28, 56, 0.62), rgba(18, 15, 38, 0.85) 50%, rgba(36, 30, 82, 0.68));
+  text-align: center;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-war-battle
+  > div {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-war-battle
+  b {
+  color: var(--ca-gold-bright);
+  font-size: 0.82rem;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-war-battle
+  small {
+  font-size: 0.74rem;
+  color: var(--ca-sand);
+  overflow-wrap: anywhere;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-war-battle
+  strong {
+  font-size: 1.25rem;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-war-battle
+  > span {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--ca-gold-bright);
+  text-shadow: 0 0 14px rgba(240, 199, 123, 0.45);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-emblem {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 10px;
+  border: 1px solid rgba(240, 199, 123, 0.38);
+  background: rgba(24, 19, 48, 0.88);
+  color: var(--ca-gold);
+  overflow: hidden;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-emblem
+  img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-war-date {
+  font-size: 0.78rem;
+  text-align: center;
+  margin: 0;
+  color: var(--ca-muted);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-war-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  min-height: 150px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px dashed rgba(177, 160, 247, 0.2);
+  background: rgba(12, 10, 28, 0.44);
+  color: var(--ca-gold);
+  text-align: center;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-war-empty
+  p {
+  margin: 0;
+  color: var(--ca-muted);
+  font-size: 0.84rem;
+}
+
+/* Chat do Clã (ocupa 2 colunas na linha inferior para equilíbrio perfeito sem o ranking) */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-chat {
+  grid-column: span 2;
+  grid-row: auto;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-chat-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 130px;
+  max-height: 240px;
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 4px;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-chat-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-chat-row
+  > div {
+  flex: 1;
+  min-width: 0;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-chat-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-chat-meta
+  b {
+  color: var(--ca-gold-bright);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-chat-row
+  p {
+  margin: 4px 0 0;
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(177, 160, 247, 0.16);
+  background: rgba(24, 20, 48, 0.72);
+  color: var(--ca-text);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-chat-form {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-chat-form
+  input {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(177, 160, 247, 0.28) !important;
+  background: rgba(11, 9, 26, 0.86) !important;
+  color: var(--ca-text) !important;
+  font-size: 0.84rem;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-chat-form
+  button {
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 222, 148, 0.72);
+  background: linear-gradient(135deg, rgba(196, 142, 48, 0.94), rgba(132, 84, 24, 0.96));
+  color: #fff9e6;
+  cursor: pointer;
+  transition: filter 140ms ease, transform 140ms ease;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-chat-form
+  button:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-chat-form
+  button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-error {
+  color: #ffb4b4;
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+/* ============================================================================
+ * 5. Aba Ranking de Clãs & Busca (Tabela Alinhada na Identidade da Plataforma)
+ * ============================================================================ */
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-panel-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin: 0 0 18px !important;
+  padding: 0 0 14px !important;
+  border-bottom: 1px solid rgba(240, 199, 123, 0.16) !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-panel-heading
+  .eyebrow {
+  font-size: 0.7rem !important;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--ca-gold) !important;
+  margin-bottom: 4px;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-panel-heading
+  h3 {
+  margin: 0 !important;
+  font-family: var(--font-serif) !important;
+  font-size: clamp(1.25rem, 1.8vw, 1.65rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  background: linear-gradient(120deg, #ffffff 0%, #fff1c9 58%, #f0c77b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-subtitle {
+  margin: 5px 0 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ca-muted);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-table {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-head,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-table
+  .clan-hub-rank-row {
+  display: grid !important;
+  grid-template-columns: 70px minmax(220px, 2.7fr) minmax(140px, 1.15fr) minmax(115px, 0.85fr) 104px !important;
+  align-items: center;
+  gap: 14px !important;
+  min-width: 0 !important;
+  width: 100%;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-table.has-actions
+  .ca-ranking-head,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-table.has-actions
+  .clan-hub-rank-row {
+  grid-template-columns: 70px minmax(200px, 2.4fr) minmax(130px, 1.05fr) minmax(110px, 0.8fr) 96px 116px !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-head {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(177, 160, 247, 0.16);
+  background: rgba(158, 138, 255, 0.08);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ca-gold);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-head
+  .ca-col-pos {
+  text-align: center;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-head
+  .ca-col-clan,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-head
+  .ca-col-leader {
+  text-align: left;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-head
+  .ca-col-score,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-head
+  .ca-col-members,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-head
+  .ca-col-actions {
+  text-align: right;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-table
+  .clan-hub-rank-row,
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-table
+  .clan-hub-rank-row:nth-child(even) {
+  padding: 12px 16px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(177, 160, 247, 0.16) !important;
+  background: linear-gradient(155deg, rgba(24, 20, 48, 0.72), rgba(12, 10, 28, 0.84)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-table
+  .clan-hub-rank-row:hover {
+  transform: translateY(-1px);
+  border-color: rgba(240, 199, 123, 0.46) !important;
+  background: linear-gradient(155deg, rgba(36, 29, 72, 0.84), rgba(16, 13, 38, 0.92)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.08),
+    0 10px 24px rgba(0, 0, 0, 0.34) !important;
+}
+
+/* Destaque elegante Top 1 / Top 2 / Top 3 e próprio clã */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-table
+  .clan-hub-rank-row.clan-hub-rank-top1 {
+  border-color: rgba(240, 199, 123, 0.42) !important;
+  background: linear-gradient(110deg, rgba(118, 84, 28, 0.34), rgba(22, 18, 46, 0.82) 55%, rgba(12, 10, 28, 0.88)) !important;
+  box-shadow:
+    inset 3px 0 0 #f0c77b,
+    inset 0 1px 0 rgba(255, 244, 210, 0.1) !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-table
+  .clan-hub-rank-row.clan-hub-rank-top2 {
+  border-color: rgba(188, 206, 238, 0.34) !important;
+  background: linear-gradient(110deg, rgba(84, 98, 138, 0.28), rgba(22, 18, 46, 0.82) 55%, rgba(12, 10, 28, 0.88)) !important;
+  box-shadow:
+    inset 3px 0 0 #c6d7f2,
+    inset 0 1px 0 rgba(230, 240, 255, 0.08) !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-table
+  .clan-hub-rank-row.clan-hub-rank-top3 {
+  border-color: rgba(212, 146, 98, 0.36) !important;
+  background: linear-gradient(110deg, rgba(112, 64, 38, 0.3), rgba(22, 18, 46, 0.82) 55%, rgba(12, 10, 28, 0.88)) !important;
+  box-shadow:
+    inset 3px 0 0 #d69666,
+    inset 0 1px 0 rgba(255, 224, 198, 0.08) !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-ranking-table
+  .clan-hub-rank-row.is-self {
+  border-color: rgba(240, 199, 123, 0.65) !important;
+  box-shadow:
+    inset 3px 0 0 #ffdb96,
+    0 0 0 1px rgba(240, 199, 123, 0.22),
+    0 10px 24px rgba(0, 0, 0, 0.32) !important;
+}
+
+/* Posição */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-rank-position {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-rank-medal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 54px;
+  padding: 5px 8px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-rank-medal--1 {
+  border: 1px solid rgba(240, 199, 123, 0.56);
+  background: rgba(240, 199, 123, 0.16);
+  color: #ffe39e;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-rank-medal--2 {
+  border: 1px solid rgba(198, 215, 242, 0.45);
+  background: rgba(198, 215, 242, 0.13);
+  color: #dce8ff;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-rank-medal--3 {
+  border: 1px solid rgba(214, 150, 102, 0.48);
+  background: rgba(214, 150, 102, 0.15);
+  color: #f4be95;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-rank-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(177, 160, 247, 0.16);
+  background: rgba(16, 13, 36, 0.6);
+  color: var(--ca-sand);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+/* Coluna Clã (emblema quadrado + nome alinhado à esquerda + tag + descrição) */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-rank-main {
+  display: flex !important;
+  align-items: center;
+  gap: 12px !important;
+  min-width: 0;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-rank-emblem {
+  width: 44px !important;
+  height: 44px !important;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 11px !important;
+  border: 1px solid rgba(240, 199, 123, 0.34) !important;
+  background: radial-gradient(circle at 35% 25%, rgba(68, 52, 128, 0.65), rgba(14, 11, 30, 0.94)) !important;
+  color: var(--ca-gold) !important;
+  overflow: hidden;
+  padding: 0;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-rank-emblem
+  img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-rank-identity {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px !important;
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-rank-title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: nowrap;
+}
+
+/* Reset completo do botão do nome do clã (elimina a caixa cinza padrão do navegador) */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-rank-name-button {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 4px;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: left !important;
+  color: var(--ca-text) !important;
+  font-family: var(--font-sans) !important;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-rank-name-button
+  strong {
+  display: block;
+  font-size: 0.96rem !important;
+  font-weight: 800 !important;
+  line-height: 1.25;
+  color: #f8f5ff !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-rank-name-button:hover
+  strong {
+  color: var(--ca-gold-bright) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-rank-tag {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(177, 160, 247, 0.24);
+  background: rgba(158, 138, 255, 0.12);
+  color: #d6cbff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-rank-self-badge {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 199, 123, 0.52);
+  background: rgba(240, 199, 123, 0.16);
+  color: var(--ca-gold-bright);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-rank-desc {
+  display: block;
+  width: 100%;
+  font-size: 0.78rem !important;
+  line-height: 1.35;
+  color: var(--ca-muted) !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Coluna Líder */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-rank-leader {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.84rem !important;
+  font-weight: 600;
+  color: #e4dff4 !important;
+  text-align: left;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-rank-leader
+  svg {
+  color: var(--ca-gold);
+  flex: none;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-rank-leader
+  > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Coluna Pontuação */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-rank-score {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 4px;
+  justify-self: end;
+  text-align: right;
+  font-size: 1rem !important;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ca-gold-bright) !important;
+  white-space: nowrap;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-rank-score
+  small {
+  font-size: 0.7rem !important;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--ca-muted) !important;
+}
+
+/* Coluna Membros */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-rank-members {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  justify-self: end;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(177, 160, 247, 0.18);
+  background: rgba(16, 13, 36, 0.65);
+  font-size: 0.8rem !important;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #e4dff4 !important;
+  white-space: nowrap;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-rank-members
+  svg {
+  color: var(--ca-lapis);
+  flex: none;
+}
+
+/* Coluna Ação */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-rank-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-rank-full-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(177, 160, 247, 0.2);
+  background: rgba(24, 20, 48, 0.66);
+  color: var(--ca-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+/* ============================================================================
+ * 6. Demais Abas (Membros, Recompensas, Guerras, Missões, Busca, Config, Modais)
+ * ============================================================================ */
+
+/* Tabela de Membros */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-member-head {
+  padding: 11px 14px !important;
+  border-radius: 12px 12px 0 0 !important;
+  border: 1px solid rgba(177, 160, 247, 0.18) !important;
+  background: rgba(158, 138, 255, 0.1) !important;
+  color: var(--ca-gold) !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.12em;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-member-row {
+  padding: 11px 14px !important;
+  background: rgba(18, 15, 38, 0.72) !important;
+  border-inline: 1px solid rgba(177, 160, 247, 0.14);
+  border-bottom: 1px solid rgba(177, 160, 247, 0.14) !important;
+  color: var(--ca-text) !important;
+  font-size: 0.86rem !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-member-row:nth-child(even) {
+  background: rgba(24, 20, 48, 0.72) !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-member-row:last-child {
+  border-radius: 0 0 12px 12px;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-member-pos {
+  font-weight: 800;
+  color: var(--ca-gold-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-member-name-button {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  color: var(--ca-text) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-member-name-button:hover {
+  color: var(--ca-gold-bright) !important;
+}
+
+/* Recompensas: Grid do Cofre */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-rewards-vault-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-rewards-vault-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(177, 160, 247, 0.2);
+  background: rgba(16, 13, 36, 0.72);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-rewards-vault-stat.is-gold {
+  border-color: rgba(240, 199, 123, 0.34);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-rewards-vault-stat.is-diamonds {
+  border-color: rgba(126, 203, 255, 0.34);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-rewards-vault-stat.is-chips {
+  border-color: rgba(177, 160, 247, 0.34);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-rewards-vault-stat
+  img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex: none;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-rewards-vault-stat
+  > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-rewards-vault-stat
+  small {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--ca-muted);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-rewards-vault-stat
+  b {
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ca-gold-bright);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-rewards-vault-stat.is-diamonds
+  b {
+  color: var(--ca-cyan);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-rewards-vault-stat.is-chips
+  b {
+  color: #cbbdff;
+}
+
+/* Guerras, Avisos, Busca e Estados Vazios */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-war {
+  border-radius: 12px !important;
+  border: 1px solid rgba(177, 160, 247, 0.2) !important;
+  background: rgba(18, 15, 38, 0.72) !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-command-empty {
+  font-size: 0.85rem !important;
+  color: var(--ca-muted) !important;
+  border-color: rgba(177, 160, 247, 0.22) !important;
+  border-radius: 12px !important;
+  background: rgba(12, 10, 28, 0.44);
+  padding: 14px !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 18px !important;
+  text-align: center;
+  color: var(--ca-muted) !important;
+  font-size: 0.88rem !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-empty
+  strong {
+  color: var(--ca-text) !important;
+  font-size: 1rem !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-empty-crest {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  border: 1px solid rgba(240, 199, 123, 0.34);
+  background: radial-gradient(circle, rgba(240, 199, 123, 0.16), rgba(16, 13, 36, 0.86));
+  color: var(--ca-gold);
+  margin-bottom: 4px;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-search-form
+  .search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 260px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(177, 160, 247, 0.28);
+  background: rgba(11, 9, 26, 0.86);
+  color: var(--ca-gold);
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .ca-search-form
+  .search-input-wrap
+  input {
+  flex: 1;
+  min-width: 0;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--ca-text) !important;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  outline: none !important;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  :is(.form-control, select, textarea) {
+  border-radius: 10px !important;
+  border: 1px solid rgba(177, 160, 247, 0.28) !important;
+  background: rgba(11, 9, 26, 0.86) !important;
+  color: var(--ca-text) !important;
+}
+
+/* Modal de preview do clã: emblema quadrado harmonizado */
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-large-emblem {
+  width: 76px !important;
+  height: 76px !important;
+  border-radius: 14px !important;
+  border: 2px solid rgba(240, 199, 123, 0.56) !important;
+  background: radial-gradient(circle at 35% 25%, rgba(68, 52, 128, 0.78), rgba(14, 11, 30, 0.95)) !important;
+  overflow: hidden;
+  padding: 0;
+}
+
+body:not(.duel-immersive):not(.deckbuilder-immersive)
+  .app-shell
+  #view-clans.clan-aaa
+  .clan-hub-large-emblem
+  img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ============================================================================
+ * 7. Responsividade (Tablet, Mobile Portrait e Mobile Landscape)
+ * ============================================================================ */
+
+@media (max-width: 1180px) {
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .clan-command-hero-content {
+    grid-template-columns: 96px minmax(0, 1fr) !important;
+  }
+
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .clan-command-standard {
+    width: 96px !important;
+    height: 96px !important;
+  }
+
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .ca-xp {
+    grid-column: 1 / -1;
+  }
+
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .ca-dashboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .ca-chat {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 860px) {
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .ca-ranking-head {
+    display: none !important;
+  }
+
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .ca-ranking-table
+    .clan-hub-rank-row,
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .ca-ranking-table.has-actions
+    .clan-hub-rank-row {
+    grid-template-columns: auto minmax(0, 1fr) auto !important;
+    grid-template-rows: auto;
+    gap: 10px 12px !important;
+    padding: 12px !important;
+  }
+
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .clan-hub-rank-position {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .clan-hub-rank-main {
+    grid-column: 2 / -1;
+    grid-row: 1;
+  }
+
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .clan-hub-rank-leader {
+    grid-column: 1 / 3;
+    grid-row: 2;
+    font-size: 0.78rem !important;
+  }
+
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .clan-hub-rank-score {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: end;
+    font-size: 0.92rem !important;
+  }
+
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .clan-hub-rank-members {
+    grid-column: 1 / 2;
+    grid-row: 3;
+    justify-self: start;
+  }
+
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .clan-hub-rank-actions {
+    grid-column: 2 / -1;
+    grid-row: 3;
+    justify-content: flex-end;
+  }
+
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .ca-rewards-vault-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .ca-hero-shell {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .clan-command-sidebar
+    nav
+    button {
+    flex: 1 1 120px;
+    min-width: 0;
+    min-height: 40px !important;
+    padding: 8px 12px !important;
+    font-size: 0.8rem !important;
+  }
+
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .clan-command-tabs
+    button {
+    flex: 1 1 104px;
+    font-size: 0.78rem !important;
+    padding: 7px 10px !important;
+  }
+
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .clan-command-hero-content {
+    grid-template-columns: 76px minmax(0, 1fr) !important;
+    gap: 12px !important;
+    padding: 14px !important;
+  }
+
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .clan-command-standard {
+    width: 76px !important;
+    height: 76px !important;
+    border-radius: 13px !important;
+  }
+
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .clan-command-standard
+    > span {
+    border-radius: 9px !important;
+    font-size: 32px;
+  }
+
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .ca-dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    .ca-chat {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.duel-immersive):not(.deckbuilder-immersive)
+    .app-shell
+    #view-clans.clan-aaa
+    * {
+    transition-duration: 0.01ms !important;
+  }
+}

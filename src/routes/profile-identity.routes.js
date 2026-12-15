@@ -1,0 +1,10 @@
+'use strict';
+const router=require('express').Router();
+const {requireAuth}=require('../middleware/auth');
+const {isAllowedAdminWriteOrigin}=require('../middleware/admin-origin');
+const service=require('../services/profile-identity.service');
+const run=fn=>async(req,res,next)=>{try{res.set('Cache-Control','private, no-store');res.json(await fn(req));}catch(e){if(e.status)return res.status(e.status).json({error:e.message});next(e);}};
+router.get('/me/identity',requireAuth,run(req=>service.read(req.user.id,{owner:true})));
+router.put('/me/identity',requireAuth,(req,res,next)=>isAllowedAdminWriteOrigin(req)?next():res.status(403).json({error:'Origem não autorizada.'}),run(req=>service.save(req.user.id,req.body)));
+router.get('/:id/identity',run(req=>{const id=Number(req.params.id);if(!Number.isSafeInteger(id)||id<=0)throw Object.assign(Error('Jogador inválido.'),{status:400});return service.read(id);}));
+module.exports=router;

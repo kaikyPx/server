@@ -1,0 +1,60 @@
+{
+  "selected": "standard",
+  "profile": {
+    "depth": 3,
+    "attack": 1,
+    "removal": 1,
+    "develop": 1,
+    "pass": 2.5
+  },
+  "training": {
+    "standard": {
+      "win": 6,
+      "loss": 6,
+      "draw": 0,
+      "failure": 0,
+      "unfinished": 0
+    },
+    "pressure": {
+      "win": 6,
+      "loss": 6,
+      "draw": 0,
+      "failure": 0,
+      "unfinished": 0
+    },
+    "control": {
+      "win": 4,
+      "loss": 8,
+      "draw": 0,
+      "failure": 0,
+      "unfinished": 0
+    }
+  },
+  "holdout": {
+    "win": 13,
+    "loss": 11,
+    "draw": 0,
+    "failure": 0,
+    "unfinished": 0
+  },
+  "deckCards": 40,
+  "method": "same legal deck, seat alternating, independent native shuffle; comparator uses same heuristics without lookahead",
+  "limitations": "small sample, single deck family, no human opponents",
+  "suite": {
+    "total": 2198,
+    "passed": 2180,
+    "failed": 0,
+    "skipped": 18,
+    "focused": 11,
+    "typescript": "passed",
+    "vite": "passed",
+    "native": "11.0, compiled locally",
+    "integration": "real core with simulated DB/socket; no live VPS or WSL deployment"
+  },
+  "native_selfplay": {
+    "games": 12,
+    "decisions": 2088,
+    "max_decision_ms_in_process": 3.001808,
+    "failures": 0
+  }
+}
