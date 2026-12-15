@@ -70,8 +70,11 @@ export function DuelLobbyContent({onFindMatch,onCancelMatch,searching,searchMess
   const recentHistory = demoHistory ?? historyQuery.data?.history?.slice(0, 5) ?? [];
   const season = leadersQuery.data?.season;
   const selectedDeck = decks.find(d => String(d.id) === selectedDeckId);
-  const isSearchingRanked = searching && searchMode !== 'casual';
-  const isSearchingCasual = searching && searchMode === 'casual';
+  // O componente pode remontar quando a busca começa e perder o searchMode;
+  // a mensagem do servidor ("...modo casual") mantém a faixa no card certo.
+  const casualSearch = searchMode === 'casual' || /casual/i.test(searchMessage);
+  const isSearchingRanked = searching && !casualSearch;
+  const isSearchingCasual = searching && casualSearch;
   const pct = Math.max(0, Math.min(100, Math.round(tier.progress)));
 
   return (
