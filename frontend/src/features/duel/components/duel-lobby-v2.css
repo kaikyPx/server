@@ -16,9 +16,11 @@
   margin: 0;
 }
 
-/* Banner superior */
+/* Banner superior: borda dourada em camadas recortadas no hexágono,
+   inteira também nas pontas laterais (antes só tinha topo e base). */
 .da2-banner {
   position: relative;
+  isolation: isolate;
   max-width: 660px;
   width: 100%;
   margin: 0 auto 2px;
@@ -27,11 +29,26 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
-  background: linear-gradient(180deg, #4b1416, #1f0608);
-  border-top: 2px solid var(--gold);
-  border-bottom: 2px solid var(--gold2);
+  filter: drop-shadow(0 8px 18px #000b) drop-shadow(0 0 12px #f6d36533);
+}
+
+.da2-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(180deg, #fff5c0, var(--gold) 35%, var(--gold2) 75%, #8a5f08);
   clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%);
-  box-shadow: 0 8px 28px #000b, inset 0 0 18px #f6d36522;
+}
+
+.da2-banner::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  background: linear-gradient(180deg, #4b1416, #1f0608);
+  box-shadow: inset 0 0 18px #f6d36522;
+  clip-path: polygon(15px 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 15px 100%, 0 50%);
 }
 
 .da2-banner svg {
@@ -49,16 +66,34 @@
 
 /* Barra discreta de reconexão / temporada */
 .da2-topbar {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   padding: 8px 14px;
-  border: 1px solid #f6d36533;
-  background: #070e1ccc;
   font-size: .84rem;
+}
+
+/* Borda em camadas recortadas no chanfro, inteira também nas pontas. */
+.da2-topbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: #f6d36559;
   clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+
+.da2-topbar::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: #070e1ce6;
+  clip-path: polygon(7.5px 0, calc(100% - 7.5px) 0, 100% 7.5px, 100% calc(100% - 7.5px), calc(100% - 7.5px) 100%, 7.5px 100%, 0 calc(100% - 7.5px), 0 7.5px);
 }
 
 .da2-topbar-left {
@@ -74,60 +109,142 @@
   gap: 8px;
 }
 
+/* Mesma técnica dos botões BUSCAR DUELO: camadas recortadas no chanfro,
+   para a borda dourada aparecer inteira também nas pontas diagonais. */
 .da2-chip-btn {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border: 1px solid var(--gold2);
-  background: linear-gradient(180deg, #2d1808, #140a03);
+  border: 0;
+  background: transparent;
   color: var(--gold);
   font-size: .78rem;
   font-weight: 700;
   cursor: pointer;
+}
+
+.da2-chip-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--gold2);
   clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+}
+
+.da2-chip-btn::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: linear-gradient(180deg, #2d1808, #140a03);
+  clip-path: polygon(5.5px 0, calc(100% - 5.5px) 0, 100% 5.5px, 100% calc(100% - 5.5px), calc(100% - 5.5px) 100%, 5.5px 100%, 0 calc(100% - 5.5px), 0 5.5px);
 }
 
 .da2-chip-btn:hover {
   filter: brightness(1.2);
 }
 
-/* Moldura chanfrada dupla nos 3 cards */
+.da2-chip-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Ângulo animável do brilho que corre pela borda dos cards */
+@property --da2-border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes da2-border-spin {
+  to {
+    --da2-border-angle: 360deg;
+  }
+}
+
+/* Poeira dourada/azul subindo devagar no fundo dos cards principais */
+@keyframes da2-dust-rise {
+  from {
+    background-position: 0 0, 40px 0, 0 0, 0 0, center;
+  }
+  to {
+    background-position: 0 -110px, 40px -170px, 0 0, 0 0, center;
+  }
+}
+
+/* Moldura chanfrada dupla nos 3 cards: borda grossa com um feixe de luz
+   girando pelo perímetro (dois pontos de brilho, um de cada lado). */
 .da2-card-frame {
   position: relative;
-  padding: 2px;
-  background: linear-gradient(135deg, #f6d365, #b8860b 50%, #f6d365);
+  padding: 4px;
+  background:
+    conic-gradient(from var(--da2-border-angle) at 50% 50%,
+      transparent 0deg, #ffffffd9 16deg, transparent 44deg,
+      transparent 180deg, #ffffff8c 196deg, transparent 224deg),
+    linear-gradient(135deg, #f6d365, #b8860b 50%, #f6d365);
   clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
   filter: drop-shadow(0 8px 24px #000c);
+  animation: da2-border-spin 8s linear infinite reverse;
+  transition: filter .25s;
 }
 
 .da2-card-inner {
   position: relative;
   height: 100%;
-  clip-path: polygon(13px 0, calc(100% - 13px) 0, 100% 13px, 100% calc(100% - 13px), calc(100% - 13px) 100%, 13px 100%, 0 calc(100% - 13px), 0 13px);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+}
+
+/* Cards principais têm a borda ainda mais grossa; o chanfro interno
+   acompanha pra espessura ficar uniforme também nas diagonais. */
+.da2-ranked,
+.da2-casual {
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .da2-card-frame,
+  .da2-ranked,
+  .da2-casual,
+  .da2-search-status,
+  .da2-clock-hand {
+    animation: none;
+  }
+
+  .da2-ranked-frame,
+  .da2-casual-frame {
+    transition: none;
+  }
+
+  .da2-ranked-frame:hover,
+  .da2-casual-frame:hover {
+    transform: none;
+  }
 }
 
 /* CARD 1: Duelo Ranqueado */
 .da2-ranked-frame {
-  padding: 4px;
-  background: linear-gradient(115deg, #b8860b 0%, #f6d365 25%, #fff5c0 45%, #f6d365 65%, #b8860b 100%);
-  background-size: 250% 250%;
-  animation: da2-border-flow 4s linear infinite;
+  padding: 7px;
+  background:
+    conic-gradient(from var(--da2-border-angle) at 50% 50%,
+      transparent 0deg, #ffffff 14deg, #ffd34f 26deg, transparent 52deg,
+      transparent 180deg, #ffffffb3 194deg, #ffd34f99 206deg, transparent 232deg),
+    linear-gradient(115deg, #b8860b 0%, #f6d365 25%, #fff5c0 45%, #f6d365 65%, #b8860b 100%);
   filter: drop-shadow(0 0 24px #ff3b1844) drop-shadow(0 12px 30px #000d);
+  animation: da2-border-spin 5s linear infinite;
 }
 
-@keyframes da2-border-flow {
-  0% {
-    background-position: 0% 50%;
-  }
+.da2-ranked-frame,
+.da2-casual-frame {
+  transition: transform .18s ease, filter .18s ease;
+}
 
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
+.da2-ranked-frame:hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 0 34px #ff3b1873) drop-shadow(0 12px 30px #000d);
 }
 
 .da2-ranked {
@@ -138,8 +255,13 @@
   gap: 20px;
   align-items: center;
   background:
+    radial-gradient(circle, #ffd34fb3 1px, transparent 1.7px),
+    radial-gradient(circle, #ff8a5c80 1.4px, transparent 2.1px),
     radial-gradient(circle at 50% 60%, #ff45182e 0%, transparent 45%),
-    linear-gradient(180deg, #2a0000 0%, #12060a 100%);
+    linear-gradient(180deg, #2a0000d9 0%, #12060ae6 100%),
+    url('/assets/mobile/temple-site-bg.webp') center / cover;
+  background-size: 110px 110px, 170px 170px, auto, auto, cover;
+  animation: da2-dust-rise 14s linear infinite;
   box-shadow: inset 0 0 0 1px #f6d36544, inset 0 0 36px #000b;
 }
 
@@ -431,6 +553,9 @@
 .da2-btn-red,
 .da2-btn-blue,
 .da2-btn-bot {
+  --da2-btn-border-width: 2px;
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -443,39 +568,86 @@
   letter-spacing: .1em;
   text-transform: uppercase;
   cursor: pointer;
-  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+  border: 0;
+  background: transparent;
+  filter: drop-shadow(0 0 10px var(--da2-btn-glow, transparent));
   transition: transform .15s, filter .15s;
 }
 
+/* Borda seguindo o chanfro: camada externa na cor da borda e camada
+   interna com o fundo, recortadas no mesmo polígono de cantos secos.
+   Assim a borda aparece também nas pontas diagonais, sem arredondar. */
+.da2-btn-red::before,
+.da2-btn-blue::before,
+.da2-btn-bot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--da2-btn-border);
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+}
+
+.da2-btn-red::after,
+.da2-btn-blue::after,
+.da2-btn-bot::after {
+  content: '';
+  position: absolute;
+  inset: var(--da2-btn-border-width);
+  z-index: -1;
+  background:
+    linear-gradient(115deg, transparent 32%, #ffffff59 50%, transparent 68%),
+    var(--da2-btn-bg);
+  background-size: 250% 100%, auto;
+  background-position: 130% 0, 0 0;
+  transition: background-position .55s ease;
+  box-shadow: inset 0 1px 0 #ffffff99, inset 0 -2px 6px #000a;
+  clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
+}
+
 .da2-btn-red {
+  --da2-btn-border: #f4f4f4;
+  --da2-btn-bg: linear-gradient(180deg, #ff3b30 0%, #b80f14 48%, #6d0408 100%);
+  --da2-btn-glow: #ff2a2266;
   color: #ffffff;
   text-shadow: 0 2px 4px #000c;
-  border: 2px solid #f4f4f4;
-  background: linear-gradient(180deg, #ff3b30 0%, #b80f14 48%, #6d0408 100%);
-  box-shadow: inset 0 1px 0 #ffffff99, inset 0 -2px 6px #000a, 0 0 18px #ff2a2266;
 }
 
 .da2-btn-blue {
+  --da2-btn-border: #d9f1ff;
+  --da2-btn-bg: linear-gradient(180deg, #3ba8ff 0%, #0e63c4 48%, #06316e 100%);
+  --da2-btn-glow: #2693ff66;
   color: #ffffff;
   text-shadow: 0 2px 4px #000c;
-  border: 2px solid #d9f1ff;
-  background: linear-gradient(180deg, #3ba8ff 0%, #0e63c4 48%, #06316e 100%);
-  box-shadow: inset 0 1px 0 #ffffff99, inset 0 -2px 6px #000a, 0 0 18px #2693ff66;
 }
 
 .da2-btn-bot {
+  --da2-btn-border-width: 1px;
+  --da2-btn-border: var(--gold);
+  --da2-btn-bg: linear-gradient(180deg, #4b2d0a, #241303);
   padding: 9px 14px;
   font-size: .82rem;
   color: #ffe8ad;
-  border: 1px solid var(--gold);
-  background: linear-gradient(180deg, #4b2d0a, #241303);
 }
 
 .da2-btn-red:hover:not(:disabled),
 .da2-btn-blue:hover:not(:disabled),
 .da2-btn-bot:hover:not(:disabled) {
   transform: translateY(-1px);
-  filter: brightness(1.15);
+  filter: brightness(1.15) drop-shadow(0 0 12px var(--da2-btn-glow, transparent));
+}
+
+.da2-btn-red:hover:not(:disabled)::after,
+.da2-btn-blue:hover:not(:disabled)::after,
+.da2-btn-bot:hover:not(:disabled)::after {
+  background-position: -130% 0, 0 0;
+}
+
+.da2-btn-red:focus-visible,
+.da2-btn-blue:focus-visible,
+.da2-btn-bot:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
 }
 
 .da2-btn-red:disabled,
@@ -491,6 +663,107 @@
   gap: 10px;
   justify-items: center;
   width: 100%;
+  animation: da2-search-in .32s ease both;
+}
+
+@keyframes da2-search-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.da2-timer-clock {
+  --da2-clock-main: #ff4d2a;
+  --da2-clock-accent: #f6d365;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 0 6px #ff4d2a88);
+}
+
+.da2-clock-face {
+  fill: #0a0812;
+  stroke: var(--da2-clock-main);
+  stroke-width: 5;
+}
+
+.da2-clock-ring {
+  fill: none;
+  stroke: var(--da2-clock-accent);
+  stroke-width: 1.4;
+  opacity: .8;
+}
+
+.da2-clock-tick {
+  stroke: var(--da2-clock-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.da2-clock-hand {
+  stroke-linecap: round;
+  transform-origin: 50px 50px;
+  animation: da2-clock-spin linear infinite;
+}
+
+.da2-clock-hand--hour {
+  stroke: var(--da2-clock-main);
+  stroke-width: 6;
+  animation-duration: 69.12s;
+}
+
+.da2-clock-hand--minute {
+  stroke: #ffffff;
+  stroke-width: 4.4;
+  animation-duration: 5.76s;
+}
+
+.da2-clock-hand--second {
+  stroke: var(--da2-clock-accent);
+  stroke-width: 2.6;
+  animation-duration: 1.44s;
+}
+
+.da2-clock-pin {
+  fill: var(--da2-clock-main);
+  stroke: #ffffff;
+  stroke-width: 1.4;
+}
+
+@keyframes da2-clock-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* No casual, a busca é azul: título, linha, relógio e gif azuis */
+.da2-search-status--casual strong {
+  text-shadow: 0 2px 6px #000, 0 0 18px #2693ff99;
+}
+
+.da2-search-status--casual .da2-search-flare {
+  background: linear-gradient(90deg, transparent, #2f9bff 30%, #ffffff 50%, #2f9bff 70%, transparent);
+  box-shadow: 0 0 12px 2px #1c78e0aa;
+}
+
+.da2-search-status--casual .da2-timer::before {
+  background: #2f7fc9;
+}
+
+.da2-search-status--casual .da2-timer::after {
+  background: linear-gradient(180deg, #071528, #040a16);
+  box-shadow: inset 0 1px 0 #9fd8ff55;
+}
+
+.da2-search-status--casual .da2-timer-clock {
+  --da2-clock-main: #42a6ff;
+  --da2-clock-accent: #9fd8ff;
+  filter: drop-shadow(0 0 6px #2693ff99);
 }
 
 .da2-search-status strong {
@@ -512,20 +785,39 @@
 }
 
 .da2-timer {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   min-width: 170px;
   padding: 7px 20px;
-  background: linear-gradient(180deg, #15090a, #070304);
-  border: 1px solid #c94737;
   font-size: 1.15rem;
   font-weight: 800;
   letter-spacing: .08em;
   color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Borda em camadas recortadas, inteira também nas pontas laterais. */
+.da2-timer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: #c94737;
   clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
-  box-shadow: inset 0 1px 0 #f6d36555, 0 4px 12px #000a;
+}
+
+.da2-timer::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: linear-gradient(180deg, #15090a, #070304);
+  box-shadow: inset 0 1px 0 #f6d36555;
+  clip-path: polygon(9.5px 0, calc(100% - 9.5px) 0, 100% 50%, calc(100% - 9.5px) 100%, 9.5px 100%, 0 50%);
 }
 
 .da2-bot-hint {
@@ -545,47 +837,67 @@
 }
 
 .da2-casual-frame {
-  padding: 4px;
-  background: linear-gradient(115deg, #0d5aa8 0%, #3ca6ff 25%, #b5e8ff 45%, #3ca6ff 65%, #0d5aa8 100%);
-  background-size: 250% 250%;
-  animation: da2-border-flow 4s linear infinite;
+  padding: 7px;
+  background:
+    conic-gradient(from var(--da2-border-angle) at 50% 50%,
+      transparent 0deg, #ffffff 14deg, #79c7ff 26deg, transparent 52deg,
+      transparent 180deg, #ffffffb3 194deg, #79c7ff99 206deg, transparent 232deg),
+    linear-gradient(115deg, #0d5aa8 0%, #3ca6ff 25%, #b5e8ff 45%, #3ca6ff 65%, #0d5aa8 100%);
   filter: drop-shadow(0 0 22px #1c78e055) drop-shadow(0 8px 24px #000c);
+  animation: da2-border-spin 5s linear infinite;
+  animation-delay: -2.5s;
+}
+
+.da2-casual-frame:hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 0 32px #1c78e08c) drop-shadow(0 8px 24px #000c);
 }
 
 .da2-casual {
   min-height: 150px;
-  padding: 16px 26px;
+  padding: 18px 30px;
   display: grid;
-  grid-template-columns: 1fr 140px 1fr;
+  grid-template-columns: 1.2fr 140px 1fr;
   gap: 18px;
   align-items: center;
   background:
+    radial-gradient(circle, #9fd8ffb3 1px, transparent 1.7px),
+    radial-gradient(circle, #42a6ff80 1.4px, transparent 2.1px),
     radial-gradient(circle at 50% 50%, #1c78e02a, transparent 50%),
-    linear-gradient(90deg, #0b2342ee 0%, #071528f5 50%, #0b2342ee 100%);
+    linear-gradient(90deg, #0b2342e0 0%, #071528eb 50%, #0b2342e0 100%),
+    url('/assets/mobile/temple-site-bg.webp') center / cover;
+  background-size: 110px 110px, 170px 170px, auto, auto, cover;
+  animation: da2-dust-rise 14s linear infinite;
   box-shadow: inset 0 0 0 1px #59b7ff44, inset 0 1px 0 #ffffff22;
 }
 
 .da2-casual-info {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 20px;
+  min-width: 0;
 }
 
 .da2-casual-info svg {
+  width: 52px;
+  height: 52px;
   color: #79c7ff;
   filter: drop-shadow(0 0 10px #42a6ff88);
   flex: 0 0 auto;
 }
 
 .da2-casual-info h2 {
-  font-size: 1.25rem;
+  font-size: clamp(2rem, 3.2vw, 2.7rem);
+  line-height: 1.05;
   color: #eaf6ff;
-  letter-spacing: .06em;
+  letter-spacing: .04em;
+  text-shadow: 0 2px 6px #000, 0 0 18px #2693ff55;
 }
 
 .da2-casual-info p {
-  margin: 2px 0 0;
-  font-size: .85rem;
+  margin: 8px 0 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.35;
   color: #b9d7f5;
 }
 
@@ -725,14 +1037,10 @@
 }
 
 .da2-mode-badge.is-ranked {
-  background: linear-gradient(180deg, #4a310e, #231504);
-  border: 1px solid #c9942a;
   color: #ffe39e;
 }
 
 .da2-mode-badge.is-casual {
-  background: linear-gradient(180deg, #123e73, #081e3a);
-  border: 1px solid #3ca6ff;
   color: #bce4ff;
 }
 
@@ -752,20 +1060,20 @@
 }
 
 .da2-badge.win {
-  background: linear-gradient(180deg, #1d6630, #0c3517);
-  border-color: #4cd96e;
+  --da2-badge-bg: linear-gradient(180deg, #1d6630, #0c3517);
+  --da2-badge-border: #4cd96e;
   box-shadow: 0 0 10px #3fe06833;
 }
 
 .da2-badge.loss {
-  background: linear-gradient(180deg, #75181e, #3d090d);
-  border-color: #e04848;
+  --da2-badge-bg: linear-gradient(180deg, #75181e, #3d090d);
+  --da2-badge-border: #e04848;
   box-shadow: 0 0 10px #ff4a4a33;
 }
 
 .da2-badge.draw {
-  background: linear-gradient(180deg, #5e4610, #2e2004);
-  border-color: #f6d365;
+  --da2-badge-bg: linear-gradient(180deg, #5e4610, #2e2004);
+  --da2-badge-border: #f6d365;
 }
 
 .da2-pts.pos {
@@ -842,4 +1150,189 @@
     grid-template-columns: 1fr auto;
     gap: 6px 12px;
   }
+}
+/* Bordas inteiras nas pontas dos demais elementos chanfrados da página */
+.da2-bar {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: transparent;
+  clip-path: none;
+}
+
+.da2-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--gold2);
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 50%, calc(100% - 5px) 100%, 5px 100%, 0 50%);
+}
+
+.da2-bar::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: #000b;
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 50%, calc(100% - 5px) 100%, 5px 100%, 0 50%);
+}
+
+.da2-deck-edit {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: transparent;
+  clip-path: none;
+}
+
+.da2-deck-edit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--gold2);
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+}
+
+.da2-deck-edit::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: #1a0f08;
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+}
+
+.da2-opp-av {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: transparent;
+  clip-path: none;
+}
+
+.da2-opp-av::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: #c9b27c;
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+}
+
+.da2-opp-av::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: #10192b;
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+}
+
+.da2-play-btn {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: transparent;
+  clip-path: none;
+}
+
+.da2-play-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: #8a99ad;
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+}
+
+.da2-play-btn::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: linear-gradient(180deg, #2a3444, #101620);
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+}
+
+.da2-mode-badge {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: transparent;
+  clip-path: none;
+}
+
+.da2-mode-badge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--da2-badge-border, #c9942a);
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0 50%);
+}
+
+.da2-mode-badge::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: var(--da2-badge-bg, linear-gradient(180deg, #4a310e, #231504));
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0 50%);
+}
+
+.da2-mode-badge.is-ranked { --da2-badge-border: #c9942a; --da2-badge-bg: linear-gradient(180deg, #4a310e, #231504); }
+.da2-mode-badge.is-casual { --da2-badge-border: #3ca6ff; --da2-badge-bg: linear-gradient(180deg, #123e73, #081e3a); }
+
+.da2-badge {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: transparent;
+  clip-path: none;
+}
+
+.da2-badge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--da2-badge-border, transparent);
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
+}
+
+.da2-badge::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: var(--da2-badge-bg, transparent);
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
+}
+
+.da2-history-head h3 {
+  position: relative;
+  isolation: isolate;
+  border-right: 0;
+  background: transparent;
+  clip-path: none;
+}
+
+.da2-history-head h3::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--gold2);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 100%, 0 100%);
+}
+
+.da2-history-head h3::after {
+  content: '';
+  position: absolute;
+  inset: 0 2px 0 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #1c283d, #0d1422);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 100%, 0 100%);
 }
